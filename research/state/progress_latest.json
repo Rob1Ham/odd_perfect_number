@@ -1,13 +1,13 @@
 {
-  "timestamp": "2026-11-28T15:36:55Z",
+  "timestamp": "2026-11-28T20:57:51Z",
   "counts": {
-    "total_lean_modules": 1460,
-    "audited_reached_modules": 930,
+    "total_lean_modules": 1470,
+    "audited_reached_modules": 940,
     "unintegrated_modules": 530,
-    "root_direct_imports": 313,
-    "structural_modules": 494,
+    "root_direct_imports": 318,
+    "structural_modules": 504,
     "certificate_chunk_modules": 966,
-    "structural_share_pct": 33.8,
+    "structural_share_pct": 34.3,
     "distinct_mathlib_imports_in_structural": 137,
     "hygiene_violations": 0,
     "mathlib_declarations": 230753,
@@ -167,7 +167,9 @@
           "linear_euler_unique_q_source_and_bound",
           "universal_half_succ_index_gcd_square_parametrization",
           "linear_euler_unique_source_right_forcing",
-          "linear_euler_right_branch_structure"
+          "linear_euler_right_branch_structure",
+          "two_prime_witness_iff_cofactor",
+          "joint_supplier_forces_two_targets"
         ]
       },
       {
@@ -194,8 +196,8 @@
       "PAUSED": 2
     },
     "claims": {
-      "REDUCTION": 8,
-      "REPLAY": 15,
+      "REDUCTION": 15,
+      "REPLAY": 17,
       "CANDIDATE-NEW": 10,
       "LIBRARY": 6
     },

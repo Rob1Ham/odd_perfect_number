@@ -49,7 +49,7 @@ flowchart TD
      "description": "Euler exponent a = 1. Then m^2 is odd deficient-perfect with omitted divisor i_q (Tóth pair with prime multiplier q).",
      "missing": "r₀ ∣ m_L eliminated unconditionally (IDEAS #9), and Branch R1 (r₀ ∣ g_R) restricted to r₀ ≡ 1 mod 4, non-Fermat 4ℓ ∣ q − 1, A < r₀^(v_{r₀}(I)), k_R ≤ 2b, and b = 1 ⇒ k_R = 1 (IDEAS #11). All 7 remaining local (R1/R2)×(g_L, g_R) regimes retain abundancy < 2 witnesses (Round 2 pivot budget exhausted for local/valuation attacks).",
      "owner": "Carbon Strategist",
-     "lean": ["linear_euler_unique_q_source_and_bound", "universal_half_succ_index_gcd_square_parametrization", "linear_euler_unique_source_right_forcing", "linear_euler_right_branch_structure"]},
+     "lean": ["linear_euler_unique_q_source_and_bound", "universal_half_succ_index_gcd_square_parametrization", "linear_euler_unique_source_right_forcing", "linear_euler_right_branch_structure", "two_prime_witness_iff_cofactor", "joint_supplier_forces_two_targets"]},
     {"id": "A1_SPF", "kind": "partition", "parent": "A1", "status": "OPEN", "active": false,
      "description": "Sixth-power-free (forces a = 1; every other exponent is 2 or 4; least prime ≥ 53).",
      "lean": ["sixth_power_free_euler_exponent_one", "sixth_power_or_large_support", "sixth_power_free_oneModThreeLarge_ge_80", "OddPerfect.SquareOutputCapacity.sixth_power_free_square_output_capacity", "quartic_chain_mod_five_target_reuse"],

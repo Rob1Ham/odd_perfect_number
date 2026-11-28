@@ -313,3 +313,8 @@ public import OddPerfect.HighEulerHalfSumReduction
 public import OddPerfect.Euler293Divisibility
 public import OddPerfect.Euler293Length253
 public import OddPerfect.Euler293Supplier
+public import OddPerfect.FiveThirdsReduction
+public import OddPerfect.FiveThirdsJointSupply
+public import OddPerfect.FiveThirdsSupplierResidue
+public import OddPerfect.FiveThirdsSixtyOneLengths
+public import OddPerfect.FiveThirdsMordell
