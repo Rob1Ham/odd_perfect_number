@@ -20,7 +20,7 @@ open ArithmeticFunction Finset
 
 /-- The 61-adic contribution of a component with prime base `p` and length
 `L` prime to 12. The second case includes repeated lifts of a fifth root. -/
-def sixtyOneWeight (p L : ℕ) : ℕ :=
+@[expose] def sixtyOneWeight (p L : ℕ) : ℕ :=
   if 61 ∣ p-1 then L.factorization 61
   else if 5 ∣ L ∧ 61 ∣ p^5-1 then (p^5-1).factorization 61 + L.factorization 61
   else 0

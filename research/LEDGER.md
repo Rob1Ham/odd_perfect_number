@@ -463,3 +463,11 @@ The full build passed. The kernel audit checked 10,183 named theorems and the ax
 **Classification.** The direct quadratic solution list is a replay of a consequence of the published Mordell data. The residual restrictions, the Euler-component deductions and the catalogue implications are registered as reductions. [Claims and literature](CLAIMS.md)
 
 **Verification.** The public project build passed. The kernel audit checked 10,223 named theorems and the axiom dependencies of 61,869 project declarations. The audit permits only `propext`, `Classical.choice` and `Quot.sound`.
+
+## The 21491 valuation in a small fourth-power cofactor (28 November 2026, tag `audit-20261128-five-thirds-return`)
+
+**Branch impact.** In A1 take a positive $5/3$ witness with at most two prime factors one modulo three and exact $61^4$. Its residual cofactor $u$ contains $r=21491$ to exponent 30 or at least 52. With at most nine distinct residual primes the exponent is at least 52. At least 51 copies of $r$ must come from other divisor sums. This excludes every such cofactor whose prime factors are all at most $10^{31}$. A1 remains open. [Proofs and literature](FIVE_THIRDS_ABUNDANCY.md#how-many-primes-can-supply-21491)
+
+**Gate record.** The proof uses prime divisors of actual geometric sums. The unbounded-support family and the existing A1 count direction survive. The proof checks all nonidentity cyclic roots at the required powers of 21491 and all integer intervals for the three bases remaining if the length at 21491 is a multiple of 31. The two contradictory demand and capacity comparisons are 29 versus 27 at seven trillion and 51 versus 50 at $10^{31}$. Independent review checked the primitive-order count, the choice of the small prime, and coverage of the exponent tails. [Floor and ceiling register](FLOOR_CEILING.md)
+
+**Classification and verification.** The five registered consequences are reductions. Cohen's 1978 fraction and Pomerance's forced prime factors are prior work. The public build and axiom audit passed for 10,260 named theorems and 62,150 project declarations, with only `propext`, `Classical.choice` and `Quot.sound`. [Claims and classifications](CLAIMS.md)

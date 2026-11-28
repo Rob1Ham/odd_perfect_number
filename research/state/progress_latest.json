@@ -1,14 +1,14 @@
 {
-  "timestamp": "2026-11-28T21:48:14Z",
+  "timestamp": "2026-11-28T22:38:10Z",
   "counts": {
-    "total_lean_modules": 1481,
-    "audited_reached_modules": 951,
-    "unintegrated_modules": 530,
-    "root_direct_imports": 325,
-    "structural_modules": 515,
+    "total_lean_modules": 1513,
+    "audited_reached_modules": 965,
+    "unintegrated_modules": 548,
+    "root_direct_imports": 330,
+    "structural_modules": 547,
     "certificate_chunk_modules": 966,
-    "structural_share_pct": 34.8,
-    "distinct_mathlib_imports_in_structural": 137,
+    "structural_share_pct": 36.2,
+    "distinct_mathlib_imports_in_structural": 141,
     "hygiene_violations": 0,
     "mathlib_declarations": 230753,
     "project_structural_declarations": 4991,
@@ -173,9 +173,13 @@
           "cofactor_exponents_mod_six",
           "sixty_one_exponent_four_or_ge_fifty_two",
           "fifty_two_external_supply",
-          "joint_supplier_residue_one_multiplicity"
+          "joint_supplier_residue_one_multiplicity",
+          "residual_return_exponent_gap",
+          "residual_return_demand_fifty_one",
+          "residual_small_support_extremes",
+          "residual_prime_gt_ten_pow_thirty_one"
         ],
-        "restriction_5": "With Euler component 5 and exactly two primes one modulo three in N/5, the exponent at 61 is four or at least 52. All cofactor exponents are zero or four modulo six. The disjoint suppliers at exponent four and the external suppliers at exponent 52 still need a uniform contradiction."
+        "restriction_5": "With Euler component 5 and exactly two primes one modulo three in N/5, the exponent at 61 is four or at least 52. All cofactor exponents are zero or four modulo six. At exact 61^4, a cofactor with at most nine distinct primes must supply at least 51 copies of 21491 and contains a prime above 10^31. Larger prime supports and the higher-exponent branch remain open."
       },
       {
         "id": "A_GT1",
@@ -202,7 +206,7 @@
       "PAUSED": 2
     },
     "claims": {
-      "REDUCTION": 26,
+      "REDUCTION": 31,
       "REPLAY": 18,
       "CANDIDATE-NEW": 10,
       "LIBRARY": 6
@@ -249,11 +253,29 @@
   "unintegrated_tracks": [
     {
       "track": "Other Unintegrated Modules",
-      "total_modules": 14,
+      "total_modules": 32,
       "top_level_modules": [
         "OddPerfect.ExceptionalBlockCoprimeFactorizationAndTargetRouting",
         "OddPerfect.ExceptionalEuler42And486FactorDrop",
         "OddPerfect.ExceptionalThreeFree24dAndFourthPowerForcing",
+        "OddPerfect.FiveThirdsEightCases",
+        "OddPerfect.FiveThirdsEightCover",
+        "OddPerfect.FiveThirdsEightFiftyThree",
+        "OddPerfect.FiveThirdsEightFiftyThreeFull",
+        "OddPerfect.FiveThirdsEightFiftyThreeUpper",
+        "OddPerfect.FiveThirdsEightLengths",
+        "OddPerfect.FiveThirdsEightMiddleBases",
+        "OddPerfect.FiveThirdsEightMinima",
+        "OddPerfect.FiveThirdsEightTerminal",
+        "OddPerfect.FiveThirdsFirstCard",
+        "OddPerfect.FiveThirdsIntervalArithmetic",
+        "OddPerfect.FiveThirdsIntervalEnumeration",
+        "OddPerfect.FiveThirdsIntervalFive",
+        "OddPerfect.FiveThirdsIntervalFrontier",
+        "OddPerfect.FiveThirdsIntervalLast",
+        "OddPerfect.FiveThirdsIntervalParameters",
+        "OddPerfect.FiveThirdsIntervalThree",
+        "OddPerfect.FiveThirdsResidualCard",
         "OddPerfect.GlobalTier2WaveRObstruction",
         "OddPerfect.GlobalTier2WaveSObstruction",
         "OddPerfect.KummerBinomialAndCentralChooseObstruction",
@@ -266,10 +288,10 @@
         "OddPerfect.SixthPowerFreeSharpenedPureCollisionCaps",
         "OddPerfect.SixthPowerFreeTargetReuseObstruction"
       ],
-      "fresh_olean": 11,
-      "stale_olean": 0,
-      "unbuilt": 3,
-      "ready_pct": 78.6
+      "fresh_olean": 21,
+      "stale_olean": 1,
+      "unbuilt": 10,
+      "ready_pct": 65.6
     },
     {
       "track": "HarmonicRange (background \u2014 Cohen\u2013Sorli odd harmonic exclusion)",
@@ -399,7 +421,7 @@
   "recommendations": [
     "[ACTIVE A1] Missing ingredient: r\u2080 \u2223 m_L eliminated unconditionally (IDEAS #9), and Branch R1 (r\u2080 \u2223 g_R) restricted to r\u2080 \u2261 1 mod 4, non-Fermat 4\u2113 \u2223 q \u2212 1, A < r\u2080^(v_{r\u2080}(I)), k_R \u2264 2b, and b = 1 \u21d2 k_R = 1 (IDEAS #11). All 7 remaining local (R1/R2)\u00d7(g_L, g_R) regimes retain abundancy < 2 witnesses (Round 2 pivot budget exhausted for local/valuation attacks).",
     "[ACTIVE A_GT1] Missing ingredient: Subcase A ((q^d+1)/2 = \u25a1, prime and composite d) isolated to the explicit external modular-forms prerequisite PrimePowerFermatObstruction (Ivorra 2003, Acta Arith. 108(4); Bennett\u2013Skinner 2004, Canad. J. Math. 56(1), Prop. 8.1 \u2014 absent from pinned Mathlib). Subcase B ((q^d+1)/2 \u2260 \u25a1) forces d.Prime unconditionally at |oddVal(I)| = 2, but prime-d Subcase B retains local witnesses (17, 13, 7) and (293, 5, 3) (NO_GO \u00a710).",
-    "[LIABILITY] 530 unintegrated modules. Harvest only those on an active branch's critical path; archive the rest.",
+    "[LIABILITY] 548 unintegrated modules. Harvest only those on an active branch's critical path; archive the rest.",
     "Policy: harvesting, floor-raising and count tightening are not progress unless they change BRANCH_MAP, FLOOR_CEILING or the count-LP status (see NO_GO.md)."
   ]
 }

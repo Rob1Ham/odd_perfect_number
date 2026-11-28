@@ -325,3 +325,8 @@ public import OddPerfect.FiveThirdsFiftyTwo
 public import OddPerfect.FiveThirdsThreeAdicSupport
 public import OddPerfect.Euler293SupplierBudget
 public import OddPerfect.QuestionTenFullCatalogue
+public import OddPerfect.FiveThirdsSmallSupport
+public import OddPerfect.FiveThirdsEightReduction
+public import OddPerfect.FiveThirdsLastSupport
+public import OddPerfect.FiveThirdsSupportCount
+public import OddPerfect.FiveThirdsNineLargePrime

@@ -16,6 +16,8 @@ A lower bound (a floor) closes a branch only when it meets an upper bound (a cei
 | N | `ROOT` | 10³⁰⁰ locally (10¹⁵⁰⁰ published) | 2^{4^ω}-type (Dickson/Nielsen) | No: the ceiling grows with ω | — |
 | W (coprime half-successor) | `A1_G1` | W ≥ 5113 on sixth-power-free | **none** | No | A descent on (h, u, W) (IDEAS #4) |
 | $v_3(d)$ for $H(d)=5/3$ | Euler component 5 in `A1` | 2, even | $k(k-1)$ for $k$ primes of $d$ congruent to one modulo three | Gives exponent two at $k=2$. Chein gives two also at $k=3$ | An argument controlling $k$ or the actual directed supplier pairs. [Proof](../OddPerfect/FiveThirdsThreeAdicSupport.lean) |
+| Copies of 21491 in residual component divisor sums | Euler component 5, two primes $1\bmod 3$, exact $61^4$ | 29 | 27 if there are at most nine residual primes and every prime is at most $7\cdot10^{12}$ | Yes. The largest prime exceeds the cutoff in this family | For larger primes, control their contribution to the same valuation. [Proof](../OddPerfect/FiveThirdsSmallSupport.lean) |
+| Same multiplicity with at most nine residual primes | Same exact-four case | 51 | 50 if every residual prime is at most $10^{31}$ | Yes. A prime exceeds $10^{31}$ | Bound the contribution of the largest prime when its size is unrestricted. [Proof](../OddPerfect/FiveThirdsNineLargePrime.lean) |
 
 ## Count models
 
