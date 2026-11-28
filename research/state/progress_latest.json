@@ -1,13 +1,13 @@
 {
-  "timestamp": "2026-11-28T20:57:51Z",
+  "timestamp": "2026-11-28T21:48:14Z",
   "counts": {
-    "total_lean_modules": 1470,
-    "audited_reached_modules": 940,
+    "total_lean_modules": 1481,
+    "audited_reached_modules": 951,
     "unintegrated_modules": 530,
-    "root_direct_imports": 318,
-    "structural_modules": 504,
+    "root_direct_imports": 325,
+    "structural_modules": 515,
     "certificate_chunk_modules": 966,
-    "structural_share_pct": 34.3,
+    "structural_share_pct": 34.8,
     "distinct_mathlib_imports_in_structural": 137,
     "hygiene_violations": 0,
     "mathlib_declarations": 230753,
@@ -169,8 +169,13 @@
           "linear_euler_unique_source_right_forcing",
           "linear_euler_right_branch_structure",
           "two_prime_witness_iff_cofactor",
-          "joint_supplier_forces_two_targets"
-        ]
+          "joint_supplier_forces_two_targets",
+          "cofactor_exponents_mod_six",
+          "sixty_one_exponent_four_or_ge_fifty_two",
+          "fifty_two_external_supply",
+          "joint_supplier_residue_one_multiplicity"
+        ],
+        "restriction_5": "With Euler component 5 and exactly two primes one modulo three in N/5, the exponent at 61 is four or at least 52. All cofactor exponents are zero or four modulo six. The disjoint suppliers at exponent four and the external suppliers at exponent 52 still need a uniform contradiction."
       },
       {
         "id": "A_GT1",
@@ -183,9 +188,10 @@
           "high_euler_half_sum_not_square_of_prime_power_fermat",
           "OddPerfect.Euler293.no_length253",
           "OddPerfect.Euler293.small_lengths_at_three",
-          "OddPerfect.Euler293Divisibility.exclusion_iff_all_prime_surplus"
+          "OddPerfect.Euler293Divisibility.exclusion_iff_all_prime_surplus",
+          "outside_293_supply_at_least_four"
         ],
-        "restriction_293": "At 293^5, e=v_3(N) is 2, 6, or even e>6 with gcd(e+1,15)=1 and 253 not dividing e+1. The normalized divisor sum still requires a prime with excess multiplicity for every remaining multiplier.",
+        "restriction_293": "At 293^5, e=v_3(N) is 2, 6, or even e>6 with gcd(e+1,15)=1 and 253 not dividing e+1. The normalized divisor sum still requires a prime with excess multiplicity for every remaining multiplier. At exact 3\u00b2 with 53 present, at least four copies of 293 come from outside 53 and 86143.",
         "missing": "Subcase A ((q^d+1)/2 = \u25a1, prime and composite d) isolated to the explicit external modular-forms prerequisite PrimePowerFermatObstruction (Ivorra 2003, Acta Arith. 108(4); Bennett\u2013Skinner 2004, Canad. J. Math. 56(1), Prop. 8.1 \u2014 absent from pinned Mathlib). Subcase B ((q^d+1)/2 \u2260 \u25a1) forces d.Prime unconditionally at |oddVal(I)| = 2, but prime-d Subcase B retains local witnesses (17, 13, 7) and (293, 5, 3) (NO_GO \u00a710).",
         "owner": "Carbon Strategist"
       }
@@ -196,13 +202,31 @@
       "PAUSED": 2
     },
     "claims": {
-      "REDUCTION": 15,
-      "REPLAY": 17,
+      "REDUCTION": 26,
+      "REPLAY": 18,
       "CANDIDATE-NEW": 10,
       "LIBRARY": 6
     },
     "claims_problems": [],
     "count_lp": {
+      "A1": {
+        "status": "unbounded",
+        "objective": "total",
+        "n_constraints": 1,
+        "ray": {
+          "class14": "1",
+          "total": "1"
+        }
+      },
+      "A_GT1": {
+        "status": "unbounded",
+        "objective": "outside",
+        "n_constraints": 1,
+        "ray": {
+          "outside": "1",
+          "demand": "1"
+        }
+      },
       "A1_SPF": {
         "status": "unbounded",
         "objective": "omega",

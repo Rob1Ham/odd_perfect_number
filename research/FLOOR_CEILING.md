@@ -15,6 +15,7 @@ A lower bound (a floor) closes a branch only when it meets an upper bound (a cei
 | ω | `ROOT` | ω ≥ 6 locally (published: ω ≥ 10) | **none**. Dickson gives N in terms of ω, not the reverse | No | A uniform cap ⇒ finitely many OPNs (open problem) |
 | N | `ROOT` | 10³⁰⁰ locally (10¹⁵⁰⁰ published) | 2^{4^ω}-type (Dickson/Nielsen) | No: the ceiling grows with ω | — |
 | W (coprime half-successor) | `A1_G1` | W ≥ 5113 on sixth-power-free | **none** | No | A descent on (h, u, W) (IDEAS #4) |
+| $v_3(d)$ for $H(d)=5/3$ | Euler component 5 in `A1` | 2, even | $k(k-1)$ for $k$ primes of $d$ congruent to one modulo three | Gives exponent two at $k=2$. Chein gives two also at $k=3$ | An argument controlling $k$ or the actual directed supplier pairs. [Proof](../OddPerfect/FiveThirdsThreeAdicSupport.lean) |
 
 ## Count models
 

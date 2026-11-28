@@ -2,18 +2,22 @@ module
 
 public import Mathlib.Data.ZMod.Basic
 public import OddPerfect.FiveThirdsGeneralExponents
+public import OddPerfect.FiveThirdsEisensteinDescent
+public import OddPerfect.FiveThirdsCubeSieve
+public import OddPerfect.FiveThirdsSixtyOneLengths
 import Mathlib.Tactic.Linarith
 
 /-!
-# The integral-point input for the remaining quadratic equation
+# The quadratic output 13 times a power of 61
 
 BRANCH_MAP: A1.
-Closure: A single integral-point statement excludes every residual quadratic
-output of the form 13 times a power of 61 from bases two modulo three.
+Closure: The only natural solution of x²+x+1 = 13·61ʲ has x = 3.
+This excludes length multiples of three for every residual base two modulo three.
 
 Bennett and Ghadermarzi, *Mordell's equation: a classical approach*, report
 (52, ±364) at k = −8112. Only the abscissa of a nonnegative integral point
-is required below. The table's completeness is an explicit premise.
+is required for the first proof. The second proof extracts an Eisenstein cube
+and checks its coefficient modulo 2, 3 and 61, eliminating the table premise.
 -/
 
 public section
@@ -79,6 +83,42 @@ theorem cofactor_exponents_of_mordell8112 (ht : Mordell8112)
     omega
   have hn := three_not_dvd_cofactor_length_of_mordell hm hv h hs hp hne
   have he := Nat.even_iff.mp (Nat.isSquare_iff_even_factorization.mp
+    (FiveThirdsCofactor.cofactor_shape hv h).2.1 p (Nat.prime_of_mem_primeFactors hp))
+  omega
+
+/-- A direct Eisenstein-integer proof of the specialized equation. It
+classifies all natural solutions without an integral-point hypothesis. -/
+theorem quadratic_output_classification {x j : ℕ} :
+    x^2+x+1 = 13*61^j ↔ x = 3 ∧ j = 0 := by
+  constructor
+  · intro h
+    obtain ⟨k,rfl⟩ := three_dvd_quadratic_output_exponent h
+    cases k with
+    | zero =>
+      norm_num at h ⊢
+      have hp : (x : ℤ)^2+x=12 := by exact_mod_cast h
+      have hf : ((x:ℤ)-3)*(x+4) = 0 := by nlinarith
+      rcases mul_eq_zero.mp hf with H | H <;> omega
+    | succ k =>
+      obtain ⟨a,b,u,v,hn,hd,he⟩ := eisenstein_cube_coordinates (Nat.succ_pos _) h
+      exact (no_eisenstein_cube_coordinates hn hd he).elim
+  · rintro ⟨rfl,rfl⟩; decide
+
+/-- For every exponent at 61, all primes of the positive 65/61 cofactor
+have exponent zero or four modulo six when only 61 may be one modulo three. -/
+theorem cofactor_exponents_mod_six {v p : ℕ} (hv : 0 < v)
+    (h : 61 * ArithmeticFunction.sigma 1 v = 65*v)
+    (hs : ∀ q ∈ v.primeFactors, q % 3 = 1 → q = 61) (hp : p ∈ v.primeFactors) :
+    v.factorization p % 6 = 0 ∨ v.factorization p % 6 = 4 := by
+  by_cases he : p = 61
+  · subst p
+    exact Or.inr (sixty_one_exponent_mod_six hv h hs)
+  have hm : MordellThirteenSixtyOne := by
+    intro x j hx hj
+    have := (quadratic_output_classification.mp hj).1
+    omega
+  have hn := three_not_dvd_cofactor_length_of_mordell hm hv h hs hp he
+  have even := Nat.even_iff.mp (Nat.isSquare_iff_even_factorization.mp
     (FiveThirdsCofactor.cofactor_shape hv h).2.1 p (Nat.prime_of_mem_primeFactors hp))
   omega
 

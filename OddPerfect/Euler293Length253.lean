@@ -1,6 +1,7 @@
 module
 
 public import OddPerfect.IndexState
+public import OddPerfect.QuasiFactors
 import OddPerfect.FourthPowerSpoof
 import Mathlib.Tactic.NormNum.Prime
 
@@ -34,7 +35,7 @@ private theorem coprime_powers_dvd {l : List (ℕ × ℕ)} {N : ℕ}
     exact (hcop.pow_left _).mul_dvd_of_dvd_of_dvd (hd z (.head _))
       (ih htail (fun w hw => hp w (.tail _ hw)) (fun w hw => hd w (.tail _ hw)))
 
-private theorem exclude_abundant_powers {N : ℕ} (hN : N.Perfect) (l : List (ℕ × ℕ))
+theorem exclude_abundant_powers {N : ℕ} (hN : N.Perfect) (l : List (ℕ × ℕ))
     (hp : ∀ z ∈ l, z.1.Prime) (hc : l.Pairwise (fun z w => z.1 ≠ w.1))
     (ha : 2 * listValue l < listFormalSigma l) (hd : ∀ z ∈ l, z.1 ^ z.2 ∣ N) : False := by
   rw [listFormalSigma_eq_of_distinct_primes hp hc] at ha
@@ -68,7 +69,7 @@ private theorem length253_abundance {N : ℕ} (hN : N.Perfect) (h293 : 293^5 ∣
     simp only [List.forall_mem_cons]
     exact ⟨h293,h3,h7,h19',h79,h86143,h23',h47',h3851,by simp⟩
 
-private theorem ordinary_even {N m p : ℕ} (hform : N = 293^5*m^2) (hm : m ≠ 0)
+theorem ordinary_even {N m p : ℕ} (hform : N = 293^5*m^2) (hm : m ≠ 0)
     (hp : p.Prime) (hdiff : p ≠ 293) : Even (N.factorization p) := by
   have hnot : ¬ p ∣ 293^5 := fun h => hdiff
     ((Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 293)).mp (hp.dvd_of_dvd_pow h))
@@ -77,7 +78,7 @@ private theorem ordinary_even {N m p : ℕ} (hform : N = 293^5*m^2) (hm : m ≠ 
     Finsupp.smul_apply, smul_eq_mul]
   exact even_two_mul _
 
-private theorem euler_state_valid {N m : ℕ} (hN : N.Perfect) (hform : N = 293^5*m^2)
+theorem euler_state_valid {N m : ℕ} (hN : N.Perfect) (hform : N = 293^5*m^2)
     (hcop : ¬ 293 ∣ m) : Valid (root.extend 293 5) N := by
   have hq : Nat.Prime 293 := by norm_num
   have hm : m ≠ 0 := by intro h; exact hcop (h ▸ dvd_zero _)

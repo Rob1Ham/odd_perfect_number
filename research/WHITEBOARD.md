@@ -44,6 +44,8 @@ The bridges B1 (cap on ω), B2 (cap on i_p) and B3 (cap on Ω(i_p)) are correct 
 
 ## 4. Current sketches
 
+For abundancy $5/3$, determine whether extra primes forced by the three disjoint ways of supplying 61 at exponent four can satisfy the full residual balance. The next possible exponent, 52, requires 51 outside copies of 61. For Question 10, an argument covering larger output pairs must go beyond the fixed conductor cutoff. [Research questions and controls](FIVE_THIRDS_ABUNDANCY.md#where-the-proof-stops)
+
 For the fixed Euler component $293^5$, the remaining task is to produce a prime with an excessive divisor-sum valuation from each complete candidate. The worked cases at $v_3(N)=2,6$ and the excluded family $253\mid v_3(N)+1$ are recorded in [the factor-chain report](EULER_293_FACTOR_CHAINS.md). The parent partition is still open.
 
 Round 2 completed two audited structural reductions and froze both count-LP/elementary global tracks after exhaustive refutations (see [NO_GO.md](NO_GO.md) §§8–13, [IDEAS.md](IDEAS.md)):

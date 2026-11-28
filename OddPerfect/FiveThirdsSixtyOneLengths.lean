@@ -4,13 +4,15 @@ public import OddPerfect.FiveThirdsCofactor
 import OddPerfect.IndexSieveCore
 import Mathlib.Algebra.BigOperators.ModEq
 import Mathlib.Tactic.NormNum.Prime
+import Mathlib.Tactic.Primality
 
 /-!
 # The 61-component with unrestricted exponent
 
 BRANCH_MAP: A1
 
-Closure: Exact geometric-sum factors 199 and 103 exclude every 61-component length divisible by 11 or 17 for arbitrary remaining support.
+Closure: Forced geometric-sum factors exclude every 61-component length divisible
+by 11, 17, 23, 29, 35, 41 or 47. The exponent is four or at least 52.
 
 In Cohen's cofactor equation, suppose 61 is the only base one modulo three.
 Every other component then contributes one modulo three to the divisor sum.
@@ -53,6 +55,42 @@ theorem sixty_one_length_exclusions {v : ℕ} (hv : 0 < v) (h : 61 * sigma 1 v =
     rw [sigma_one_apply_prime_pow hp]
     decide
 
+/-- Lucas certificates for the large output of the length-23 geometric sum. -/
+private theorem length_twenty_three_output_prime : Nat.Prime 40957844886377442763169709027626155549 := by
+  primality (cert := .witnesses [
+    .lucas {root := 2, primeFactors := [2,3,23,29,3559,829281685451,577934605760319281]},
+    .lucas {root := 3, primeFactors := [2,3,593]},
+    .lucas {root := 2, primeFactors := [2,5,16585633709]},
+    .lucas {root := 3, primeFactors := [2,5,11,167,641,997,6153559]},
+    .lucas {root := 2, primeFactors := [2,7,592344061]},
+    .lucas {root := 22, primeFactors := [2,3,17,23,43,61]},
+    .lucas {root := 14, primeFactors := [2,3,5,7,11,128213]},
+    .lucas {root := 2, primeFactors := [2,7,19,241]}])
+
+/-- Each indicated length divisor forces a prime congruent to one modulo three
+outside {13,61}. The input length itself may be arbitrarily large. -/
+theorem sixty_one_further_length_exclusions {v s : ℕ} (hv : 0 < v) (h : 61 * sigma 1 v = 65 * v)
+    (hres : ∀ p ∈ v.primeFactors, p % 3 = 1 → p = 61)
+    (hs : s ∈ ([23, 29, 35, 41, 47] : List ℕ)) : ¬s ∣ v.factorization 61 + 1 := by
+  have hp : Nat.Prime 61 := by decide
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hs
+  rcases hs with rfl | rfl | rfl | rfl | rfl
+  · apply length_excludes_output (q := 40957844886377442763169709027626155549) hv h hres
+      (by decide) length_twenty_three_output_prime (by decide) (by decide) (by decide)
+    rw [sigma_one_apply_prime_pow hp]; decide
+  · apply length_excludes_output (q := 12703) hv h hres (by decide) (by norm_num)
+      (by decide) (by decide) (by decide)
+    rw [sigma_one_apply_prime_pow hp]; decide
+  · apply length_excludes_output (q := 78541) hv h hres (by decide) (by norm_num)
+      (by decide) (by decide) (by decide)
+    rw [sigma_one_apply_prime_pow hp]; decide
+  · apply length_excludes_output (q := 5413) hv h hres (by decide) (by norm_num)
+      (by decide) (by decide) (by decide)
+    rw [sigma_one_apply_prime_pow hp]; decide
+  · apply length_excludes_output (q := 283) hv h hres (by decide) (by norm_num)
+      (by decide) (by decide) (by decide)
+    rw [sigma_one_apply_prime_pow hp]; decide
+
 private theorem component_two_mod_three {p e : ℕ} (hp : p.Prime) (hp2 : p % 3 = 2)
     (he : Even e) : sigma 1 (p^e) ≡ 1 [MOD 3] := by
   have hz : (p : ZMod 3) = -1 :=
@@ -94,5 +132,30 @@ theorem sixty_one_exponent_mod_six {v : ℕ} (hv : 0 < v) (h : 61 * sigma 1 v = 
   have he := Nat.even_iff.mp (Nat.isSquare_iff_even_factorization.mp hsq 61 hp)
   change sigma 1 v % 3 = (v.factorization 61 + 1) % 3 at hs
   omega
+
+/-- The exact fourth power and the exponents at least 52 exhaust the possible
+61-components on the two-prime branch. -/
+theorem sixty_one_exponent_four_or_ge_fifty_two {v : ℕ} (hv : 0 < v) (h : 61 * sigma 1 v = 65 * v)
+    (hres : ∀ p ∈ v.primeFactors, p % 3 = 1 → p = 61) :
+    v.factorization 61 = 4 ∨ 52 ≤ v.factorization 61 := by
+  have hm := sixty_one_exponent_mod_six hv h hres
+  obtain ⟨h11,h17⟩ := sixty_one_length_exclusions hv h hres
+  have cut := fun s hs => @sixty_one_further_length_exclusions v s hv h hres hs
+  have h23 := cut 23 (by decide)
+  have h29 := cut 29 (by decide)
+  have h35 := cut 35 (by decide)
+  have h41 := cut 41 (by decide)
+  have h47 := cut 47 (by decide)
+  by_cases hlarge : 52 ≤ v.factorization 61
+  · exact Or.inr hlarge
+  · left
+    let i : Fin 52 := ⟨v.factorization 61, by omega⟩
+    have cases : ∀ j : Fin 52, j.val % 6 = 4 →
+        j.val = 4 ∨ j.val = 10 ∨ j.val = 16 ∨ j.val = 22 ∨
+        j.val = 28 ∨ j.val = 34 ∨ j.val = 40 ∨ j.val = 46 := by decide +kernel
+    rcases cases i hm with H | H | H | H | H | H | H | H
+    · exact H
+    all_goals dsimp [i] at H; simp [H] at *
+
 
 end OddPerfect.FiveThirds

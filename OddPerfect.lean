@@ -318,3 +318,10 @@ public import OddPerfect.FiveThirdsJointSupply
 public import OddPerfect.FiveThirdsSupplierResidue
 public import OddPerfect.FiveThirdsSixtyOneLengths
 public import OddPerfect.FiveThirdsMordell
+public import OddPerfect.FiveThirdsSupplierBudget
+public import OddPerfect.FiveThirdsForcedLengths
+public import OddPerfect.FiveThirdsJointMultiplicity
+public import OddPerfect.FiveThirdsFiftyTwo
+public import OddPerfect.FiveThirdsThreeAdicSupport
+public import OddPerfect.Euler293SupplierBudget
+public import OddPerfect.QuestionTenFullCatalogue

@@ -1,6 +1,43 @@
 {
   "_doc": "Linear count constraints proven (or transcribed) per BRANCH_MAP node. Consumed by research/tools/count_lp.py (gate G2). 'statement_checked': true means the inequality matches the cited Lean statement text; 'kernel_audited': true means the cited Lean theorem is in OddPerfect.lean public imports and passed lake build && lake lean research/Audit.lean. Uncompiled/staged profile rows MUST have kernel_audited: false. All variables are nonnegative integers (relaxed to rationals in the LP).",
   "branches": {
+    "A1": {
+      "description": "Euler component 5. Use the named profile for the fourth-power residual cofactor and its unique 13-supplier congruent to one modulo 61. The base model records unconstrained counts.",
+      "variables": {"class14": "Distinct residual primes congruent to 14 modulo 39", "total": "Distinct residual primes", "w": "61-adic contribution of the component supplying 13"},
+      "objective": "total",
+      "constraints": [{"expr": "class14 <= total", "source": "Finset.card_filter_le (any residual cofactor)", "statement_checked": true, "kernel_audited": true}],
+      "profiles": {
+        "common-supplier-61-fourth": {
+          "description": "At exact 61⁴ on the two-prime branch assume the 13-supplier is one modulo 61.",
+          "source": "OddPerfect.FiveThirdsJointMultiplicity and OddPerfect.FiveThirdsSupplierBudget",
+          "constraints": [
+            {"expr": "w <= 3", "source": "residual_supplier_subset_le_three with a singleton", "statement_checked": true, "kernel_audited": true},
+            {"expr": "class14 >= w + 2", "source": "joint_supplier_residue_one_multiplicity, first conjunct", "statement_checked": true, "kernel_audited": true},
+            {"expr": "total >= 2*w + 2", "source": "joint_supplier_residue_one_multiplicity, second conjunct", "statement_checked": true, "kernel_audited": true}
+          ]
+        }
+      },
+      "known_families": [{"name": "three-class-members-at-weight-three", "assignment": {"class14": "3", "total": "8+t", "w": "3"}, "t_min": 0}, {"name": "five-class-members-at-weight-three", "assignment": {"class14": "5", "total": "8+t", "w": "3"}, "t_min": 0}]
+    },
+    "A_GT1": {
+      "description": "Valuations supplying 293 in the named Euler-component profile.",
+      "variables": {"s53": "Copies of 293 supplied by 53", "s86143": "Copies of 293 supplied by 86143", "outside": "Copies supplied by all other components", "demand": "Total 293-adic demand"},
+      "objective": "outside",
+      "constraints": [{"expr": "s53 + s86143 + outside = demand", "source": "factorization_eq_sum_sigma_factorizations at 293, partition by base", "statement_checked": true, "kernel_audited": true}],
+      "profiles": {
+        "euler293-three-squared-with-53": {
+          "description": "Euler component 293⁵, 3² exactly and 53 dividing N.",
+          "source": "OddPerfect.Euler293SupplierBudget",
+          "constraints": [
+            {"expr": "demand = 5", "source": "Euler factorization used in outside_293_supply_at_least_four", "statement_checked": true, "kernel_audited": true},
+            {"expr": "s53 <= 1", "source": "no_double_supply_from_fifty_three", "statement_checked": true, "kernel_audited": true},
+            {"expr": "s86143 = 0", "source": "no_large_supplier_of_fifty_three", "statement_checked": true, "kernel_audited": true},
+            {"expr": "outside >= 4", "source": "outside_293_supply_at_least_four", "statement_checked": true, "kernel_audited": true}
+          ]
+        }
+      },
+      "known_families": []
+    },
     "A1_SPF": {
       "description": "Sixth-power-free odd perfect N (Euler exponent 1, every other exponent 2 or 4, least prime >= 53).",
       "variables": {
