@@ -1,6 +1,14 @@
 {
   "_doc": "Headline-theorem registry. research/tools/claims.py validates every name against OddPerfect/ sources and the import graph of OddPerfect.lean, then regenerates research/CLAIMS.md. Classes: REPLAY (formalizes a published result or a stated consequence), CANDIDATE-NEW (priority unresolved; requires a literature check before a novelty claim), REDUCTION (conditional / bookkeeping implication), LIBRARY (true but does not change BRANCH_MAP or FLOOR_CEILING). 'branch' refers to BRANCH_MAP node ids.",
   "claims": [
+    {"name": "no_length253", "namespace": "OddPerfect.Euler293", "module": "OddPerfect.Euler293Length253", "branch": "A_GT1", "class": "REDUCTION",
+     "statement": "If the Euler component is 293⁵, then 253 does not divide v₃(N)+1. Actual divisor-sum factors force an abundant divisor in every excluded case.", "literature": "Exact factor-chain and abundancy calculation. No priority claim."},
+    {"name": "small_lengths_at_three", "namespace": "OddPerfect.Euler293", "module": "OddPerfect.Euler293Length253", "branch": "A_GT1", "class": "REDUCTION",
+     "statement": "With Euler component 293⁵, 5 never divides v₃(N)+1, and 3 cannot divide that length when v₃(N)≥4.", "literature": "Direct abundant-divisor tests using σ(3⁴) and σ(3²)."},
+    {"name": "large_supplier_forces_two_primes", "namespace": "OddPerfect.Euler293", "module": "OddPerfect.Euler293Supplier", "branch": "A_GT1", "class": "REDUCTION",
+     "statement": "If the exact 86143-component supplies 293, both 587 and 3517 divide the perfect number.", "literature": "Two explicit prime divisors of the cyclotomic value at index 293."},
+    {"name": "exclusion_iff_all_prime_surplus", "namespace": "OddPerfect.Euler293Divisibility", "module": "OddPerfect.Euler293Divisibility", "branch": "A_GT1", "class": "REDUCTION",
+     "statement": "Excluding the Euler component 293⁵ is equivalent to proving that the normalized divisor sum has an excessive valuation at some prime for each admissible multiplier.", "literature": "Exact cancellation and prime factorization. The universally quantified surplus remains unproved."},
     {"name": "euler_form", "module": "OddPerfect.Euler", "branch": "ROOT", "class": "REPLAY",
      "statement": "Every odd perfect N is q^a m^2 with q prime, q ∤ m, q ≡ a ≡ 1 (mod 4).", "literature": "Euler (1747/1849)"},
     {"name": "not_dvd_105_of_odd_perfect", "module": "OddPerfect.Abundance", "branch": "ROOT", "class": "REPLAY",

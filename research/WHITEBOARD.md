@@ -44,6 +44,8 @@ The bridges B1 (cap on ω), B2 (cap on i_p) and B3 (cap on Ω(i_p)) are correct 
 
 ## 4. Current sketches
 
+For the fixed Euler component $293^5$, the remaining task is to produce a prime with an excessive divisor-sum valuation from each complete candidate. The worked cases at $v_3(N)=2,6$ and the excluded family $253\mid v_3(N)+1$ are recorded in [the factor-chain report](EULER_293_FACTOR_CHAINS.md). The parent partition is still open.
+
 Round 2 completed two audited structural reductions and froze both count-LP/elementary global tracks after exhaustive refutations (see [NO_GO.md](NO_GO.md) §§8–13, [IDEAS.md](IDEAS.md)):
 - **`A1` (OPEN, active):** `OddPerfect/LinearEulerRightSourceForcing.lean` eliminates `r₀ ∣ m_L` unconditionally across all `g ≥ 1`, and `OddPerfect/LinearEulerRightBranchStructure.lean` restricts Branch R1 (`r₀ ∣ g_R ⇔ r₀ ∣ (q+1)/2`) to `r₀ ≡ 1 mod 4` (`r₀ = 3 ⇒ q ≡ 1 mod 12`), non-Fermat `4ℓ ∣ q − 1`, `A < r₀^(v_{r₀}(I))`, `k_R ≤ 2b`, and `b = 1 ⇒ k_R = 1`. All 7 remaining local `(R1/R2)×(g_L, g_R)` regimes admit exact-`Fraction` abundancy `< 2` witnesses; closing `A1` requires a genuine non-local Diophantine descent on `(h₀, u₀, g_L, g_R, W_R)`.
 - **`A_GT1` (OPEN, active):** `OddPerfect/HighEulerHalfSumReduction.lean` conditionally closes the entire Subcase A (`(q^d + 1)/2 = □`, prime and composite `d`) across `A_GT1` on `PrimePowerFermatObstruction` (externally Ivorra 2003 / Bennett–Skinner 2004 modular forms, absent from pinned Mathlib), and unconditionally forces `d.Prime` on Subcase B (`¬ IsSquare ((q^d + 1)/2)`) of `I = ℓ₁ ℓ₂ t²`. Prime-`d` Subcase B retains local abundancy/Jacobi witnesses `(17, 13, 7)` and `(293, 5, 3)` (`NO_GO §10`).

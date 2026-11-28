@@ -437,3 +437,9 @@ Each round appends:
 - `linear_euler_right_branch_structure` (`A1`): `CANDIDATE-NEW` (Claim 1 `r₀ ≡ 1 mod 4` is `REPLAY` of classical QR / `OddPerfect/Reciprocity.lean::not_dvd_sigma_even_of_dvd_succ`; Claims 2–5 `NO-PRIOR-FOUND`).
 - `high_euler_half_sum_not_square_of_prime_power_fermat` (`A_GT1`): `REDUCTION` (conditional replay of Hirakawa *Indag. Math.* (N.S.) 35(2) 2024 pp. 282–287, Bennett–Skinner *Canad. J. Math.* 56(1) 2004 Prop. 8.1, Ivorra *Acta Arith.* 108(4) 2003 pp. 327–338 Thm. 2(b); elementary composite-`d` witness strengthens Gallardo *Integers* 22 2022 Prop. 4).
 - `two_odd_valuations_nonsquare_half_sum_forces_prime_half_length` (`IQ_MULTI`): `REDUCTION` (unconditional `d.Prime` on Subcase B; Gallardo *Integers* 22 2022 Prop. 5 flagged for direct PDF verification before any novelty claim).
+
+## Fixed Euler component 293⁵, 28 November 2026
+
+The public build and axiom audit passed on 10,144 named theorems and 61,464 project declarations using only the three permitted foundations. The [claim registry](CLAIMS.md) records the exponent exclusions, the two forced supplier outputs, and the normalized surplus equivalence. The component and its parent A_GT1 remain open. The argument excludes every multiple of 253 as the length at 3, including cases with arbitrarily many ordinary prime factors. It also formalizes the earlier exclusions for multiples of 3 and 5 under their stated hypotheses.
+
+Independent review checked the actual distinct divisor-sum sources, even ordinary exponents, strict abundance inequalities and unbounded length split. The count gate is inapplicable to this direct divisor contradiction. The checker and the written finite extension document why the same test does not eliminate the exact exponents 2 and 6. The classifications are reductions on A_GT1. No external priority is asserted. [Proof, controls and surviving family](EULER_293_FACTOR_CHAINS.md)

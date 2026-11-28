@@ -310,3 +310,6 @@ public import OddPerfect.LinearEulerRightSourceForcing
 public import OddPerfect.QuarticChainModFiveTargetReuse
 public import OddPerfect.LinearEulerRightBranchStructure
 public import OddPerfect.HighEulerHalfSumReduction
+public import OddPerfect.Euler293Divisibility
+public import OddPerfect.Euler293Length253
+public import OddPerfect.Euler293Supplier

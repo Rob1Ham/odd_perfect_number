@@ -170,3 +170,35 @@ G4 floor/ceil: PASS — conditional `False` on all of Subcase A across `A_GT1` +
 Skeptic:       SURVIVES (separate-session pro review 2026-11-28: all Subcase A steps verified; strengthened Subcase B `d.Prime` to UNCONDITIONAL via `s ∣ q - 1` vs `s ∣ q + 1`; clarified unrestricted `I = ℓ₁ ℓ₂ t²` requires `PrimePowerFermatObstruction`, not `ExceptionalFermatObstruction`).
 Closure arg:   Conditionally closes the entire (q^d + 1)/2 = □ half of A_GT1 (prime and composite d) on PrimePowerFermatObstruction (Ivorra 2003 / Bennett–Skinner 2004), unconditionally forces d prime on Subcase B of I = ℓ₁ ℓ₂ t², and forces d prime on unrestricted I = ℓ₁ ℓ₂ t² under PrimePowerFermatObstruction.
 ```
+
+## Returning a factor of 293 to the Euler component
+
+Closure argument: Excludes every candidate with Euler component 293⁵ whose ordinary prime-power lengths are all coprime to 73 × 293.
+
+In $N=293^5m^2$, perfection forces $293\mid\sigma(m^2)$. Choose a prime $p\mid m$ whose geometric sum supplies 293, and let $e=v_p(N)$, which is even. If $p\equiv1\bmod293$, the sum is $e+1$ modulo 293. Otherwise the multiplicative order of $p$ modulo 293 is greater than 1 and divides both $e+1$ and $292=4\cdot73$. Oddness of $e+1$ forces the order to be 73. Thus the component is impossible if neither length divisor occurs anywhere in $m$, even when the lengths are unbounded. This complements the experiments at $v_3(N)=2,6$.
+
+G1 uses exact multiplicative factorization at actual prime bases. G2 does not involve a count inequality. G3 allows both legitimate supplier residues (1 and the residues of order 73). G4 gives a direct contradiction under the stated missing-length hypothesis. An independent skeptic checked the order and supplier argument. Both the supplier theorem and the exclusion corollary passed the standalone Lean check. [Worked 293⁵ cases](GALLARDO_HIRAKAWA_COHEN.md)
+
+## A divisor-sum contradiction when 253 divides the length at 3
+
+Closure argument: Excludes every candidate with Euler component 293⁵ for which 253 divides the exponent of 3 plus one.
+
+Write $e=v_3(N)$. Under this length hypothesis $e\ge252$. The factors of the actual 3-component include 23 and 3851 from the length 11 block, and 47 from the length 23 block. Each divides $N$ at least squared. The Euler component supplies two 7s and two 19s. Start with the divisor
+
+$$D=293^5\,3^{16}(7\cdot19\cdot79\cdot86143\cdot23\cdot47\cdot3851)^2.$$
+
+Its abundancy exceeds 1.99952. Raising the 7-component of this divisor to exponent 4 would give abundancy greater than 2, so $7^2\Vert N$. Its actual divisor sum contains 19, which adds to the two copies supplied by the Euler component. Hence $19^4\mid N$. If $23^2\Vert N$, its divisor sum 553 supplies a third 7. If $47^2\Vert N$, its divisor sum 2257 forces the additional prime 37, and even one copy takes the abundancy past 2. Thus 23 and 47 both occur at least to the fourth power. Replacing all three exponents at 19, 23 and 47 by four makes the abundancy exceed 2 (by more than 0.00000126). Each comparison uses exact rationals.
+
+The argument uses actual prime powers, multiplicativity at disjoint sources, parity of ordinary exponents, and monotonicity of abundancy on divisors. It is independent of count inequalities and places no upper bound on any other exponent or the number of primes. The same divisor with only 19 and 23 raised still has abundancy below 2. Neither exact test case $e=2,6$ belongs to this family.
+
+The independent review checked all four gates and the final strict inequality.
+
+## Testing divisibility at the actual prime factors
+
+Closure argument: Reduces exclusion of Euler component 293⁵ to finding one excessive valuation of the actual divisor sum for every admissible multiplier.
+
+For $N>1$, $\sigma(N)>N$. If $\sigma(N)\mid 2N$, the positive integer multiplier has to equal one. Thus nonperfection is equivalent to excess at some prime of the actual divisor sum. Applying this to $N=293^5(399Kt)^2$, where $K=79\cdot86143$, cancels the known Euler divisor sum and reduces the comparison to the two sides of the exact normalized equation. In the other direction, $\sigma(293^5)/2\mid m^2$ forces $399K\mid m$ because $399K$ is squarefree and divides that half-sum. This argument identifies the witness to seek without producing one for every multiplier.
+
+## Two explicit prime factors when 86143 supplies 293
+
+Excludes candidates in which 86143 supplies 293 and either 587 or 3517 is missing. If $293\mid\sigma(86143^f)$ then $293\mid f+1$, because $86143\equiv1\bmod293$. Both 587 and 3517 are genuine prime factors of $\sigma(86143^{292})$, so both divide the integer $N$. This applies to sole and mixed supply for every admissible exponent at 3. Raising the exponent of 86143 cannot remove either factor while it still supplies 293. No count assumption is used. At $v_3(N)=2$ neither prime can send a factor back to 86143. The first has even multiplicative order modulo 86143, and the order of the second is a multiple of 3, which precludes return because $3517\equiv1\bmod3$ and the Euler component already supplies both copies of 3.

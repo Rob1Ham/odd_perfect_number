@@ -1,13 +1,13 @@
 {
-  "timestamp": "2026-11-28T04:59:58Z",
+  "timestamp": "2026-11-28T15:36:55Z",
   "counts": {
-    "total_lean_modules": 1457,
-    "audited_reached_modules": 927,
+    "total_lean_modules": 1460,
+    "audited_reached_modules": 930,
     "unintegrated_modules": 530,
-    "root_direct_imports": 310,
-    "structural_modules": 491,
+    "root_direct_imports": 313,
+    "structural_modules": 494,
     "certificate_chunk_modules": 966,
-    "structural_share_pct": 33.7,
+    "structural_share_pct": 33.8,
     "distinct_mathlib_imports_in_structural": 137,
     "hygiene_violations": 0,
     "mathlib_declarations": 230753,
@@ -178,8 +178,12 @@
         "active": true,
         "description": "Euler exponent a > 1. Split by the odd-valuation primes of the Euler index I = \u03c3(m\u00b2)/q^a.",
         "lean": [
-          "high_euler_half_sum_not_square_of_prime_power_fermat"
+          "high_euler_half_sum_not_square_of_prime_power_fermat",
+          "OddPerfect.Euler293.no_length253",
+          "OddPerfect.Euler293.small_lengths_at_three",
+          "OddPerfect.Euler293Divisibility.exclusion_iff_all_prime_surplus"
         ],
+        "restriction_293": "At 293^5, e=v_3(N) is 2, 6, or even e>6 with gcd(e+1,15)=1 and 253 not dividing e+1. The normalized divisor sum still requires a prime with excess multiplicity for every remaining multiplier.",
         "missing": "Subcase A ((q^d+1)/2 = \u25a1, prime and composite d) isolated to the explicit external modular-forms prerequisite PrimePowerFermatObstruction (Ivorra 2003, Acta Arith. 108(4); Bennett\u2013Skinner 2004, Canad. J. Math. 56(1), Prop. 8.1 \u2014 absent from pinned Mathlib). Subcase B ((q^d+1)/2 \u2260 \u25a1) forces d.Prime unconditionally at |oddVal(I)| = 2, but prime-d Subcase B retains local witnesses (17, 13, 7) and (293, 5, 3) (NO_GO \u00a710).",
         "owner": "Carbon Strategist"
       }
@@ -190,10 +194,10 @@
       "PAUSED": 2
     },
     "claims": {
+      "REDUCTION": 8,
       "REPLAY": 15,
       "CANDIDATE-NEW": 10,
-      "LIBRARY": 6,
-      "REDUCTION": 4
+      "LIBRARY": 6
     },
     "claims_problems": [],
     "count_lp": {
