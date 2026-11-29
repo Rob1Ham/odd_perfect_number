@@ -369,6 +369,7 @@ public import OddPerfect.PerfectSquareCanonical
 public import OddPerfect.PerfectSquareInert
 public import OddPerfect.FiveThirdsDirectSquareCompletion
 public import OddPerfect.FiveThirdsSixtyOneFourLarge
+public import OddPerfect.FiveThirdsSixtyOneFourthLengthThree
 public import OddPerfect.PerfectSquareMissingInert
 public import OddPerfect.FiveThirdsQuarticNonsquare
 public import OddPerfect.FiveThirdsQuarticClosure
