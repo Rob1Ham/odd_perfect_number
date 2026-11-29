@@ -9,6 +9,8 @@ to check every base-61 row of Brent's 2011 factors.gz (plain or gzipped).
 That pass uses python-flint's proved fmpz.is_prime() for archived factors,
 then searches for prime outputs through one billion. Use --check-three-outputs
 and --check-four-small to include the two independent interval constraints.
+--check-residuals also includes the additional published Ochem–Rao factors
+and tests lengths with one or more named outputs against the remaining slots.
 Additional deductions use the base-61 minus rows at 7, 37, 43 and 67 in the
 2000 Millennium tables.
 Sources: https://maths-people.anu.edu.au/~brent/factors.html and
@@ -25,6 +27,7 @@ from pathlib import Path
 from five_thirds_four_small_primes import check_four_small_primes, exponent_ceiling
 from five_thirds_length191 import check_four_remaining
 from five_thirds_prime_outputs import prime_outputs
+from five_thirds_residual_intervals import check_one_known_control, check_residual_intervals, stripped_output
 from five_thirds_three_large import component_intervals, index, limit
 
 PRIME_LIMIT = 2_000_000
@@ -177,6 +180,64 @@ def three_forced_outputs(length, factors):
     return sum(states)
 
 
+def check_published_and_residuals(lengths, outputs, floor, is_prime):
+    """Combine positive published factors with the complete small-factor scan."""
+    table = defaultdict(set)
+    for n, q in outputs:
+        table[n].add(q)
+    cube_exceptions = []
+    square_exceptions = []
+    for n in lengths:
+        residual = stripped_output(n, table[n])
+        residue = pow(residual, 5, 61**3)
+        if residue == 1:
+            cube_exceptions.append(n)
+        if residue % 61**2 == 1:
+            square_exceptions.append(n)
+    print(f'Residual fifth powers equal to one modulo 61²: {square_exceptions}; '
+          f'modulo 61³: {cube_exceptions}')
+    source = Path(__file__).with_name('five_thirds_ochem_factors.txt')
+    for line in source.read_text().splitlines():
+        if line.startswith('#') or not line.strip():
+            continue
+        base, n, q = map(int, line.split())
+        assert base == 61 and is_prime(n) and is_prime(q) and q > 65
+        assert pow(61, n, q) == 1 and 61 % q != 1
+        table[n].add(q)
+
+    forbidden = [n for n in lengths if any(q % 3 == 1 for q in table[n])]
+    keep = [n for n in lengths if n not in forbidden]
+    print(f'Additional published forbidden outputs exclude {len(forbidden)} lengths: {forbidden}')
+    print(f'{len(keep)} lengths remain after the published factor tests.')
+    excluded = []
+    for n in keep:
+        # Named primes below the supplier are distinct from it by size.
+        # The final scan found every prime up to floor. Stripping additional
+        # named primes above floor preserves the bound on residual factors.
+        known = sorted(table[n])
+        if any(q > 10**32 and pow(q, 5, 61**3) == 1 for q in known):
+            print(f'Open possible supplier coincidence at {n}.')
+            continue
+        if len(known) >= 3 and known[2] < 10**32:
+            try:
+                three_forced_outputs(n, known[:3])
+                excluded.append(n)
+            except ValueError as exc:
+                print(f'Open three-output intervals at {n}: {exc}')
+        elif known and len(known) <= 5:
+            result = check_residual_intervals(n, known, floor, is_prime=is_prime)
+            if result.excluded:
+                excluded.append(n)
+            elif len(known) >= 2:
+                print(f'Open residual interval at {n}: {result.obstruction}')
+    check_one_known_control(is_prime)
+    survivors = [n for n in keep if n not in excluded]
+    print(f'Residual and three-output exclusions ({len(excluded)}): {excluded}')
+    print(f'{len(survivors)} numerical candidates remain, first {survivors[:6]}, '
+          f'last {survivors[-1] if survivors else None}.')
+    return survivors
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--brent-archive', type=Path, metavar='PATH',
@@ -189,7 +250,11 @@ def main():
                         help='also replay exact support intervals for lengths having three forced outputs')
     parser.add_argument('--check-four-small', action='store_true',
                         help='also check the four smallest free primes and the resulting height ceiling')
+    parser.add_argument('--check-residuals', action='store_true',
+                        help='also replay the additional published and residual factor tests')
     args = parser.parse_args()
+    if args.check_residuals and not (args.check_three_outputs and args.check_four_small):
+        parser.error('--check-residuals follows --check-three-outputs and --check-four-small.')
     if args.prime_bound < 2:
         parser.error('The prime-output bound must be at least two.')
     if (args.write_prime_outputs or args.check_three_outputs or args.check_four_small) and not args.brent_archive:
@@ -271,6 +336,9 @@ def main():
         print(f'Exponent at most {ceiling}; {len(keep)} candidate lengths remain.')
         if keep:
             print('First remaining lengths:', *keep[:10], 'Largest:', keep[-1])
+
+    if args.check_residuals:
+        check_published_and_residuals(keep, outputs, args.prime_bound, is_prime)
 
 
 if __name__ == '__main__':

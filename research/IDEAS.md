@@ -1,5 +1,11 @@
 # Current proof ideas
 
+### How much room remains for the prime outputs at 61?
+
+In the eleven-prime branch with at most two primes one modulo three, reserve 61 and its large fifth-root supplier. In the case of eight cofactor primes, the product of the first four of the six other primes can be bounded by enclosing their abundancy contributions. Feed these four primes into the ordered height argument. Independently, a length forcing three named primes below the supplier leaves at most three unrestricted positions. Test both arguments against the 819 certified prime lengths.
+
+On the construction side, strip the known prime factors, with multiplicity, from the geometric sum at 61. If the residual is not a fifth root of unity modulo a power of 61, at least one of its prime factors fails that same test. This would force a prime distinct from the large supplier even when no factor of the residual is known. Try the smallest remaining length, 233, then check whether the extra prime closes any of the remaining three-position intervals. The spoof and local tests require an actual divisor of the geometric sum and allow prime powers and supplier reuse. The count test leaves the unrestricted count rays. The size test uses exact outward bounds. A straddling interval leaves its length open.
+
 ### Can the length at 61 be composite?
 
 In the eleven-prime, two-residue branch put $L=v_{61}(d)+1$. Since $L\le21533<147^2$, a composite $L$ has a prime factor at most 146. The known forbidden factors and the remaining rows in Brent’s base-61 tables account for all such primes except 5, 43 and 67 (and the previously treated 53 and 107). At 43 and 67, two large prime outputs cannot be the required fifth-root supplier. A third large prime contradicts the established support bound. At 5 the forced primes 131 and 21491 and that supplier leave at most four free bases. Separately, the same interval argument at 191 would remove the first admissible prime length.
