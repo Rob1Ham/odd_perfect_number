@@ -23,6 +23,8 @@ A lower bound (a floor) closes a branch only when it meets an upper bound (a cei
 | Distinct prime divisors of N | Exact 5 and at most two prime fourth powers, E=v₃(N) | 1255 | 3E+⌊E/4⌋ | Gives a computable finite set at each E. The surplus bound gives E≥572 and separate arguments exclude 101 or 103 dividing E+1 | A bound on E or a uniform exclusion of the remaining lengths. [Finite decision](../OddPerfect/FiveThirdsFixedExponentClosure.lean) · [101 exclusion](../OddPerfect/FiveThirdsLength101.lean) |
 | E=v₃(N) | Exact-five two-high family, k ordinary square prime bases congruent to 1 modulo 3 | 572 | 1+k+⌊(k−571)/2⌋ | The supplier length valuation v requires k≥2v+571. Every fixed-exponent test below 572 returns false | An absolute bound on E or an obstruction for unbounded surplus. [Surplus and product proof](../OddPerfect/FiveThirdsSurplusClosure.lean) |
 
+| 1,252nd smallest exponent-two prime divisor | Exact 5 and at most two prime fourth powers | Greater than 1,000 | One finite B independent of N | B has no numerical value in the formal result. The upper bound rules out every support with fewer than 1,252 such primes in the interval | Eliminate those possible sets of divisors or bound their contribution to the divisor sum. [Uniform finite interval](../OddPerfect/FiveThirdsBrunConvergence.lean) |
+
 ## Count models
 
 The [strategy review](STRATEGY_REVIEW.md#what-survives-the-calculation) gives the baseline, target-reuse comparison, audited modulo-five cut and an exact unbounded family remaining after all three. An improvement can remove one direction while others remain. A single printed ray is only one witness for the relaxation.

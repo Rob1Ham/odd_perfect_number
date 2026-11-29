@@ -781,6 +781,10 @@ A separate three-source computation also excludes the 544 pairs. Thirteen except
 
 The Lean certificate interface now takes a finite table of verified Jacobi signs. If its parity check detects every nonempty subset, the residuals require at least as many distinct supporting primes as rows. Independent small dependent, independent and zero-symbol controls passed. The large external sign tables still need corresponding Lean arithmetic certificates. [Jacobi table interface](../OddPerfect/FiveThirdsQuadraticCharacters.lean)
 
+## Uniform finite interval for 1,252 ordinary prime divisors
+
+A full project build and audit covered 11,556 named theorems and 70,662 project declarations. This completes the analytic premise of the previous reduction and excludes escape beyond every finite support interval for the first 1,252 ordinary prime divisors. No fixed exponent or numerical value for the cutoff is assumed. The previously constructed deficient approximants and the unbounded count relaxation remain available for testing further exclusions. [Verified statements](CLAIMS.md) · [Proof](../OddPerfect/FiveThirdsBrunConvergence.lean)
+
 
 ## The twelve-prime two-residue family with 41
 
