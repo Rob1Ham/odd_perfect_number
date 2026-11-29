@@ -1,15 +1,18 @@
 {
-  "timestamp": "2026-11-29T03:48:40Z",
+  "timestamp": "2026-11-29T03:52:50Z",
   "counts": {
-    "total_lean_modules": 1605,
-    "audited_reached_modules": 1075,
-    "unintegrated_modules": 530,
-    "root_direct_imports": 351,
-    "structural_modules": 639,
+    "total_lean_modules": 1621,
+    "audited_reached_modules": 1082,
+    "unintegrated_modules": 539,
+    "root_direct_imports": 352,
+    "structural_modules": 655,
     "certificate_chunk_modules": 966,
-    "structural_share_pct": 39.8,
+    "structural_share_pct": 40.4,
     "distinct_mathlib_imports_in_structural": 145,
-    "hygiene_violations": 0
+    "hygiene_violations": 0,
+    "mathlib_declarations": 230753,
+    "project_structural_declarations": 4991,
+    "project_certificate_declarations": 41648
   },
   "hygiene_violations": [],
   "research_frontier": {
@@ -174,6 +177,8 @@
           "linear_euler_unique_source_right_forcing",
           "linear_euler_right_branch_structure",
           "two_prime_witness_iff_cofactor",
+          "five_thirds_card_ge_twelve_of_length_fifty_three",
+          "five_thirds_sixty_one_ge_eighty_two_of_card_le_eleven",
           "joint_supplier_forces_two_targets",
           "cofactor_exponents_mod_six",
           "sixty_one_exponent_four_or_ge_fifty_two",
@@ -229,10 +234,10 @@
       "PAUSED": 2
     },
     "claims": {
-      "REDUCTION": 56,
+      "REDUCTION": 60,
       "REPLAY": 20,
       "CANDIDATE-NEW": 10,
-      "LIBRARY": 6
+      "LIBRARY": 7
     },
     "claims_problems": [],
     "count_lp": {
@@ -276,11 +281,17 @@
   "unintegrated_tracks": [
     {
       "track": "Other Unintegrated Modules",
-      "total_modules": 14,
+      "total_modules": 23,
       "top_level_modules": [
         "OddPerfect.ExceptionalBlockCoprimeFactorizationAndTargetRouting",
         "OddPerfect.ExceptionalEuler42And486FactorDrop",
         "OddPerfect.ExceptionalThreeFree24dAndFourthPowerForcing",
+        "OddPerfect.FiveThirdsEightFortyOneThirdRange",
+        "OddPerfect.FiveThirdsEightFortyOneWindowData",
+        "OddPerfect.FiveThirdsEightFortySeven",
+        "OddPerfect.FiveThirdsFortySevenEightyThree",
+        "OddPerfect.FiveThirdsFortySevenFiftyNine",
+        "OddPerfect.FiveThirdsFortySevenWindowData",
         "OddPerfect.GlobalTier2WaveRObstruction",
         "OddPerfect.GlobalTier2WaveSObstruction",
         "OddPerfect.KummerBinomialAndCentralChooseObstruction",
@@ -293,19 +304,21 @@
         "OddPerfect.SixthPowerFreeSharpenedPureCollisionCaps",
         "OddPerfect.SixthPowerFreeTargetReuseObstruction"
       ],
-      "fresh_olean": 0,
+      "fresh_olean": 11,
       "stale_olean": 0,
-      "unbuilt": 14,
-      "ready_pct": 0.0
+      "unbuilt": 12,
+      "ready_pct": 47.8
     },
     {
-      "track": "DeficientFour & \u03c9(N) \u2265 6 (background \u2014 Yang\u2013Togb\u00e9 / Gradshtein)",
-      "total_modules": 27,
-      "top_level_modules": [],
-      "fresh_olean": 0,
-      "stale_olean": 0,
-      "unbuilt": 27,
-      "ready_pct": 0.0
+      "track": "HarmonicRange (background \u2014 Cohen\u2013Sorli odd harmonic exclusion)",
+      "total_modules": 322,
+      "top_level_modules": [
+        "OddPerfect.HarmonicTauSmooth"
+      ],
+      "fresh_olean": 67,
+      "stale_olean": 16,
+      "unbuilt": 239,
+      "ready_pct": 20.8
     },
     {
       "track": "CountBound47 (background \u2014 \u03a9(N) \u2265 47)",
@@ -316,20 +329,18 @@
         "OddPerfect.CountBound47",
         "OddPerfect.CountChain45"
       ],
-      "fresh_olean": 0,
-      "stale_olean": 0,
-      "unbuilt": 167,
-      "ready_pct": 0.0
+      "fresh_olean": 7,
+      "stale_olean": 2,
+      "unbuilt": 158,
+      "ready_pct": 4.2
     },
     {
-      "track": "HarmonicRange (background \u2014 Cohen\u2013Sorli odd harmonic exclusion)",
-      "total_modules": 322,
-      "top_level_modules": [
-        "OddPerfect.HarmonicTauSmooth"
-      ],
+      "track": "DeficientFour & \u03c9(N) \u2265 6 (background \u2014 Yang\u2013Togb\u00e9 / Gradshtein)",
+      "total_modules": 27,
+      "top_level_modules": [],
       "fresh_olean": 0,
       "stale_olean": 0,
-      "unbuilt": 322,
+      "unbuilt": 27,
       "ready_pct": 0.0
     }
   ],
@@ -426,7 +437,7 @@
   "recommendations": [
     "[ACTIVE A1] Missing ingredient: r\u2080 \u2223 m_L eliminated unconditionally (IDEAS #9), and Branch R1 (r\u2080 \u2223 g_R) restricted to r\u2080 \u2261 1 mod 4, non-Fermat 4\u2113 \u2223 q \u2212 1, A < r\u2080^(v_{r\u2080}(I)), k_R \u2264 2b, and b = 1 \u21d2 k_R = 1 (IDEAS #11). All 7 remaining local (R1/R2)\u00d7(g_L, g_R) regimes retain abundancy < 2 witnesses (Round 2 pivot budget exhausted for local/valuation attacks).",
     "[ACTIVE A_GT1] Missing ingredient: Subcase A ((q^d+1)/2 = \u25a1, prime and composite d) isolated to the explicit external modular-forms prerequisite PrimePowerFermatObstruction (Ivorra 2003, Acta Arith. 108(4); Bennett\u2013Skinner 2004, Canad. J. Math. 56(1), Prop. 8.1 \u2014 absent from pinned Mathlib). Subcase B ((q^d+1)/2 \u2260 \u25a1) forces d.Prime unconditionally at |oddVal(I)| = 2, but prime-d Subcase B retains local witnesses (17, 13, 7) and (293, 5, 3) (NO_GO \u00a710).",
-    "[LIABILITY] 530 unintegrated modules. Harvest only those on an active branch's critical path; archive the rest.",
+    "[LIABILITY] 539 unintegrated modules. Harvest only those on an active branch's critical path; archive the rest.",
     "Policy: harvesting, floor-raising and count tightening are not progress unless they change BRANCH_MAP, FLOOR_CEILING or the count-LP status (see NO_GO.md)."
   ]
 }
