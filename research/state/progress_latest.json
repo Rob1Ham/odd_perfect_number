@@ -1,13 +1,13 @@
 {
-  "timestamp": "2026-11-29T08:05:21Z",
+  "timestamp": "2026-11-29T08:28:48Z",
   "counts": {
-    "total_lean_modules": 1755,
-    "audited_reached_modules": 1230,
+    "total_lean_modules": 1762,
+    "audited_reached_modules": 1237,
     "unintegrated_modules": 525,
-    "root_direct_imports": 382,
-    "structural_modules": 789,
+    "root_direct_imports": 383,
+    "structural_modules": 796,
     "certificate_chunk_modules": 966,
-    "structural_share_pct": 45.0,
+    "structural_share_pct": 45.2,
     "distinct_mathlib_imports_in_structural": 153,
     "hygiene_violations": 0,
     "mathlib_declarations": 230753,
@@ -262,13 +262,21 @@
       "PAUSED": 2
     },
     "claims": {
-      "REDUCTION": 114,
+      "REDUCTION": 119,
       "REPLAY": 23,
       "CANDIDATE-NEW": 10,
       "LIBRARY": 9
     },
     "claims_problems": [],
     "count_lp": {
+      "ROOT": {
+        "status": "unbounded",
+        "objective": "omega",
+        "n_constraints": 0,
+        "ray": {
+          "omega": "1"
+        }
+      },
       "A1": {
         "status": "unbounded",
         "objective": "total",

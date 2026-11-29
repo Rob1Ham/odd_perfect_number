@@ -736,3 +736,7 @@ The master merge also incorporates the exact-5 fork theorem. If an odd perfect n
 ## Combined audit of divisor-sum approximations and residual prime bounds
 
 The master merge retains all 156 distinct claim entries from both audited parents. The combined root built in 10,284 jobs, and the axiom audit checked 11,349 named theorems and 68,979 project declarations. Both the exact-5 support restriction and the construction approaching five-thirds pass alongside the independent cofactor results. [Registered claims](CLAIMS.md) · [Branch map](BRANCH_MAP.md)
+
+## Fixed-exponent finiteness and the 101-divisible lengths
+
+**Branch impact.** At exact 5 with at most two prime fourth powers, each fixed exponent at 3 now gives an explicit finite set containing every solution. Exponents with 101 dividing E+1 are impossible, including the first fixed input E=100. Each odd-multiplicity inert prime of the supplier fifth block outside 5 requires a distinct simple terminal prime of σ(3ᴱ). E remains unbounded. **Gate record.** Independent review checked the role of the high supplier, both length transfers, the incoming valuation at an ordinary square, the capacity of each target and the strict increase in prime orders. Lean audited 11,380 named theorems and 69,131 project declarations. **Classification.** REDUCTION. [Finite decision](../OddPerfect/FiveThirdsFixedExponentClosure.lean) · [101 exclusion](../OddPerfect/FiveThirdsLength101.lean) · [Prior art](FIVE_THIRDS_PRIOR_ART.md#finite-search-at-a-fixed-exponent-of-three)
