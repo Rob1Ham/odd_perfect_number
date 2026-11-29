@@ -27,12 +27,9 @@ private theorem odd_square_tail {S : Finset ℕ} (pr : ∀ q∈S,q.Prime) (lo : 
   · rw [squareControlTail,prod_pow]
     exact (by decide : Even 2).isSquare_pow _
 
-/-- For each tolerance, modulus and cutoff, an odd square has two high primes,
-exactly E−1 ordinary split squares, and a supplier length prime to three.
-It realizes the prescribed balance and exact 3- and 5-adic valuations while
-approaching five thirds from below. -/
-theorem five_thirds_near_maximal_split (M B : ℕ) (hM : 0<M) {ε : ℚ} (hε : 0<ε) :
-    ∃ (e p f k : ℕ) (S U : Finset ℕ), MaximalSplitSeed M B e p f k S ∧
+/-- Properties of the same local square-tail witness, including its index,
+split count, and the valuations at three and five. -/
+@[expose] def MaximalSplitCompletion (M B e p f : ℕ) (S U : Finset ℕ) (ε : ℚ) : Prop :=
       let w := 3^e*p^f*squareControlTail S
       let d := w*squareControlTail U
       let m := (150*M)*3^(e+1)
@@ -42,8 +39,12 @@ theorem five_thirds_near_maximal_split (M B : ℕ) (hM : 0<M) {ε : ℚ} (hε : 
       squareSourcesOne d=S ∧ (squareSourcesOne d).card=e-1 ∧ ¬3∣f+1 ∧
       3*sigma 1 d≡5*d [MOD m] ∧
       (sigma 1 d).factorization 3+1=e ∧ (sigma 1 d).factorization 5=1 ∧
-      5/3-ε<d.abundancyIndex ∧ d.abundancyIndex<5/3 := by
-  obtain ⟨e,p,f,k,S,s⟩ := exists_maximal_split_seed M B hM
+      5/3-ε<d.abundancyIndex ∧ d.abundancyIndex<5/3
+
+/-- An arbitrary maximal split seed can be tuned while preserving its core. -/
+theorem MaximalSplitSeed.exists_completion {M B e p f k : ℕ} {S : Finset ℕ}
+    (s : MaximalSplitSeed M B e p f k S) (hM : 0<M) {ε : ℚ} (hε : 0<ε) :
+    ∃ U : Finset ℕ, MaximalSplitCompletion M B e p f S U ε := by
   let u := 3^e*p^f
   let w := u*squareControlTail S
   let m := (150*M)*3^(e+1)
@@ -132,8 +133,28 @@ theorem five_thirds_near_maximal_split (M B : ℕ) (hM : 0<M) {ε : ℚ} (hε : 
   have od : Odd d := ((((by decide : Odd 3).pow).mul (pp.odd_of_ne_two (by omega)).pow).mul os).mul ou
   have sd : IsSquare d := (((s.threeEven.isSquare_pow 3).mul (s.supplierEven.isSquare_pow p)).mul ss).mul su
   have lcop : ¬3∣f+1 := by rw [s.lengthEq]; have := s.unitThree; omega
-  exact ⟨e,p,f,k,S,U,s,fun q hq => ⟨prU q hq,inert q hq,(props q hq).2⟩,
+  exact ⟨U,fun q hq => ⟨prU q hq,inert q hq,(props q hq).2⟩,
     od,sd,no5,v3,vp,high,eqS,(congrArg Finset.card eqS).trans s.count,lcop,bal,sig3,sig5,near,under⟩
+
+/-- For each tolerance, modulus and cutoff, an odd square has two high primes,
+exactly E−1 ordinary split squares, and a supplier length prime to three.
+It realizes the prescribed balance and exact 3- and 5-adic valuations while
+approaching five thirds from below. -/
+theorem five_thirds_near_maximal_split (M B : ℕ) (hM : 0<M) {ε : ℚ} (hε : 0<ε) :
+    ∃ (e p f k : ℕ) (S U : Finset ℕ), MaximalSplitSeed M B e p f k S ∧
+      let w := 3^e*p^f*squareControlTail S
+      let d := w*squareControlTail U
+      let m := (150*M)*3^(e+1)
+      (∀ q∈U,q.Prime ∧ q%3=2 ∧ (q:ZMod m)= -1 ∧ max (B+5) w<q) ∧
+      Odd d ∧ IsSquare d ∧ ¬5∣d ∧ d.factorization 3=e ∧ d.factorization p=f ∧
+      (d.primeFactors.filter fun r => 4≤d.factorization r)={3,p} ∧
+      squareSourcesOne d=S ∧ (squareSourcesOne d).card=e-1 ∧ ¬3∣f+1 ∧
+      3*sigma 1 d≡5*d [MOD m] ∧
+      (sigma 1 d).factorization 3+1=e ∧ (sigma 1 d).factorization 5=1 ∧
+      5/3-ε<d.abundancyIndex ∧ d.abundancyIndex<5/3 := by
+  obtain ⟨e,p,f,k,S,s⟩ := exists_maximal_split_seed M B hM
+  obtain ⟨U,hU⟩ := s.exists_completion hM hε
+  exact ⟨e,p,f,k,S,U,s,hU⟩
 
 /-- Each of the e−1 chosen split squares supplies exactly one copy of three. -/
 theorem MaximalSplitSeed.split_sigma_three {M B e p f k q : ℕ} {S : Finset ℕ}

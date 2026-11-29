@@ -88,8 +88,19 @@ structure MaximalSplitSeed (M B e p f k : ℕ) (S : Finset ℕ) : Prop where
   balance : 3*sigma 1 (3^e*p^f*squareControlTail S)≡5*(3^e*p^f*squareControlTail S) [MOD (150*M)*3^(e+1)]
   deficient : (3^e*p^f*squareControlTail S).abundancyIndex<5/3
 
-theorem exists_maximal_split_seed (M B : ℕ) (hM : 0<M) :
-    ∃ (e p f k : ℕ) (S : Finset ℕ), MaximalSplitSeed M B e p f k S := by
+/-- A fresh inert prime that detects precisely one supplier-length factor. -/
+structure SplitRejectionPrime (M B e p k r : ℕ) : Prop where
+  prime : r.Prime
+  inert : r%3=2
+  large : max (B+6) ((150*M)*3^(e+1))<r
+  sigmaLarge : sigma 1 (3^e)<r
+  supplierResidue : p≡1 [MOD r^2]
+  lengthDiv : r∣5*k
+  lengthSquareFree : ¬r^2∣5*k
+
+/-- The split seed can carry an arbitrarily late new inert rejection prime. -/
+theorem exists_maximal_split_seed_with_rejection (M B : ℕ) (hM : 0<M) :
+    ∃ (e p f k r : ℕ) (S : Finset ℕ), MaximalSplitSeed M B e p f k S ∧ SplitRejectionPrime M B e p k r := by
   obtain ⟨l, hbig, hl⟩ := Nat.exists_infinite_primes (150*M+B+5)
   let e := l-1
   have leq : e+1=l := Nat.sub_add_cancel hl.pos
@@ -105,10 +116,44 @@ theorem exists_maximal_split_seed (M B : ℕ) (hM : 0<M) :
   have nbound : 2≤n := by
     have := Nat.le_mul_of_pos_right (150*M) (pow_pos (by decide : 0<3) (e+1))
     dsimp [n]; omega
-  obtain ⟨p, hp, pbound, pm⟩ := Nat.exists_prime_gt_modEq_one 10000 npos.ne'
   have h150 : 150∣n := dvd_trans (dvd_mul_right 150 M) (dvd_mul_right (150*M) _)
+  obtain ⟨j, jb, hj⟩ := large_length (T:=1) nbound an 1
+  let _ : NeZero n := ⟨npos.ne'⟩
+  let cut := max (max (B+6) n) (max (max A (6*n*A*j)) (5*j*(n-1)))
+  obtain ⟨r,rcut,hr,rm⟩ := Nat.forall_exists_prime_gt_and_eq_mod (a:=(-1 : ZMod n)) (by simp) cut
+  have rB : max (B+6) n < r := (le_max_left _ _).trans_lt rcut
+  have rA : A < r := ((le_max_left _ _).trans ((le_max_left _ _).trans (le_max_right _ _))).trans_lt rcut
+  have rcoef : 5*j*(n-1) < r := ((le_max_right _ _).trans (le_max_right _ _)).trans_lt rcut
+  have rn : (r+1)≡0 [MOD n] := by
+    apply (ZMod.natCast_eq_natCast_iff _ _ n).mp
+    push_cast
+    simp [rm]
+  have rinert : r%3=2 := by
+    have h := rn.of_dvd (dvd_trans (by decide : 3∣150) h150)
+    change (r+1)%3=0 at h
+    omega
+  let k := j*r*(n-1)
+  have kb : 2<k := by
+    have u := Nat.le_mul_of_pos_right j hr.pos
+    have v := Nat.le_mul_of_pos_right (j*r) (by omega : 0<n-1)
+    dsimp [k]; omega
+  have jcon : k≡j [MOD n] := by
+    apply (ZMod.natCast_eq_natCast_iff _ _ n).mp
+    have un : ((n-1:ℕ):ZMod n) = -1 := by rw [Nat.cast_sub (by omega : 1≤n)]; simp
+    simp only [k,Nat.cast_mul,rm,un]
+    ring
+  have hk := (jcon.mul_left A).trans hj
+  have countEq : 5*k = r*(5*j*(n-1)) := by dsimp [k]; ring
+  have rd : r∣5*k := by rw [countEq]; exact dvd_mul_right _ _
+  have rnot : ¬r^2∣5*k := by
+    rw [countEq,pow_two]
+    intro dv
+    have cpos : 0<5*j*(n-1) := Nat.mul_pos (by omega) (by omega)
+    exact (Nat.not_dvd_of_pos_of_lt cpos rcoef) (Nat.dvd_of_mul_dvd_mul_left hr.pos dv)
+  obtain ⟨p,hp,pbound,pmr⟩ := Nat.exists_prime_gt_modEq_one 10000 (Nat.mul_ne_zero npos.ne' (pow_ne_zero 2 hr.ne_zero))
+  have pm := pmr.of_dvd (dvd_mul_right n (r^2))
+  have pr2 := pmr.of_dvd (dvd_mul_left (r^2) n)
   have p15 := pm.of_dvd (dvd_trans (by decide : 15∣150) h150)
-  obtain ⟨k, kb, hk⟩ := large_length (T:=1) nbound an 1
   have a3mod : A ≡ 1 [MOD 3] := by
     change sigma 1 (3^e) ≡ 1 [MOD 3]
     rw [sigma_one_apply_prime_pow Nat.prime_three,geom_sum_succ]
@@ -143,8 +188,9 @@ theorem exists_maximal_split_seed (M B : ℕ) (hM : 0<M) :
   have pr (q : ℕ) (hq : q∈S) := (props q hq).1
   have fresh (q : ℕ) (hq : q∈S) : ¬q∣u :=
     Nat.not_dvd_of_pos_of_lt up ((le_max_right _ _).trans_lt (props q hq).2.1)
-  refine ⟨e,p,f,k,S,⟨leq ▸ hl,eb,ep,ee,hp,pbound,p15,ff,fe,lf,k3,ku 5 (by decide) (by decide),
-    num,props,?_,?_⟩⟩
+  refine ⟨e,p,f,k,r,S,?_,⟨hr,rinert,rB,rA,pr2,rd,rnot⟩⟩
+  refine ⟨leq ▸ hl,eb,ep,ee,hp,pbound,p15,ff,fe,lf,k3,ku 5 (by decide) (by decide),
+    num,props,?_,?_⟩
   · obtain ⟨v,eq,vm⟩ := split_square_sigma_product S (fun q hq => ⟨pr q hq,(props q hq).2.2⟩)
     have cop := ((Nat.coprime_primes Nat.prime_three hp).mpr (by omega)).pow_left e |>.pow_right f
     have us : sigma 1 u=A*sigma 1 (p^f) := isMultiplicative_sigma.map_mul_of_coprime cop
@@ -167,5 +213,10 @@ theorem exists_maximal_split_seed (M B : ℕ) (hM : 0<M) :
   · change (u*squareControlTail S).abundancyIndex<5/3
     rw [squareControl_index pr fresh]
     exact small
+
+theorem exists_maximal_split_seed (M B : ℕ) (hM : 0<M) :
+    ∃ (e p f k : ℕ) (S : Finset ℕ), MaximalSplitSeed M B e p f k S := by
+  obtain ⟨e,p,f,k,_,S,seed,_⟩ := exists_maximal_split_seed_with_rejection M B hM
+  exact ⟨e,p,f,k,S,seed⟩
 
 end OddPerfect.FiveThirds

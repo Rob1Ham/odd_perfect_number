@@ -842,4 +842,12 @@ The supplier theorem at 23 excludes the subfamily in which every actual order-el
 
 The construction supplies all 522 copies of 23 at length 523. Its lost divisor at 228731 identifies an independent failure of component closure. The next support test is whether the remaining small-prime triples can accommodate all five actual small-base components at once. [Exact replacement and deficiency](tools/five_thirds_twelve_523_replacement.py)
 
+## Transferring congruence tests and constructing cores that pass them
+
+**Branch impact.** One rejecting square-tail signature now excludes an entire class of cores. Conversely, an arbitrarily long list of tests admits explicitly uncompletable two-high cores, even when one candidate nearly attains the required abundancy. The odd perfect existence locus is closed and nowhere dense among canonical cores in the simultaneous congruence topology. For cores divisible by three the fixed-core local-to-global theorem now permits all three-power component lengths. [Formal claims](CLAIMS.md)
+
+**Gate record.** The supplier and the new rejecting factor are genuine primes. The failure at the new prime square uses an exact valuation of one, while the factor itself admits a passing tail. All old moduli pass on one candidate. Both count relaxations retain their unbounded rays. Independent review checked the order of the quantifiers, the unbounded tail exponents, the additional fourth-power component in the general construction and the unchanged high-prime count in the exact-five construction. The full project audit covered 11,807 named theorems and 71,614 declarations.
+
+**Classification.** REDUCTION. The finite calculation of possible tail residues is diagnostic. Its two implementations agree on 14,910 input pairs for moduli one through 35. The quintic finite projection and properness over the field supply the geometric library result. [Exact residue replay](tools/square_residue_test.py) · [Properness](../OddPerfect/PerfectQuinticProper.lean)
+
 With at most thirteen prime divisors, the required order-eleven supplier persists: the published prime divisor of the length-31 sum would otherwise consume a place while supplying no copies of 23. On the finite twelve-prime side, independent gcd and character tests exclude both of the largest families of small-prime triples, those beginning with 401 and 521. [Thirteen-prime proof](FIVE_THIRDS_ABUNDANCY.md#the-supplier-at-thirteen-distinct-primes) · [First-prime tests](FIVE_THIRDS_ABUNDANCY.md#testing-the-smallest-additional-cofactor-prime)

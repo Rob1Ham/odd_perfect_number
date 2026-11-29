@@ -155,3 +155,7 @@ In the two-high shape, requiring exactly E−1 ordinary split squares and requir
 ### The six-class sieve alone has sufficient total square index
 
 Taking all ordinary-size prime bases that pass the first square-divisor test and the six residue classes gives an index exceeding 1111/1000 by the 2,456th surviving prime, 136601. This is an exact finite product over individual eligible primes. Simultaneous closure under incoming prime divisors remains untested by that product. The interval above a sufficiently large cutoff could still have too little reciprocal mass to supply a whole candidate. [Reproduce the comparisons](tools/five_thirds_ordinary_sieve.py)
+
+### No uniform cutoff for recognizing impossible exact-five cores by congruences
+
+For any finite list and any cutoff, a single deficient two-high candidate can pass every test on the list and every modulus up to that cutoff, while its square cofactor comes arbitrarily close to five thirds and the core admits no perfect completion even by tails of three-power lengths. A larger prime square detects the failure. This rules out merely extending a fixed list or combining it with an abundancy tolerance. Selecting tests from the actual factorization of the core divisor sum remains available. [Formal counterexample family](../OddPerfect/FiveThirdsFreshRejection.lean)
