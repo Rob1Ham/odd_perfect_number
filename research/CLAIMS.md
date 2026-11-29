@@ -12,7 +12,7 @@ Classes:
 - `REDUCTION`: a conditional or bookkeeping implication.
 - `LIBRARY`: true, but changes no node of [BRANCH_MAP.md](BRANCH_MAP.md) and no row of [FLOOR_CEILING.md](FLOOR_CEILING.md).
 
-Counts: REPLAY 18, CANDIDATE-NEW 10, REDUCTION 38, LIBRARY 6. Problems detected: 0.
+Counts: REPLAY 18, CANDIDATE-NEW 10, REDUCTION 39, LIBRARY 6. Problems detected: 0.
 
 | Lean name | Statement | Branch | Class | Closest literature / note | Status |
 | --- | --- | --- | --- | --- | --- |
@@ -82,6 +82,7 @@ Counts: REPLAY 18, CANDIDATE-NEW 10, REDUCTION 38, LIBRARY 6. Problems detected:
 | [`OddPerfect.Euler293.outside_three_supplier_of_seventeen`](../OddPerfect/Euler293OutsideThree.lean) | For a perfect number with Euler component 293⁵, exact 3⁶ and 17 present, some prime outside 3, 7, 17, 19, 79, 293, 1093 and 86143 contributes a factor of 3. | `A_GT1` | REDUCTION | Five forbidden geometric-sum outputs restrict the total contribution of the eight specified components to at most five. [Supplier calculation](EULER_293_FACTOR_CHAINS.md#how-many-copies-of-293-must-come-from-other-primes) | in public imports |
 | [`OddPerfect.QuestionTen.question_ten_even_gap`](../OddPerfect/QuestionTenEvenExponents.lean) | In Ochem–Zelinsky Question 10, an even positive exponent difference implies a > 5b at every output size. | `RELATED` | REDUCTION | Formalization of the project's square-quotient argument for [Ochem and Zelinsky’s Question 10](https://arxiv.org/html/2607.19746v1#S5). The algebraic identity gives a complementary integer h with G(y)h ≤ pᵏ. | in public imports |
 | [`OddPerfect.FiveThirds.EightTerminal.free_bases_not_fifty_three`](../OddPerfect/FiveThirdsEightFiftyThreeFull.lean) | An eight-prime exact-four residual cofactor cannot have 53 as its least free prime. The four eligible second primes are excluded. | `A1` | REDUCTION | Finite three-slot interval certificates at the pairs (53,59), (53,71), (53,83) and (53,89). | in public imports |
+| [`OddPerfect.FiveThirds.eight_prefix_regions`](../OddPerfect/FiveThirdsEightPrefixRegions.lean) | At exactly eight residual primes, a least free prime of 41 forces second prime 71. After 47 the second prime is 59 or 83, and after (47,59) the third prime lies from 1487 through 2999. The least prime 53 is excluded. | `A1` | REDUCTION | Four exact interval exclusions after 41 and a separate 6157-interval upper bound after (47,59). [Remaining prime lists](FIVE_THIRDS_ABUNDANCY.md#the-number-of-distinct-primes) | in public imports |
 | [`exists_componentIndex_cardFactors_add_six_le`](../OddPerfect/QuarticTargetCapacity.lean) | Some component index i_p satisfies Ω(i_p) + 6 ≤ Ω(N). | `ROOT` | LIBRARY | none found; relative drop does not bound any parameter (NO_GO §1) | in public imports |
 | [`linear_euler_unique_q_source_and_bound`](../OddPerfect/TothSplitExistence.lean) | At a = 1, a unique prime r₀ \| m has q ∥ σ(r₀^(2e₀)); also 2q < 3 r₀^(2e₀). | `A1` | LIBRARY | NO-PRIOR-FOUND for exact bundle with 2q < 3 r₀^(2e₀), but elementary consequence of q ∥ σ(m²) (BDZ 2013; Dris arXiv:2202.08116; Gallardo 2022) and σ(r₀^(2e₀)) < (3/2) r₀^(2e₀) (literature-checker 2026-11-28). | in public imports |
 | [`sixthPowerFree_total_prime_factor_count`](../OddPerfect/CyclotomicSlopeRegions.lean) | Sixth-power-free ⇒ Ω(N) ≥ 1179. | `A1_SPF` | LIBRARY | floor without ceiling (NO_GO §3) | in public imports |

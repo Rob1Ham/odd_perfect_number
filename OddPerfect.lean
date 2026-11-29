@@ -332,6 +332,8 @@ public import OddPerfect.FiveThirdsSupportCount
 public import OddPerfect.FiveThirdsNineLargePrime
 public import OddPerfect.FiveThirdsResidualCard
 public import OddPerfect.FiveThirdsThirteenChecks
+public import OddPerfect.FiveThirdsEightPrefixRegions
+public import OddPerfect.FiveThirdsTwentyNineWindows
 public import OddPerfect.FiveThirdsEightLengths
 public import OddPerfect.FiveThirdsEightFiftyThreeFull
 public import OddPerfect.QuestionTenEvenExponents
