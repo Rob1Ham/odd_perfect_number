@@ -1,14 +1,14 @@
 {
-  "timestamp": "2026-11-29T09:42:39Z",
+  "timestamp": "2026-11-29T09:43:51Z",
   "counts": {
-    "total_lean_modules": 1806,
-    "audited_reached_modules": 1271,
-    "unintegrated_modules": 535,
-    "root_direct_imports": 389,
-    "structural_modules": 840,
+    "total_lean_modules": 1816,
+    "audited_reached_modules": 1282,
+    "unintegrated_modules": 534,
+    "root_direct_imports": 393,
+    "structural_modules": 850,
     "certificate_chunk_modules": 966,
-    "structural_share_pct": 46.5,
-    "distinct_mathlib_imports_in_structural": 159,
+    "structural_share_pct": 46.8,
+    "distinct_mathlib_imports_in_structural": 161,
     "hygiene_violations": 0,
     "mathlib_declarations": 230753,
     "project_structural_declarations": 4991,
@@ -182,6 +182,7 @@
         "lean": [
           "OddPerfect.FiveThirds.TwelveCapped.five_thirds_thirteen_of_four_fixed_primes",
           "OddPerfect.FiveThirds.CharacterRank.exists_nonempty_square_subproduct",
+          "OddPerfect.FiveThirds.CharacterRank.card_le_of_jacobi_bit_certificate",
           "OddPerfect.FiveThirds.TwelveDisjoint.five_thirds_one_of_three_least_prime_indices_gt_101",
           "linear_euler_unique_q_source_and_bound",
           "universal_half_succ_index_gcd_square_parametrization",
@@ -267,9 +268,9 @@
       "PAUSED": 2
     },
     "claims": {
-      "REDUCTION": 132,
-      "LIBRARY": 11,
-      "REPLAY": 23,
+      "LIBRARY": 12,
+      "REDUCTION": 136,
+      "REPLAY": 24,
       "CANDIDATE-NEW": 10
     },
     "claims_problems": [],
@@ -322,7 +323,7 @@
   "unintegrated_tracks": [
     {
       "track": "Other Unintegrated Modules",
-      "total_modules": 24,
+      "total_modules": 23,
       "top_level_modules": [
         "OddPerfect.ExceptionalBlockCoprimeFactorizationAndTargetRouting",
         "OddPerfect.ExceptionalEuler42And486FactorDrop",
@@ -333,7 +334,6 @@
         "OddPerfect.FiveThirdsFortySevenEightyThree",
         "OddPerfect.FiveThirdsFortySevenFiftyNine",
         "OddPerfect.FiveThirdsFortySevenWindowData",
-        "OddPerfect.FiveThirdsQuadraticCharacters",
         "OddPerfect.GlobalTier2WaveRObstruction",
         "OddPerfect.GlobalTier2WaveSObstruction",
         "OddPerfect.KummerBinomialAndCentralChooseObstruction",
@@ -346,10 +346,10 @@
         "OddPerfect.SixthPowerFreeSharpenedPureCollisionCaps",
         "OddPerfect.SixthPowerFreeTargetReuseObstruction"
       ],
-      "fresh_olean": 12,
+      "fresh_olean": 11,
       "stale_olean": 0,
       "unbuilt": 12,
-      "ready_pct": 50.0
+      "ready_pct": 47.8
     },
     {
       "track": "HarmonicRange (background \u2014 Cohen\u2013Sorli odd harmonic exclusion)",
@@ -479,7 +479,7 @@
   "recommendations": [
     "[ACTIVE A1] Missing ingredient: r\u2080 \u2223 m_L eliminated unconditionally (IDEAS #9), and Branch R1 (r\u2080 \u2223 g_R) restricted to r\u2080 \u2261 1 mod 4, non-Fermat 4\u2113 \u2223 q \u2212 1, A < r\u2080^(v_{r\u2080}(I)), k_R \u2264 2b, and b = 1 \u21d2 k_R = 1 (IDEAS #11). All 7 remaining local (R1/R2)\u00d7(g_L, g_R) regimes retain abundancy < 2 witnesses (Round 2 pivot budget exhausted for local/valuation attacks).",
     "[ACTIVE A_GT1] Missing ingredient: Subcase A ((q^d+1)/2 = \u25a1, prime and composite d) isolated to the explicit external modular-forms prerequisite PrimePowerFermatObstruction (Ivorra 2003, Acta Arith. 108(4); Bennett\u2013Skinner 2004, Canad. J. Math. 56(1), Prop. 8.1 \u2014 absent from pinned Mathlib). Subcase B ((q^d+1)/2 \u2260 \u25a1) forces d.Prime unconditionally at |oddVal(I)| = 2, but prime-d Subcase B retains local witnesses (17, 13, 7) and (293, 5, 3) (NO_GO \u00a710).",
-    "[LIABILITY] 535 unintegrated modules. Harvest only those on an active branch's critical path; archive the rest.",
+    "[LIABILITY] 534 unintegrated modules. Harvest only those on an active branch's critical path; archive the rest.",
     "Policy: harvesting, floor-raising and count tightening are not progress unless they change BRANCH_MAP, FLOOR_CEILING or the count-LP status (see NO_GO.md)."
   ]
 }

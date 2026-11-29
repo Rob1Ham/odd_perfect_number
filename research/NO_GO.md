@@ -147,3 +147,7 @@ Let u=3ᴱpᶠ be a deficient seed that already meets the local requirements. At
 ### The order-count bound still permits arbitrarily close deficient controls
 
 In the two-high shape, requiring exactly E−1 ordinary split squares and requiring the supplier length to be coprime to three gives the extreme v=0 of the exact balance. Positive odd squares of this type pass any prescribed finite list of balance congruences and can have abundancy arbitrarily close to 5/3 from below with the exact valuations at three and five. This rules out a uniform positive gap from those tests while E may vary. Checking nonprescribed primes selected from the actual component factorizations remains available. [Formal construction](../OddPerfect/FiveThirdsSplitNear.lean)
+
+### The six-class sieve alone has sufficient total square index
+
+Taking all ordinary-size prime bases that pass the first square-divisor test and the six residue classes gives an index exceeding 1111/1000 by the 2,456th surviving prime, 136601. This is an exact finite product over individual eligible primes. Simultaneous closure under incoming prime divisors remains untested by that product. The interval above a sufficiently large cutoff could still have too little reciprocal mass to supply a whole candidate. [Reproduce the comparisons](tools/five_thirds_ordinary_sieve.py)

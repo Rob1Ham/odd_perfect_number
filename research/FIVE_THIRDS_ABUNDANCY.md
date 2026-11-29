@@ -340,7 +340,7 @@ python3 research/tools/five_thirds_twelve_pairs.py --write-pairs /tmp/five-third
 python3 research/tools/five_thirds_twelve_rank_five.py
 ```
 
-The pair replay also uses a C++17 compiler. It writes one pair per line. The character exclusions are exact external integer computations. Lean proves the unrestricted thirteen-prime implication when 2063 and 3329 also divide the witness. It also proves that every family with more residuals than supporting primes has a nonempty square subproduct. [Witness theorem](../OddPerfect/FiveThirdsTwelveFixedExclusion.lean) · [General square-subproduct theorem](../OddPerfect/FiveThirdsCharacterRank.lean)
+The pair replay also uses a C++17 compiler. It writes one pair per line. The character exclusions are exact external integer computations. Lean proves the unrestricted thirteen-prime implication when 2063 and 3329 also divide the witness. It also proves that every family with more residuals than supporting primes has a nonempty square subproduct. [Witness theorem](../OddPerfect/FiveThirdsTwelveFixedExclusion.lean) · [General square-subproduct theorem](../OddPerfect/FiveThirdsCharacterRank.lean) · [Certified Jacobi sign tables](../OddPerfect/FiveThirdsQuadraticCharacters.lean)
 
 
 ### Which cofactor primes can accompany 41 alone?
