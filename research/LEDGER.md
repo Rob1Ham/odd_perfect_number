@@ -655,3 +655,9 @@ The combined default build passed all 9,284 jobs. The audit covered 11,007 named
 With exact components $5,3^2,13^2,61^4$, four further distinct primes must occur to exponent at least four. This removes the last configurations with exactly three further high primes, including exponents at 21491 of unrestricted length. A catalogue of 149 possible small-square pairs and a uniform abundancy bound for arbitrarily many large prime squares exclude every configuration in that family.
 
 **Verification.** The project build and audit covered 11,036 named theorems and 66,756 declarations. The two count theorems and the finite certificate passed the foundational audit. The classification is REDUCTION. The case with four further high exponents and the case with a different exponent at 61 remain open. [Registered results](CLAIMS.md) · [Derivation and literature](FIVE_THIRDS_MORDELL_RESEARCH.md#five-prime-fourth-powers-for-the-full-exact-prefix)
+
+## Removing the exact exponent at 61
+
+In the exact $5,3^2,13^2$ branch, factorization at 61 now gives a condition on infinitely many possible exponents. At least five distinct prime fourth powers divide the number if $5∣v_{61}(N)+1$, or more generally if both 131 and 21491 are present. The proof counts four further high primes outside the fixed components even with unbounded powers of 61 in the square outputs.
+
+**Verification.** The combined build and full axiom audit passed for 11,076 named theorems and 66,904 project declarations. The classification is REDUCTION. Cases missing either 131 or 21491 remain outside this deduction. [Registered results](CLAIMS.md) · [Proof and arithmetic replay](FIVE_THIRDS_MORDELL_RESEARCH.md#five-prime-fourth-powers-when-the-exponent-at-61-varies)
