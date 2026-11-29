@@ -244,10 +244,13 @@ def check_eighteen_copy_control(prove_primes=False):
             verify_prime(z)
         known = (61, Q, p, 41, q, *outputs)
         assert len(set(known)) == len(known) and set(known).isdisjoint({3, 5, 13})
-        # Every known exponent is at least four. The infinite geometric
-        # product bounds every exponent from above.
-        low = prod(Fraction(z**5 - 1, (z-1)*z**4) for z in known)
-        high = prod(Fraction(z, z-1) for z in known)
+        # The intervals hold for any three distinct primes above the cutoff,
+        # disjoint from 41, 61 and the compulsory outputs by their sizes.
+        cutoff = 10**18
+        assert min(Q, p, q) > cutoff and max(outputs) < cutoff
+        fixed = (61, 41, *outputs)
+        low = prod(Fraction(z**5 - 1, (z-1)*z**4) for z in fixed)
+        high = prod(Fraction(z, z-1) for z in fixed) * Fraction(cutoff, cutoff-1)**3
         assert low < high < target
         # For a single additional base, 1+1/b <= H(b^e) < b/(b-1).
         assert ceil(low / (target-low)) == floor(target / (target-high)) == 45
@@ -267,8 +270,54 @@ def check_eighteen_copy_control(prove_primes=False):
             assert lo * Fraction(b**5-1, (b-1)*b**4) > target
             rows.append((a, b))
         assert rows == expected
-    print("At length 107 on 61, the exact eighteen-copy component cannot fit eleven "
-          "primes when the length at 41 is divisible by five or seventeen.")
+    print("With three cofactor primes above 10^18, lengths divisible by five or seventeen "
+          "at 41 require at least twelve distinct primes in the original number. "
+          "This includes the exact eighteen-copy control with 107 dividing the length at 61.")
+
+
+def check_three_large_with_41():
+    """Exclude zero to three further primes once the exponent at 41 is at least six."""
+    target = Fraction(65, 61)
+
+    def index(p, e):
+        return Fraction(p**(e+1)-1, (p-1)*p**e)
+
+    def limit(p):
+        return Fraction(p, p-1)
+
+    # At 47 and 53, the only positive eligible exponents below ten are four
+    # and six. The last row forces 29 and a divisor with excessive index.
+    for p, length, q in [(47, 5, 31), (47, 7, 43), (53, 5, 5581), (53, 7, 29)]:
+        verify_prime(q)
+        assert sum(p**i for i in range(length)) % q == 0
+        assert q % 3 == 1 and q != 61 or index(61, 4)*index(p, 4)*index(q, 4) > target
+
+    def exclude(first, slots, low, high):
+        if low >= target:
+            return
+        if slots == 0:
+            assert high <= target, (first, low, high)
+            return
+        # If high reached the target, arbitrarily large next primes could
+        # remain. Check this at every prefix before computing a finite cap.
+        assert high < target, (first, slots, low, high)
+        first = max(first, ceil(low/(target-low)))
+        # For remaining primes at least a, Bernoulli gives
+        # 1-slots/a <= (1-1/a)^slots <= high/target.
+        last = floor(slots*target/(target-high))
+        for p in range(first+(5-first)%6, last+1, 6):
+            if any(p % d == 0 for d in range(2, isqrt(p)+1)):
+                continue
+            e = 10 if p in (47, 53) else 4
+            exclude(p+1, slots-1, low*index(p, e), high*limit(p))
+
+    low = index(61, 106)*index(41, 6)
+    high = limit(61)*limit(41)*limit(10**18)**3
+    for slots in range(4):
+        exclude(5, slots, low, high)
+    print("At exponent at least 106 on 61 and at least six on 41, three cofactor "
+          "primes above 10^18 leave no completion with at most eight cofactor primes. "
+          "The separate length-five test covers exact exponent four on 41.")
 
 
 def check_odd_square_controls():
@@ -313,4 +362,5 @@ if __name__ == "__main__":
     check_two_generation_control()
     check_twelve_copy_control()
     check_eighteen_copy_control(args.prove_eighteen_primes)
+    check_three_large_with_41()
     check_odd_square_controls()
