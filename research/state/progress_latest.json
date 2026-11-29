@@ -1,14 +1,14 @@
 {
-  "timestamp": "2026-11-29T09:43:51Z",
+  "timestamp": "2026-11-29T09:55:44Z",
   "counts": {
-    "total_lean_modules": 1816,
-    "audited_reached_modules": 1282,
+    "total_lean_modules": 1818,
+    "audited_reached_modules": 1284,
     "unintegrated_modules": 534,
-    "root_direct_imports": 393,
-    "structural_modules": 850,
+    "root_direct_imports": 395,
+    "structural_modules": 852,
     "certificate_chunk_modules": 966,
-    "structural_share_pct": 46.8,
-    "distinct_mathlib_imports_in_structural": 161,
+    "structural_share_pct": 46.9,
+    "distinct_mathlib_imports_in_structural": 162,
     "hygiene_violations": 0,
     "mathlib_declarations": 230753,
     "project_structural_declarations": 4991,
@@ -180,6 +180,9 @@
         "missing": "r\u2080 \u2223 m_L eliminated unconditionally (IDEAS #9), and Branch R1 (r\u2080 \u2223 g_R) restricted to r\u2080 \u2261 1 mod 4, non-Fermat 4\u2113 \u2223 q \u2212 1, A < r\u2080^(v_{r\u2080}(I)), k_R \u2264 2b, and b = 1 \u21d2 k_R = 1 (IDEAS #11). All 7 remaining local (R1/R2)\u00d7(g_L, g_R) regimes retain abundancy < 2 witnesses (Round 2 pivot budget exhausted for local/valuation attacks).",
         "owner": "Carbon Strategist",
         "lean": [
+          "OddPerfect.FiveThirds.five_thirds_thirteen_not_dvd_47_length",
+          "OddPerfect.FiveThirds.five_thirds_thirteen_not_dvd_83_length",
+          "OddPerfect.FiveThirds.TwelveConstruction.candidate_relative_deficit",
           "OddPerfect.FiveThirds.TwelveCapped.five_thirds_thirteen_of_four_fixed_primes",
           "OddPerfect.FiveThirds.CharacterRank.exists_nonempty_square_subproduct",
           "OddPerfect.FiveThirds.CharacterRank.card_le_of_jacobi_bit_certificate",
@@ -239,7 +242,7 @@
           "five_thirds_fourth_251_exponent_ge_thirty_of_card_le_thirteen",
           "five_thirds_fourth_card_ge_thirteen_of_remaining_checks"
         ],
-        "restriction_5": "With Euler component 5 and exactly two primes one modulo three in N/5, the exponent at 61 is four, 52, or at least 106. At most eleven distinct prime divisors of the original number force the exponent plus one at 61 to be a prime in an explicit Lean list of 347 from 233 to 10733 after the supplier-height, residual interval and forbidden-factor checks. The full arithmetic replay excludes every length in this eleven-prime two-residue slice. Its terminal checks still await Lean integration. At twelve primes an exact external arithmetic replay excludes joint divisibility by 41 and 47. Every one of the 544 pairs fails the five-source character test. With 41 alone prescribed, the least cofactor prime outside 41 and 61 is one of 53, 59, 71, 83 or 89 in the arithmetic replay. The exponent is four modulo six. Length multiples of 107 are excluded. At most three cofactor primes exceed 600000000 and at most two exceed 10^17, including an order-five supplier p above 10^32 with 61^18 dividing p^5\u22121. All cofactor exponents are zero or four modulo six. At any exponent of 61, fourteen specific base and length-divisor combinations are excluded by tabulated prime factors. At exact 61^4, a cofactor with at most nine distinct primes must supply at least 51 copies of 21491 and contains a prime above 10^31. The exact-four branch requires at least twelve distinct primes in the original number, and at least fifteen if either 257 or 65537 occurs. At 29 the exponent is 18 or at least 96, and every prime dividing its divisor sum is at least 227, for any exponent of 61. At exact fourth power, a length multiple of 19 at 29 requires thirteen distinct primes, a length multiple of 29 at 251 requires fourteen, and 29 at twelve distinct primes requires 207 total factors with multiplicity. Four of the forty pair checks have kernel certificates, leaving 36 explicit checks for thirteen distinct primes. Larger prime supports and the higher-exponent branch remain open."
+        "restriction_5": "With Euler component 5 and exactly two primes one modulo three in N/5, the exponent at 61 is four, 52, or at least 106. At most eleven distinct prime divisors of the original number force the exponent plus one at 61 to be a prime in an explicit Lean list of 347 from 233 to 10733 after the supplier-height, residual interval and forbidden-factor checks. The full arithmetic replay excludes every length in this eleven-prime two-residue slice. Its terminal checks still await Lean integration. At twelve primes an exact external arithmetic replay excludes joint divisibility by 41 and 47. Every one of the 544 pairs fails the five-source character test. The complete external companion replay excludes 41 itself under the twelve-prime cap. The least cofactor prime apart from 61 is one of 23, 29, 47, 53, 59, 71, 83, 89 or 101. Lean proves the thirteen-prime implication when 47, 2063 and 3329 also occur. At all support sizes the published component factors at 47 and 83 rule out lengths divisible by 13 at those bases. The exponent is four modulo six. Length multiples of 107 are excluded. At most three cofactor primes exceed 600000000 and at most two exceed 10^17, including an order-five supplier p above 10^32 with 61^18 dividing p^5\u22121. All cofactor exponents are zero or four modulo six. At any exponent of 61, fourteen specific base and length-divisor combinations are excluded by tabulated prime factors. At exact 61^4, a cofactor with at most nine distinct primes must supply at least 51 copies of 21491 and contains a prime above 10^31. The exact-four branch requires at least twelve distinct primes in the original number, and at least fifteen if either 257 or 65537 occurs. At 29 the exponent is 18 or at least 96, and every prime dividing its divisor sum is at least 227, for any exponent of 61. At exact fourth power, a length multiple of 19 at 29 requires thirteen distinct primes, a length multiple of 29 at 251 requires fourteen, and 29 at twelve distinct primes requires 207 total factors with multiplicity. Four of the forty pair checks have kernel certificates, leaving 36 explicit checks for thirteen distinct primes. Larger prime supports and the higher-exponent branch remain open."
       },
       {
         "id": "A_GT1",
@@ -268,8 +271,8 @@
       "PAUSED": 2
     },
     "claims": {
-      "LIBRARY": 12,
-      "REDUCTION": 136,
+      "LIBRARY": 13,
+      "REDUCTION": 138,
       "REPLAY": 24,
       "CANDIDATE-NEW": 10
     },

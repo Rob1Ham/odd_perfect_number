@@ -331,6 +331,8 @@ public import OddPerfect.FiveThirdsFourBillionPrimes
 public import OddPerfect.FiveThirdsHeightCandidates
 public import OddPerfect.FiveThirdsTwelveFixedExclusion
 public import OddPerfect.FiveThirdsQuadraticCharacters
+public import OddPerfect.FiveThirdsGotoOhnoLengths
+public import OddPerfect.FiveThirdsTwelveConstruction
 public import OddPerfect.FiveThirdsResidual233Powers
 public import OddPerfect.FiveThirdsEighteenCopyControl
 public import OddPerfect.FiveThirdsTwentyThreePair

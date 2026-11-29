@@ -2,6 +2,8 @@
 
 **First target.** Rule out a solution with exactly two distinct prime factors congruent to 1 modulo 3. This is the smallest possible case and allows arbitrarily many prime factors congruent to 2 modulo 3. Lean gives an equivalence with the equation $61\sigma(v)=65v$ for positive $v$ whose only possible prime divisor congruent to 1 modulo 3 is 61. The equation forces $v$ to be an odd square. The exponent of 61 is four or at least 52. For every such exponent Lean now proves that every prime occurring in $v$ has exponent 0 or 4 modulo 6. [Lean equivalences](../OddPerfect/FiveThirdsReduction.lean) · [Registered results](CLAIMS.md) · [Arithmetic checker](tools/five_thirds_check.py)
 
+**If 41 divides the witness.** Under the two-residue hypothesis, $41\mid d$ forces at least thirteen distinct prime divisors of $5d$ in an exhaustive arithmetic replay. The argument allows every exponent and every prime size. Lean proves the implication when $47,2063,3329$ also divide $d$, and verifies the general principle relating quadratic characters to the number of supporting primes. [Argument, scope and surviving cases](#which-cofactor-primes-can-accompany-41-alone) · [Witness-level Lean theorem](../OddPerfect/FiveThirdsTwelveFixedExclusion.lean)
+
 **Prior art.** Cohen (1978), p. 525, already analyzes the fixed components $5^1,3^2,13^2$, forces $61^4\mid N$ and prints the residual fraction for the case of equality. Pomerance (1974) gives the factors 131 and 21491. Chein's lemma in Hagis (1980) already forces $3^2\parallel d$ for at most **three** prime divisors $1\bmod3$. The question pursued here is whether all the remaining prime powers can meet both the 13- and 61-adic requirements while keeping just two primes in that residue class. [Claim-by-claim prior-art audit](FIVE_THIRDS_PRIOR_ART.md) · [Cohen's calculation](https://www.fq.math.ca/Scanned/16-6/cohen.pdf#page=3)
 
 With exactly two prime divisors of $d$ that are $1\bmod3$ and $v_{61}(d)=4$, Lean proves that **$5d$ has at least fifteen distinct prime divisors if either 257 or 65537 divides $d$**. Each of those primes, if present, requires six other primes in a specific residue class. The bound for the entire exact-four branch is twelve. At every permitted exponent of 61, Lean also excludes fourteen exponent-length divisors at six specified bases whenever those bases occur. At $v_{61}(d)=52$ the fixed factors and the demands on the remaining primes change. [Proof at 257](../OddPerfect/FiveThirds257.lean) · [Proof at 65537](../OddPerfect/FiveThirds65537.lean) · [Fourteen tabulated witnesses](FIVE_THIRDS_PRIOR_ART.md#exponent-lengths-excluded-by-published-factor-tables) · [Published factor and exponent requirements](FIVE_THIRDS_PRIOR_ART.md#published-factor-and-exponent-requirements)
@@ -352,3 +354,49 @@ For $z≥173$, three primes above $10^8$ already give too small an index: the fo
 The same three-large-prime test works for $z=131,137,149,167$. At 131 it checks every combination of replacements from 41, 61 and 131. On the other side of the split, reserving three places for large primes leaves only three unchosen ordinary bases. Order those bases and compare the product of their fourth-power indices with the product of their limiting indices. If $U$ is the current upper product, $T=65/61$ and $r$ slots remain, $U H(p)^r>T$ implies $p≤rT/(T-U)$ when $U<T$. This gives a finite enumeration. For the four candidates in descending order it visits 7, 38, 175 and 580 prefixes, with no surviving interval. At 113 there is one surviving tuple, $(113,131,239,647)$. Together with 41 and 61 it allows three remaining primes. The four-source test requires four above $10^8$ and excludes it. These checks plus the exclusion at 47 leave $z$ in $\{53,59,71,83,89,101,107\}$. [Middle-range replay](tools/five_thirds_twelve_mid_companions.py)
 
 At 107 the same index test leaves four tuples. At 101 it leaves 78. In both cases three sources force at least three primes above $10^8$. All 82 surviving tuples specify six small bases, leaving at most three large ones. At 107 the possible second outside primes are 113 and 149. At 101 they are 107, 113 and 149. Pooling their component rows as a fourth source gives four independent rows for every tuple after checking all smooth replacements. Consequently the least cofactor prime outside 41 and 61 must belong to $\{53,59,71,83,89\}$. This external arithmetic conclusion uses no upper bound on the unknown prime bases or exponents. [101 and 107 replay](tools/five_thirds_twelve_small_companions.py)
+
+
+For 89, 83, 71 and 59, the index enumeration under the three-large-prime hypothesis leaves 51, 4832, 1861 and 61684 tuples respectively. Every tuple fixes six small primes, so at most three primes can exceed $10^8$. The component tests require four. Only the tuple $(59,197,9413,579281)$ allows 579281 as the replacement for the fifth component of 41. It also fails the rank test. The separate case of at most two large primes fails for all four possible least companions. [Replay of all 68428 tuples](tools/five_thirds_twelve_remaining_companions.py)
+
+**The last companion, 53.** At most two primes above $10^8$ give three independent component rows, including all smooth replacements at 41 and 61. If exactly three primes exceed the cutoff, the next least prime can have 47 values between 311 and 911. The program represents the last small prime by intervals. There are 4800 nonempty intervals after clipping at $10^8$, and four prefixes allow this last position to be omitted. The required small prime factors in each component must fit some such interval. Pooling the fourth-source rows over the 47 possible bases gives four independent rows where at most three are possible.
+
+If four primes exceed the cutoff, the only two other small primes beyond 41, 61 and 53 are 311 and one of 44087, 44111, 44123, 44129 or 44159. A fifth large prime is impossible by the index bound. The four ordinary even-parity rows and all admissible odd choices are tested at each pair. The largest terminal prime admits three odd choices and permits actual shared factors, which the character test handles. Every pair fails. This exhausts the possible companions and proves the computational implication
+$$
+d>0,\quad 3\sigma(d)=5d,\quad
+\#\{p\mid d:p\text{ prime},\ p\equiv1\pmod3\}\le2,\quad 41\mid d
+\quad\Longrightarrow\quad \omega(5d)\ge13 .
+$$
+The case $41\nmid d$ and larger prime supports remain. [Final 53 replay](tools/five_thirds_twelve_companion_53.py)
+
+To reproduce the full implication for 41, run the following from the repository root with python-flint, assertions enabled and a C++17 compiler. The first command reconstructs the small-prime pairs and excludes 47. The remaining commands exhaust the possible least companions.
+
+```sh
+python3 research/tools/five_thirds_twelve_rank_five.py --with-prerequisites
+python3 research/tools/five_thirds_twelve_companions.py
+python3 research/tools/five_thirds_twelve_mid_companions.py
+python3 research/tools/five_thirds_twelve_small_companions.py
+python3 research/tools/five_thirds_twelve_remaining_companions.py
+python3 research/tools/five_thirds_twelve_companion_53.py
+```
+
+**Construction control in the 53 branch.** Choose the small primes $41,61,53,311,44111$ and successively choose the next four primes two modulo three so that their limiting indices approach $65/61$ from below. One exact outcome has
+$$
+v=41^{16}61^{2026}53^{10}311^{12}44111^{12}
+100000007^{12}854156861^{10}56655030989170847^{12}
+403232648240633410620738305227901^{10}.
+$$
+For $N=5\cdot3^2\cdot13^2v$, Lean checks all twelve distinct prime factors, the actual divisor sum, $N>10^{4400}$, and
+$$
+10^{-63}<\frac{2N-\sigma(N)}{N}<10^{-62}.
+$$
+This is a strictly deficient number. The missing divisors are visible at 41: $\sigma(41^{16})=65353006687519380705093457>1$ is coprime to $65v$. Despite the small relative error, the candidate fails the exact component equation. [Verified construction](../OddPerfect/FiveThirdsTwelveConstruction.lean)
+
+### The least ordinary prime without prescribing 41
+
+For any two-residue witness with $\omega(5d)≤12$, let $p$ be the least cofactor prime outside 61. Since $H(61)<65/61$ such a prime must exist. The fourth-power lower bound gives $p≥23$. At $p≥137$, even eight ordinary primes starting with the eight smallest admissible bases give too small a limiting index. At $p≥107$ the same happens with six ordinary bases and two primes above $10^8$.
+
+This leaves 107, 113 and 131 to test for the upper end. Suppose at most one cofactor prime exceeds $10^8$. In the height bound retain 61, $p$ and up to six further primes bounded by $10^8$. The exponent is at most $2^{10}$. The residuals from 61 and $p$ have nonzero, distinct quadratic-character vectors throughout their allowed index ranges. This includes the smooth replacements at 61 and 131. Remainders supported on one prime have at most one possible nonzero vector. Two primes must therefore exceed $10^8$, contradicting the limiting index. Combining this upper bound with the complete exclusion at 41 leaves the nine possibilities
+$$
+p\in\{23,29,47,53,59,71,83,89,101\}.
+$$
+These are necessary possibilities for the least cofactor prime outside 61. Whether any extends to a witness remains undecided. [Two-source replay](tools/five_thirds_twelve_least.py)
