@@ -1,8 +1,8 @@
-"""Replay local supplier checks for exact exponents four and 52 at 61."""
+"""Replay local supplier factorizations and exact cofactor-index checks."""
 
 from fractions import Fraction
 from functools import cache
-from math import gcd, isqrt, prod
+from math import ceil, floor, gcd, isqrt, prod
 
 
 # This prime and its two outside outputs pass the first divisor-sum residue test.
@@ -220,6 +220,57 @@ def check_twelve_copy_control():
           "least fourteen distinct primes in the original number.")
 
 
+def check_eighteen_copy_control(prove_primes=False):
+    p = 6245429623310400092115364583544486209
+    q, remainder = divmod(sum(p**i for i in range(5)), 41 * 61**18)
+    assert remainder == 0 and q % 61 != 0
+    assert p > 10**32 and p % 61 != 1 and p % 6 == q % 6 == 5
+    if prove_primes:
+        from flint import fmpz
+
+        assert fmpz(p).is_prime() and fmpz(q).is_prime()
+        print("FLINT proved primality of the eighteen-copy supplier and its large output.")
+
+    Q = (61**107 - 1) // 60  # Proven prime in FiveThirdsLength107.lean.
+    target = Fraction(65, 61)
+    for outputs, expected in [
+        ((579281,), [(47, 1276), (53, 308), (59, 192), (71, 123), (83, 98), (89, 91)]),
+        ((201815909, 323824851129646973), []),
+    ]:
+        length = 5 if len(outputs) == 1 else 17
+        outside = 5 if length == 5 else 1
+        assert sum(41**i for i in range(length)) == outside * prod(outputs)
+        for z in outputs:
+            verify_prime(z)
+        known = (61, Q, p, 41, q, *outputs)
+        assert len(set(known)) == len(known) and set(known).isdisjoint({3, 5, 13})
+        # Every known exponent is at least four. The infinite geometric
+        # product bounds every exponent from above.
+        low = prod(Fraction(z**5 - 1, (z-1)*z**4) for z in known)
+        high = prod(Fraction(z, z-1) for z in known)
+        assert low < high < target
+        # For a single additional base, 1+1/b <= H(b^e) < b/(b-1).
+        assert ceil(low / (target-low)) == floor(target / (target-high)) == 45
+        if length == 17:
+            continue  # 45 is composite, and at most one free position remains.
+        # For two ordered free primes a <= b, (1-1/a)^2 >= 1-2/a.
+        # Thus a <= 2T/(T-high). The lower endpoint 45 still applies.
+        rows = []
+        for a in range(45, int(2*target / (target-high)) + 1):
+            if a % 6 != 5 or any(a % d == 0 for d in range(2, isqrt(a)+1)):
+                continue
+            lo = low * Fraction(a**5-1, (a-1)*a**4)
+            hi = high * Fraction(a, a-1)
+            assert lo < hi < target
+            b = ceil(lo / (target-lo))
+            assert b == floor(target / (target-hi))
+            assert lo * Fraction(b**5-1, (b-1)*b**4) > target
+            rows.append((a, b))
+        assert rows == expected
+    print("At length 107 on 61, the exact eighteen-copy component cannot fit eleven "
+          "primes when the length at 41 is divisible by five or seventeen.")
+
+
 def check_odd_square_controls():
     def phi(x):
         return (((x+1)*x+1)*x+1)*x+1
@@ -251,8 +302,15 @@ def check_odd_square_controls():
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Use ordinary Python so the arithmetic assertions run.")
+    from argparse import ArgumentParser
+
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--prove-eighteen-primes", action="store_true",
+                        help="repeat the two large primality proofs using python-flint")
+    args = parser.parse_args()
     check_controls()
     check_fifth_root_lifts()
     check_two_generation_control()
     check_twelve_copy_control()
+    check_eighteen_copy_control(args.prove_eighteen_primes)
     check_odd_square_controls()

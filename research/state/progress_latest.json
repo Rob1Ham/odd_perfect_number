@@ -1,13 +1,13 @@
 {
-  "timestamp": "2026-11-29T04:22:44Z",
+  "timestamp": "2026-11-29T04:30:31Z",
   "counts": {
-    "total_lean_modules": 1631,
-    "audited_reached_modules": 1092,
-    "unintegrated_modules": 539,
-    "root_direct_imports": 357,
-    "structural_modules": 665,
+    "total_lean_modules": 1650,
+    "audited_reached_modules": 1116,
+    "unintegrated_modules": 534,
+    "root_direct_imports": 361,
+    "structural_modules": 684,
     "certificate_chunk_modules": 966,
-    "structural_share_pct": 40.8,
+    "structural_share_pct": 41.5,
     "distinct_mathlib_imports_in_structural": 145,
     "hygiene_violations": 0,
     "mathlib_declarations": 230753,
@@ -17,8 +17,8 @@
   "hygiene_violations": [],
   "research_frontier": {
     "branch_status": {
-      "OPEN": 10,
-      "CLOSED": 4,
+      "OPEN": 9,
+      "CLOSED": 5,
       "CONDITIONAL": 2
     },
     "partition_status": {
@@ -27,8 +27,8 @@
       "CONDITIONAL": 1
     },
     "slice_status": {
-      "OPEN": 4,
-      "CLOSED": 3,
+      "OPEN": 3,
+      "CLOSED": 4,
       "CONDITIONAL": 1
     },
     "nodes": [
@@ -45,15 +45,15 @@
         "kind": "slice",
         "status": "OPEN",
         "active": false,
-        "missing": "Determine whether any positive t has 3221\u03c3(t)=3267t. The residual requires a prime distinct from 3221 supplying 11 with exponent at least four.",
+        "missing": "Determine whether any positive t has 3221\u03c3(t)=3267t. A prime one modulo three must have exponent at least four. If 3 divides the length at 3221, two distinct primes outside 3221 must have exponents at least four. If 11 divides that length, two named primes have exponents at least six and ten. Whether the residual equation has a solution remains open.",
         "hypothesis": null
       },
       {
         "id": "FIVE_THIRDS_RECURRING_INTERVAL",
         "kind": "slice",
-        "status": "OPEN",
+        "status": "CLOSED",
         "active": false,
-        "missing": "After the index-gap test and the complete quartic certificate for u = 5794133, 180 fourth primes remain.",
+        "missing": "None for this ordered support and interval. All 394 fourth-prime choices are excluded.",
         "hypothesis": null
       },
       {
@@ -247,7 +247,7 @@
       "PAUSED": 2
     },
     "claims": {
-      "REDUCTION": 67,
+      "REDUCTION": 71,
       "REPLAY": 21,
       "CANDIDATE-NEW": 10,
       "LIBRARY": 7
@@ -324,12 +324,12 @@
     },
     {
       "track": "HarmonicRange (background \u2014 Cohen\u2013Sorli odd harmonic exclusion)",
-      "total_modules": 322,
+      "total_modules": 317,
       "top_level_modules": [
         "OddPerfect.HarmonicTauSmooth"
       ],
-      "fresh_olean": 67,
-      "stale_olean": 16,
+      "fresh_olean": 66,
+      "stale_olean": 12,
       "unbuilt": 239,
       "ready_pct": 20.8
     },
@@ -450,7 +450,7 @@
   "recommendations": [
     "[ACTIVE A1] Missing ingredient: r\u2080 \u2223 m_L eliminated unconditionally (IDEAS #9), and Branch R1 (r\u2080 \u2223 g_R) restricted to r\u2080 \u2261 1 mod 4, non-Fermat 4\u2113 \u2223 q \u2212 1, A < r\u2080^(v_{r\u2080}(I)), k_R \u2264 2b, and b = 1 \u21d2 k_R = 1 (IDEAS #11). All 7 remaining local (R1/R2)\u00d7(g_L, g_R) regimes retain abundancy < 2 witnesses (Round 2 pivot budget exhausted for local/valuation attacks).",
     "[ACTIVE A_GT1] Missing ingredient: Subcase A ((q^d+1)/2 = \u25a1, prime and composite d) isolated to the explicit external modular-forms prerequisite PrimePowerFermatObstruction (Ivorra 2003, Acta Arith. 108(4); Bennett\u2013Skinner 2004, Canad. J. Math. 56(1), Prop. 8.1 \u2014 absent from pinned Mathlib). Subcase B ((q^d+1)/2 \u2260 \u25a1) forces d.Prime unconditionally at |oddVal(I)| = 2, but prime-d Subcase B retains local witnesses (17, 13, 7) and (293, 5, 3) (NO_GO \u00a710).",
-    "[LIABILITY] 539 unintegrated modules. Harvest only those on an active branch's critical path; archive the rest.",
+    "[LIABILITY] 534 unintegrated modules. Harvest only those on an active branch's critical path; archive the rest.",
     "Policy: harvesting, floor-raising and count tightening are not progress unless they change BRANCH_MAP, FLOOR_CEILING or the count-LP status (see NO_GO.md)."
   ]
 }

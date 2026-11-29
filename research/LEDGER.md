@@ -566,6 +566,20 @@ The full build passed on 9,062 targets. The audit checked 10,369 named theorems 
 
 Master includes the length-53 results and the Mordell branch through `a26d568`, including its bounded witness enumeration. The public build passed 9,154 Lake jobs. The kernel audit checked 10,493 named theorems and the axiom dependencies of all 64,852 project declarations using only the three permitted foundations. All 100 registered claims passed validation. A separate execution of `five_thirds_witness_search.py --root-limit 300 --compare` agreed with direct divisor sums for all 148 tested roots and found zero $5/3$ witnesses in that range. The conjecture remains open.
 
+## Five-thirds recurring interval closed, 28 November 2026
+
+**Branch impact.** The direct theorem from the stated prime support, residues, order and x-interval excludes perfectness. All 394 fourth primes are covered. The rational gap excludes 213 and the full quartic calculation excludes the other 181. The broader ROOT partition remains open. [Branch map](BRANCH_MAP.md) · [Complete theorem and proof](FIVE_THIRDS_MORDELL_RESEARCH.md#complete-exclusion-of-the-recurring-prefix)
+
+**Gate and verification record.** Every numerical witness uses a certified complete list of possible cofactors. Its two endpoint tests exclude the two sides of the discrete grid. Lean verifies each witness, the match to the derived rational bounds, and coverage of every surviving fourth prime. The witness generator independently reproduced all committed split positions.
+
+**Classification and audit.** REDUCTION. The combined master build and axiom audit passed for 10,856 named theorems and 65,679 declarations. The direct nonexistence theorem uses only `propext`, `Classical.choice` and `Quot.sound`. Priority remains undetermined.
+
+## Two exponent restrictions for the residual index 3267/3221, 28 November 2026
+
+The modulo-81 argument forces an even exponent of at least four on a prime one modulo three. When the length at 3221 is divisible by three, an independent factor-chain argument forces two distinct primes away from 3221 with exponents at least four and identifies one of them as 10378063 or 769. This excludes every cofactor in that length class with at most one such prime, for all sizes and all choices of the other exponents. The residual equation remains open. The same project audit covers both results. The historical chain appears in McDaniel (1971), Case 2. [Proofs and prior art](FIVE_THIRDS_MORDELL_RESEARCH.md#a-second-constructive-target-with-exact-components)
+
+A second length class forces the named primes 381510691 and 315163118203085670683224621 to exponents at least six and ten respectively whenever 11 divides the length at 3221. Thus even one exceptional sixth-power prime outside 3221 is insufficient in that class. The original ten-power factorization appears at row 7303 of the published Brent–Cohen–te Riele tree. [Audited length-class theorem](../OddPerfect/FiveThirdsElevenLengthEleven.lean)
+
 ## Eleven-prime witnesses for the five-thirds equation, 28 November 2026
 
 **Branch impact.** For a positive five-thirds witness with at most two prime divisors one modulo three and at most eleven distinct prime divisors of the resulting odd perfect number, the exponent at 61 is at least 106. The same witness requires an actual supplier above $10^{32}$ of order five modulo 61 whose fifth-power difference is divisible by $61^{18}$. When 107 divides the length at 61 the entire 190-digit prime $Q$ divides the cofactor. When five divides the length at $Q$, two distinct ordinary targets 11 modulo 15 are required. Independently, if 23 and 401 divide the cofactor, all its other prime divisors except 61 exceed 28199. [Exact statements and source comparison](FIVE_THIRDS_ABUNDANCY.md#the-number-of-distinct-primes)
@@ -573,3 +587,7 @@ Master includes the length-53 results and the Mordell branch through `a26d568`, 
 **Review and decision.** The count uses actual component valuations. A finite product bound forces a small prime that cannot supply 61, leaving at most six eligible bases. The unrestricted A1 count model retains its recession ray. A certified prime attains exactly twelve copies with just two other outputs, and both admissible controls at its target 41 pass the next residue test. Sharing targets is allowed. At the first remaining exponent, pursue the exact product on the at most five primes outside 61, the 190-digit output and the lifted supplier. [Control calculations](tools/five_thirds_split_controls.py) · [Research decision](WHITEBOARD.md#the-eleven-prime-case-at-exponent-106)
 
 **Classification and audit.** REDUCTION. The fixed factors are published. Priority for the combined implications is undetermined. The full build passed all 9,168 jobs. The kernel audited 10,514 named theorems and the axiom dependencies of all 64,931 project declarations with the three permitted foundations. All 105 registered claims passed. The strict check reported zero hygiene violations and zero untracked imports.
+
+## Combined audit with the closed recurring interval, 28 November 2026
+
+The merged public entry point imports the general eleven-prime supplier theorems and the complete exclusion of the 394 fourth primes in the ordered recurring interval. Lake passed 9,216 jobs. The audit checked 10,877 named theorems and the axiom dependencies of 65,758 project declarations using only the three permitted foundations. All 109 registered claims passed. Both parent histories are retained. [Interval and assumptions](FIVE_THIRDS_MORDELL_RESEARCH.md#complete-exclusion-of-the-recurring-prefix)
