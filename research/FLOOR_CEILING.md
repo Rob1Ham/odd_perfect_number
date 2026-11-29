@@ -27,6 +27,8 @@ A lower bound (a floor) closes a branch only when it meets an upper bound (a cei
 
 | Abundancy of components with base above B and exponent length divisible by three | Every perfect N | At least one, the empty product | Below 1+ε for one B depending only on ε | The rest of the components must supply the missing abundancy | A uniform gap below two for a proper subproduct of bounded size. [Uniform tail](../OddPerfect/PerfectBrunTail.lean) |
 
+| Kth smallest exponent-two prime | Every odd perfect N with at most h prime exponents ≥4 and at least K prime exponents equal to 2 | K distinct prime bases must occur | One B(h,K), with arbitrary Euler prime and exponents | The bound applies separately to each fixed K. An unbounded number of components is still allowed | A bound on total rank, or finite elimination covering every possible extension of the bounded primes. [Rank theorem](../OddPerfect/PerfectBoundedRank.lean) |
+
 ## Count models
 
 The [strategy review](STRATEGY_REVIEW.md#what-survives-the-calculation) gives the baseline, target-reuse comparison, audited modulo-five cut and an exact unbounded family remaining after all three. An improvement can remove one direction while others remain. A single printed ray is only one witness for the relaxation.

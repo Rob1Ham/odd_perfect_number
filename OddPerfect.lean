@@ -389,7 +389,7 @@ public import OddPerfect.FiveThirdsSurplusClosure
 public import OddPerfect.FiveThirdsSieveAvoidance
 public import OddPerfect.FiveThirdsOrdinaryHitting
 public import OddPerfect.FiveThirdsBoundedCoreControls
-public import OddPerfect.PerfectBrunTail
+public import OddPerfect.PerfectBoundedRank
 import OddPerfect.FiveThirdsNearIndex
 public import OddPerfect.FiveThirdsLocalLifts
 public import OddPerfect.FiveThirdsArbitraryModulus

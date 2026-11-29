@@ -801,3 +801,7 @@ After merging the parallel exact-square interval results, the combined root buil
 ## Uniform tail over every perfect number and a control on the existence side
 
 The all-perfect-number sieve and the exact-five construction comparison passed a full build and the audit of 11,580 named theorems and 70,744 declarations. The head cutoff precedes N in both the reciprocal and the abundancy theorems. Oddness, a restriction on the Euler prime, and a bound on exceptional components are unnecessary for these two estimates. The result supplies no concrete numerical cutoff. The existence-side controls satisfy each listed congruence and have strictly deficient abundancy. [Audit-backed results](CLAIMS.md)
+
+## A uniform upper bound at every fixed rank
+
+For bound h on high components and rank K, the Kth exact-square prime, when present, lies in one interval for every odd perfect number meeting the cap. A finite truncated subproduct has a uniform gap below two, and the rest is covered by the previously audited tail. The full project built successfully and audited 11,586 named theorems and 70,815 declarations. The gap itself is a published result of Yamada in greater generality. [Registered results](CLAIMS.md) · [Rank proof](../OddPerfect/PerfectBoundedRank.lean)
