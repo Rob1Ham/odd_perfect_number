@@ -560,3 +560,8 @@ The full build passed on 9,062 targets. The audit checked 10,369 named theorems 
 **Review and decision.** Testing the prime-square sum modulo 11 gives no roots. The 3221 component also cannot supply 11 at any permitted length. A separate kernel calculation confirms that 269 to the fourth power can supply both factors of 11 without any other small prime in its divisor sum. Pursue the simultaneous demands for 3 and 11 before narrowing this family further. The general count model was not used.
 
 **Classification and audit.** REPLAY for the finite search method and REDUCTION for the residual branch. The full build passed and the audit checked 10,335 named theorems and 63,528 project declarations using the three permitted axioms.
+
+
+## Combined master audit, 28 November 2026
+
+Master includes the length-53 results and the Mordell branch through `a26d568`, including its bounded witness enumeration. The public build passed 9,154 Lake jobs. The kernel audit checked 10,493 named theorems and the axiom dependencies of all 64,852 project declarations using only the three permitted foundations. All 100 registered claims passed validation. A separate execution of `five_thirds_witness_search.py --root-limit 300 --compare` agreed with direct divisor sums for all 148 tested roots and found zero $5/3$ witnesses in that range. The conjecture remains open.
