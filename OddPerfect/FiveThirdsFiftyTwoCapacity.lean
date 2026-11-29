@@ -23,6 +23,12 @@ component at exponent 52. -/
 @[expose] def fiftyTwoOutside (v : ℕ) : Finset ℕ :=
   v.primeFactors.filter (fun p => p ∉ ({61,107,2333,largeLength53Factor} : Finset ℕ))
 
+/-- Every base one modulo 61 is retained, as is each other outside base
+whose fifth-power difference and actual length permit it to supply 61. -/
+@[expose] def sixtyOnePotentialSuppliers (v : ℕ) : Finset ℕ :=
+  (fiftyTwoOutside v).filter (fun p =>
+    61 ∣ p-1 ∨ (5 ∣ v.factorization p+1 ∧ 61 ∣ p^5-1))
+
 private theorem length_le_targets_61 {v p : ℕ} (hv : 0 < v)
     (h : 61 * sigma 1 v = 65*v) (hp : p ∈ v.primeFactors) :
     (v.factorization p+1).factorization 61 ≤
@@ -63,19 +69,19 @@ private theorem length_le_targets_61 {v p : ℕ} (hv : 0 < v)
       exact Nat.succ.inj (Nat.pow_right_injective (by decide : 2≤61) eq)
   simpa [orders, targets] using count.trans card_image_le
 
-private theorem total_weight_le (S C : Finset ℕ) (sub : C ⊆ S) (small : S.card ≤ 5)
-    (w : ℕ → ℕ) (inC : ∀ p ∈ C, w p ≤ C.card)
-    (outC : ∀ p ∈ S \ C, w p ≤ 10+C.card) : ∑ p ∈ S, w p ≤ 50 := by
+private theorem total_weight_le (S C : Finset ℕ) (sub : C ⊆ S) {m b : ℕ}
+    (small : S.card ≤ m) (size : m ≤ b) (w : ℕ → ℕ) (inC : ∀ p ∈ C, w p ≤ C.card)
+    (outC : ∀ p ∈ S \ C, w p ≤ b+C.card) : ∑ p ∈ S, w p ≤ m*b := by
   have left := sum_le_card_nsmul C w C.card inC
-  have right := sum_le_card_nsmul (S \ C) w (10+C.card) outC
+  have right := sum_le_card_nsmul (S \ C) w (b+C.card) outC
   rw [smul_eq_mul] at left right
-  rw [card_sdiff_of_subset sub] at right
-  have number : ∀ m j : Fin 6, j.val ≤ m.val →
-      (m.val-j.val)*(10+j.val)+j.val*j.val ≤ 50 := by decide
-  have size := card_le_card sub
+  have partition : (S \ C).card + C.card = S.card := by
+    rw [card_sdiff_of_subset sub, Nat.sub_add_cancel (card_le_card sub)]
+  have bound : (S \ C).card * (b+C.card) + C.card*C.card ≤ S.card*b := by
+    nlinarith only [Nat.mul_le_mul_right C.card (small.trans size),
+      congrArg (· * C.card) partition, congrArg (· * b) partition]
   rw [← sum_sdiff sub (f := w)]
-  exact (Nat.add_le_add right left).trans
-    (number ⟨S.card,by omega⟩ ⟨C.card,by omega⟩ size)
+  exact ((Nat.add_le_add right left).trans bound).trans (Nat.mul_le_mul_right b small)
 
 /-- At every exponent, the directions from 61 and the three length-53 outputs
 return zero copies of 61. The cofactor equation fixes the outside total. -/
@@ -110,41 +116,76 @@ theorem outside_sixty_one_supply {v : ℕ} (hv : 0 < v)
     · exact (length_fifty_three_nonsuppliers hv h hs hp other).2.2
   simp [named, Nat.factorization_eq_zero_of_not_dvd hnot]
 
-/-- Above exponent 51, at most five outside primes force a nontrivial fifth
-root of unity modulo 61^11 at a base whose length is divisible by five. -/
-theorem high_supplier_of_fifty_two_le {v : ℕ} (hv : 0 < v)
+/-- If at most m potential suppliers are available and m ≤ b, they can supply at
+most m*b copies of 61 unless a nonidentity fifth root lifts modulo 61^(b+1)
+at an actual base with length divisible by five. -/
+theorem high_supplier_of_live_capacity {v m b : ℕ} (hv : 0 < v)
     (h : 61 * sigma 1 v = 65*v) (hs : ∀ q ∈ v.primeFactors, q % 3 = 1 → q = 61)
-    (he : 52 ≤ v.factorization 61) (small : (fiftyTwoOutside v).card ≤ 5) :
-    ∃ p ∈ fiftyTwoOutside v, ¬61 ∣ p-1 ∧ 5 ∣ v.factorization p+1 ∧ 61^11 ∣ p^5-1 := by
-  let S := fiftyTwoOutside v
+    (small : (sixtyOnePotentialSuppliers v).card ≤ m) (size : m ≤ b) (demand : m*b+1 < v.factorization 61) :
+    ∃ p ∈ fiftyTwoOutside v, ¬61 ∣ p-1 ∧ 5 ∣ v.factorization p+1 ∧ 61^(b+1) ∣ p^5-1 := by
+  let S := sixtyOnePotentialSuppliers v
   let C := S.filter (fun p => 61 ∣ p-1)
   let w := fun p => (sigma 1 (p^v.factorization p)).factorization 61
-  have supply : 1 + ∑ p ∈ S, w p = v.factorization 61 := outside_sixty_one_supply hv h hs
-  have weight {p} (hp : p ∈ S) : w p = sixtyOneWeight p (v.factorization p+1) := by
+  have weight {p} (hp : p ∈ fiftyTwoOutside v) : w p = sixtyOneWeight p (v.factorization p+1) := by
     have hp' := (mem_filter.mp (show p ∈ fiftyTwoOutside v from hp)).1
     have hr := cofactor_exponents_mod_six hv h hs hp'
     have h2 := Nat.prime_two.coprime_iff_not_dvd.mpr (by omega : ¬2 ∣ v.factorization p+1)
     have h3 := Nat.prime_three.coprime_iff_not_dvd.mpr (by omega : ¬3 ∣ v.factorization p+1)
     exact sixty_one_component_weight (Nat.prime_of_mem_primeFactors hp') ((h2.mul_left h2).mul_left h3)
+  have targets : C = (fiftyTwoOutside v).filter (fun p => 61 ∣ p-1) := by
+    ext p
+    simp only [C, S, sixtyOnePotentialSuppliers, mem_filter]
+    tauto
+  have supply : 1 + ∑ p ∈ S, w p = v.factorization 61 := by
+    have sum_eq : ∑ p ∈ S, w p = ∑ p ∈ fiftyTwoOutside v, w p := by
+      change (∑ p ∈ sixtyOnePotentialSuppliers v, w p) = _
+      rw [sixtyOnePotentialSuppliers, sum_filter]
+      refine sum_congr rfl (fun p hp => ?_)
+      split_ifs with active
+      · rfl
+      · have h1 := mt Or.inl active
+        have h5 := mt Or.inr active
+        rw [weight hp, sixtyOneWeight, ite_eq_right h1, ite_eq_right h5]
+    rw [sum_eq]
+    exact outside_sixty_one_supply hv h hs
   by_contra none
-  have cap := total_weight_le S C (filter_subset _ _) small w (by
+  have cap := total_weight_le S C (filter_subset _ _) small size w (by
     intro p hp
     obtain ⟨hpS,hmod⟩ := mem_filter.mp hp
-    rw [weight hpS, sixtyOneWeight, ite_eq_left hmod]
-    exact length_le_targets_61 hv h (mem_filter.mp hpS).1) (by
+    have outside : p ∈ fiftyTwoOutside v := (mem_filter.mp hpS).1
+    rw [weight outside, sixtyOneWeight, ite_eq_left hmod, targets]
+    exact length_le_targets_61 hv h (mem_filter.mp outside).1) (by
     intro p hp
     obtain ⟨hpS,hpC⟩ := mem_sdiff.mp hp
     have hne : ¬61 ∣ p-1 := fun m => hpC (mem_filter.mpr ⟨hpS,m⟩)
-    rw [weight hpS, sixtyOneWeight, ite_eq_right hne]
+    have outside : p ∈ fiftyTwoOutside v := (mem_filter.mp hpS).1
+    rw [weight outside, sixtyOneWeight, ite_eq_right hne, targets]
     by_cases act : 5 ∣ v.factorization p+1 ∧ 61 ∣ p^5-1
     · rw [ite_eq_left act]
-      have hnot : ¬61^11 ∣ p^5-1 := fun hd => none ⟨p,hpS,hne,act.1,hd⟩
-      have hpv := (mem_filter.mp hpS).1
+      have hnot : ¬61^(b+1) ∣ p^5-1 := fun hd => none ⟨p,outside,hne,act.1,hd⟩
+      have hpv := (mem_filter.mp outside).1
       have gt : 1 < p^5 := one_lt_pow₀ (Nat.prime_of_mem_primeFactors hpv).one_lt (by decide)
       rw [(by decide : Nat.Prime 61).pow_dvd_iff_le_factorization (by omega : p^5-1 ≠ 0)] at hnot
       exact Nat.add_le_add (by omega) (length_le_targets_61 hv h hpv)
     · simp [act])
   omega
+
+/-- If at most m outside primes are available and m ≤ b, they can supply at
+most m*b copies of 61 unless a nonidentity fifth root lifts modulo 61^(b+1)
+at an actual base with length divisible by five. -/
+theorem high_supplier_of_capacity {v m b : ℕ} (hv : 0 < v)
+    (h : 61 * sigma 1 v = 65*v) (hs : ∀ q ∈ v.primeFactors, q % 3 = 1 → q = 61)
+    (small : (fiftyTwoOutside v).card ≤ m) (size : m ≤ b) (demand : m*b+1 < v.factorization 61) :
+    ∃ p ∈ fiftyTwoOutside v, ¬61 ∣ p-1 ∧ 5 ∣ v.factorization p+1 ∧ 61^(b+1) ∣ p^5-1 :=
+  high_supplier_of_live_capacity hv h hs ((card_le_card (filter_subset _ _)).trans small) size demand
+
+/-- Above exponent 51, at most five outside primes force a nontrivial fifth
+root of unity modulo 61^11 at a base whose length is divisible by five. -/
+theorem high_supplier_of_fifty_two_le {v : ℕ} (hv : 0 < v)
+    (h : 61 * sigma 1 v = 65*v) (hs : ∀ q ∈ v.primeFactors, q % 3 = 1 → q = 61)
+    (he : 52 ≤ v.factorization 61) (small : (fiftyTwoOutside v).card ≤ 5) :
+    ∃ p ∈ fiftyTwoOutside v, ¬61 ∣ p-1 ∧ 5 ∣ v.factorization p+1 ∧ 61^11 ∣ p^5-1 :=
+  high_supplier_of_capacity (b := 10) hv h hs small (by decide) (by omega)
 
 /-- A multiple of 53 in the length of the 61-component is sufficient. -/
 theorem length_fifty_three_high_supplier {v : ℕ} (hv : 0 < v)

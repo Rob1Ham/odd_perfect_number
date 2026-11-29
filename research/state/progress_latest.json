@@ -1,13 +1,13 @@
 {
-  "timestamp": "2026-11-29T03:58:13Z",
+  "timestamp": "2026-11-29T04:22:44Z",
   "counts": {
-    "total_lean_modules": 1624,
-    "audited_reached_modules": 1085,
+    "total_lean_modules": 1631,
+    "audited_reached_modules": 1092,
     "unintegrated_modules": 539,
-    "root_direct_imports": 354,
-    "structural_modules": 658,
+    "root_direct_imports": 357,
+    "structural_modules": 665,
     "certificate_chunk_modules": 966,
-    "structural_share_pct": 40.5,
+    "structural_share_pct": 40.8,
     "distinct_mathlib_imports_in_structural": 145,
     "hygiene_violations": 0,
     "mathlib_declarations": 230753,
@@ -187,6 +187,11 @@
           "two_prime_witness_iff_cofactor",
           "five_thirds_card_ge_twelve_of_length_fifty_three",
           "five_thirds_sixty_one_ge_eighty_two_of_card_le_eleven",
+          "five_thirds_sixty_one_ge_one_hundred_six_of_card_le_eleven",
+          "five_thirds_large_eighteenth_lift_of_card_le_eleven",
+          "cofactor_two_odd_fifth_targets",
+          "length_one_hundred_seven_two_targets",
+          "twenty_three_four_o_one_third_prime_gt",
           "joint_supplier_forces_two_targets",
           "cofactor_exponents_mod_six",
           "sixty_one_exponent_four_or_ge_fifty_two",
@@ -213,7 +218,7 @@
           "five_thirds_fourth_251_exponent_ge_thirty_of_card_le_thirteen",
           "five_thirds_fourth_card_ge_thirteen_of_remaining_checks"
         ],
-        "restriction_5": "With Euler component 5 and exactly two primes one modulo three in N/5, the exponent at 61 is four or at least 52. All cofactor exponents are zero or four modulo six. At any exponent of 61, fourteen specific base and length-divisor combinations are excluded by tabulated prime factors. At exact 61^4, a cofactor with at most nine distinct primes must supply at least 51 copies of 21491 and contains a prime above 10^31. The exact-four branch requires at least twelve distinct primes in the original number, and at least fifteen if either 257 or 65537 occurs. At 29 the exponent is 18 or at least 96, and every prime dividing its divisor sum is at least 227, for any exponent of 61. At exact fourth power, a length multiple of 19 at 29 requires thirteen distinct primes, a length multiple of 29 at 251 requires fourteen, and 29 at twelve distinct primes requires 207 total factors with multiplicity. Four of the forty pair checks have kernel certificates, leaving 36 explicit checks for thirteen distinct primes. Larger prime supports and the higher-exponent branch remain open."
+        "restriction_5": "With Euler component 5 and exactly two primes one modulo three in N/5, the exponent at 61 is four, 52, or at least 106. At most eleven distinct prime divisors of the original number force the last alternative and an order-five supplier p above 10^32 with 61^18 dividing p^5-1. All cofactor exponents are zero or four modulo six. At any exponent of 61, fourteen specific base and length-divisor combinations are excluded by tabulated prime factors. At exact 61^4, a cofactor with at most nine distinct primes must supply at least 51 copies of 21491 and contains a prime above 10^31. The exact-four branch requires at least twelve distinct primes in the original number, and at least fifteen if either 257 or 65537 occurs. At 29 the exponent is 18 or at least 96, and every prime dividing its divisor sum is at least 227, for any exponent of 61. At exact fourth power, a length multiple of 19 at 29 requires thirteen distinct primes, a length multiple of 29 at 251 requires fourteen, and 29 at twelve distinct primes requires 207 total factors with multiplicity. Four of the forty pair checks have kernel certificates, leaving 36 explicit checks for thirteen distinct primes. Larger prime supports and the higher-exponent branch remain open."
       },
       {
         "id": "A_GT1",
@@ -242,7 +247,7 @@
       "PAUSED": 2
     },
     "claims": {
-      "REDUCTION": 62,
+      "REDUCTION": 67,
       "REPLAY": 21,
       "CANDIDATE-NEW": 10,
       "LIBRARY": 7

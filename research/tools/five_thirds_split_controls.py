@@ -9,8 +9,27 @@ from math import gcd, isqrt, prod
 ELEVEN_COPY_SUPPLIER = 2076347019070773114860279
 LARGE_CONTROL_OUTPUT = 4229121827270733480596896975666672251492643626930502463409145320942389587481
 
+TWELVE_COPY_SUPPLIER = 26498548544384148032882699
+TWELVE_COPY_OUTPUT = 4530503473794986820889863187894468962798285676552626028757281271709004529337041
+
 # Each entry (a, factors of p-1) certifies the order of a modulo p is p-1.
 LUCAS_CERTIFICATES = {
+    138945551: (29, (2, 5, 5, 2778911)),
+    201815909: (2, (2, 2, 7, 7, 17, 37, 1637)),
+    301990349: (2, (2, 2, 11, 11, 623947)),
+    31406996297: (3, (2, 2, 2, 13, 301990349)),
+    60732340327: (3, (2, 3, 3, 3, 7, 1489, 107903)),
+    188441977783: (5, (2, 3, 31406996297)),
+    323824851129646973: (2, (2, 2, 7, 17, 1409, 6007, 6547, 12277)),
+    131180933388040336796449: (7, (2, 2, 2, 2, 2, 3, 61, 7951, 14951, 188441977783)),
+    6336002165857133319624383: (5, (2, 7, 7, 11, 227, 479, 33751, 631817, 2534879)),
+    TWELVE_COPY_SUPPLIER: (2, (2, 101, 131180933388040336796449)),
+    50969837846757574933517513135909864191345757:
+        (2, (2, 2, 31, 73, 14633, 60732340327, 6336002165857133319624383)),
+    86142194210867151467424042118351740639088738302749798479909109:
+        (2, (2, 2, 17, 769, 232607, 138945551, 50969837846757574933517513135909864191345757)),
+    TWELVE_COPY_OUTPUT:
+        (3, (2, 2, 2, 2, 5, 383, 503, 6607, 516499, 86142194210867151467424042118351740639088738302749798479909109)),
     17396887: (6, (2, 3, 13, 223037)),
     22440031: (3, (2, 3, 5, 499, 1499)),
     33039739: (2, (2, 3, 3, 3, 3, 3, 3, 17, 31, 43)),
@@ -173,9 +192,67 @@ def check_two_generation_control():
           "primes beyond these nine, giving at least fourteen in the original number.")
 
 
+def check_twelve_copy_control():
+    p, q = TWELVE_COPY_SUPPLIER, TWELVE_COPY_OUTPUT
+    for base in (p, 41, q, 579281, 201815909, 323824851129646973):
+        verify_prime(base)
+        assert base % 6 == 5
+    assert sum(p**i for i in range(5)) == 61**12 * 41 * q
+    assert p % 61 != 1 and pow(p, 5, 61) == 1
+    assert len({p, 5, 13, 61, 41, q}) == 6
+    # At 41 there are compatible choices with and without the single available 5.
+    assert sum(41**i for i in range(5)) == 5 * 579281
+    assert sum(41**i for i in range(17)) == 201815909 * 323824851129646973
+    # If 5 is spent at 41, the length at the other target q cannot be a
+    # multiple of five: q=1 mod 5 and the exact cofactor has v5(sigma(v))=1.
+    assert q % 5 == 1 and 41 % 5 == 1
+    # At length 53 on 61, reserve the two forced primes from length 17 at
+    # 41. Even allowing just one more prime fails on both sides of 80.7.
+    large = ((61**53 - 1)//60)//(107*2333)
+    support = (61, 107, 2333, large, p, 41, q, 201815909, 323824851129646973)
+    assert len(set(support)) == 9 and set(support).isdisjoint({3, 5, 13})
+    lower = prod(Fraction(t*t+t+1, t*t) for t in support)
+    cap = prod(Fraction(t, t-1) for t in support)
+    assert cap * Fraction(81, 80) < Fraction(65, 61) < lower * Fraction(80**2+80+1, 80**2)
+    print("The twelve-copy supplier has exactly two outside outputs, 41 and a "
+          "certified prime. Both lengths five and seventeen at 41 have complete "
+          "allowed outputs. Length seventeen on the length-53 branch needs at "
+          "least fourteen distinct primes in the original number.")
+
+
+def check_odd_square_controls():
+    def phi(x):
+        return (((x+1)*x+1)*x+1)*x+1
+
+    assert phi(9) == 61*11**2 and phi(-3) == 61
+    # A rational point is a 3-adic unit in the required residue class.
+    assert phi(Fraction(-65, 47)) == 61*Fraction(451, 47**2)**2
+    assert (-65 * pow(47, -1, 3)) % 3 == 2
+    # An integral solution at odd weight must be 1 mod 4, since at 3 mod 4
+    # the fifth sum is 1 mod 8 whereas 61 times an odd square is 5 mod 8.
+    assert all(phi(x) % 8 == 1 for x in (3, 7))
+    assert {61*y*y % 8 for y in (1, 3, 5, 7)} == {5}
+    assert {phi(x) % 25 for x in range(1, 25, 5)} == {5}
+    assert 5 not in {61*y*y % 25 for y in range(25)}
+    modulus = 12 * 61
+    starts = [x for x in range(5, modulus, 12) if phi(x) % 61 == 0]
+    assert len(starts) == 4
+    # Each 61-adic root is simple, including if a particular odd valuation
+    # is prescribed. The bounded scan makes no assumption that x is prime.
+    assert all((4*x**3 + 3*x**2 + 2*x + 1) % 61 for x in starts)
+    for start in starts:
+        for x in range(start, 25_000_001, modulus):
+            remainder = phi(x) // 61
+            assert isqrt(remainder)**2 != remainder
+    print("No positive integer x=5 modulo 6 up to 25,000,000 has fifth sum 61 times "
+          "a square. The rational point -65/47 meets the residue at 3.")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Use ordinary Python so the arithmetic assertions run.")
     check_controls()
     check_fifth_root_lifts()
     check_two_generation_control()
+    check_twelve_copy_control()
+    check_odd_square_controls()

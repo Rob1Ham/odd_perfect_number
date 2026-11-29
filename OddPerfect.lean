@@ -323,6 +323,9 @@ public import OddPerfect.FiveThirdsForcedLengths
 public import OddPerfect.FiveThirdsJointMultiplicity
 public import OddPerfect.FiveThirdsFiftyTwo
 public import OddPerfect.FiveThirdsLength53Count
+public import OddPerfect.FiveThirdsSmallNonsupplier
+public import OddPerfect.FiveThirdsLength107
+public import OddPerfect.FiveThirdsTwentyThreePair
 public import OddPerfect.FiveThirdsThreeAdicSupport
 public import OddPerfect.Euler293SupplierBudget
 public import OddPerfect.QuestionTenFullCatalogue
