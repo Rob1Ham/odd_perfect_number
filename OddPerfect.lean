@@ -354,3 +354,7 @@ public import OddPerfect.FiveThirdsQuarticTightRow
 public import OddPerfect.FiveThirdsWitnessStep
 public import OddPerfect.FiveThirdsBoundedWitness
 public import OddPerfect.FiveThirdsElevenSupplier
+public import OddPerfect.FiveThirdsElevenThreeUnit
+public import OddPerfect.FiveThirdsElevenTwoLarge
+public import OddPerfect.FiveThirdsElevenLengthEleven
+public import OddPerfect.FiveThirdsQuarticClosure
