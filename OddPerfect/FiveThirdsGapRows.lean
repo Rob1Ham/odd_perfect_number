@@ -16,16 +16,18 @@ public section
 namespace OddPerfect.FiveThirds
 open ArithmeticFunction Finset
 
-/-- This predicate uses the reduced numerator and denominator of the remaining target. -/
-@[expose] def gapRowCheckAt (u eu e : ℕ) : Bool :=
+/-- Test the reduced index gap under an explicit upper bound for y. -/
+@[expose] def gapRowCheckUpTo (u eu e v : ℕ) : Bool :=
   let K := gapRatio u
   let a := K.num.toNat
   let b := K.den
   let g := gapCorrection u eu
   let l := gapXMin u
-  let v := gapYMax u
   decide (0 ≤ K.num ∧ a%2=0 ∧ b%2=1 ∧ a%3=b%3 ∧ 0≤g ∧ g≤1 ∧
     (b : ℚ)*primeAbundancyLimit l^2*prefixGapError g gapTopLimit l (min 25000000000 v) v e < 3)
+
+/-- Use the full upper bound for y from the row. -/
+@[expose] def gapRowCheckAt (u eu e : ℕ) : Bool := gapRowCheckUpTo u eu e (gapYMax u)
 
 /-- All actual rows have the stated box and exponent floors. These bounds also
 apply when the exponent at x is exactly four. -/
@@ -65,16 +67,16 @@ theorem gap_row_inputs {t u x y p : ℕ} (ht : t ≠ 0) (hsq : IsSquare t)
   have box := gap_box hx xlo (by omega) hxy yhi (index du (floor4 xm)).2
   exact ⟨um,box.1,box.2,pbig,fun _ hfu _ he => index hfu he⟩
 
-/-- A fourth prime passing the exclusion test is impossible under the tested floor. -/
-theorem gap_row_impossible_at {t u x y p eu e : ℕ} (ht : t ≠ 0) (hsq : IsSquare t)
+/-- If the numerical test passes up to v, no completion with y at most v realizes the row. -/
+theorem gap_row_impossible_up_to {t u x y p eu e v : ℕ} (ht : t ≠ 0) (hsq : IsSquare t)
     (h : ResidualBalance t) (hs : ∀ q ∈ t.primeFactors, q%3=2)
     (hsupp : t.primeFactors={131,21491,29,251,5231,u,x,y,p})
     (hu : 5231 < u) (huR : u ≠ 21491) (hux : u<x) (hxy : x<y) (hyp : y<p)
     (hx : 5000000000 ≤ x) (hx' : x<25000000000) (hfloor : e ≤ t.factorization x)
-    (hfu : eu ≤ t.factorization u) (check : gapRowCheckAt u eu e = true) : False := by
-  obtain ⟨_,xl,yv,_,hh⟩ := gap_row_inputs ht hsq h hs hsupp hu huR hux hxy hyp hx hx'
+    (hfu : eu ≤ t.factorization u) (yv : y ≤ v) (check : gapRowCheckUpTo u eu e v = true) : False := by
+  obtain ⟨_,xl,_,_,hh⟩ := gap_row_inputs ht hsq h hs hsupp hu huR hux hxy hyp hx hx'
   obtain ⟨low,high⟩ := hh eu hfu e hfloor
-  unfold gapRowCheckAt at check
+  unfold gapRowCheckUpTo at check
   obtain ⟨han,ha,hb,h3,hg,hg1,herr⟩ := of_decide_eq_true check
   have hfrac : (((gapRatio u).num.toNat : ℕ) : ℚ)/(gapRatio u).den = gapRatio u := by
     rw [←Int.cast_natCast, Int.toNat_of_nonneg han,Rat.num_div_den]
@@ -84,5 +86,15 @@ theorem gap_row_impossible_at {t u x y p eu e : ℕ} (ht : t ≠ 0) (hsq : IsSqu
   apply prefix_gap_exclusion ha hb h3 (mod6 (z:=x) (by simp [hsupp]) (by omega)) (mod6 (z:=y) (by simp [hsupp]) (by omega))
     _ xl (le_min (by omega) (hxy.le.trans yv)) hxy.le yv hg hg1 (by decide +kernel) low high herr
   simp only [gapXMin]; omega
+
+/-- A fourth prime passing the exclusion test is impossible under the tested floor. -/
+theorem gap_row_impossible_at {t u x y p eu e : ℕ} (ht : t ≠ 0) (hsq : IsSquare t)
+    (h : ResidualBalance t) (hs : ∀ q ∈ t.primeFactors, q%3=2)
+    (hsupp : t.primeFactors={131,21491,29,251,5231,u,x,y,p})
+    (hu : 5231 < u) (huR : u ≠ 21491) (hux : u<x) (hxy : x<y) (hyp : y<p)
+    (hx : 5000000000 ≤ x) (hx' : x<25000000000) (hfloor : e ≤ t.factorization x)
+    (hfu : eu ≤ t.factorization u) (check : gapRowCheckAt u eu e = true) : False := by
+  have yv := (gap_row_inputs ht hsq h hs hsupp hu huR hux hxy hyp hx hx').2.2.1
+  exact gap_row_impossible_up_to ht hsq h hs hsupp hu huR hux hxy hyp hx hx' hfloor hfu yv check
 
 end OddPerfect.FiveThirds

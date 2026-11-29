@@ -1,13 +1,13 @@
 {
-  "timestamp": "2026-11-29T03:12:30Z",
+  "timestamp": "2026-11-29T03:36:18Z",
   "counts": {
-    "total_lean_modules": 1520,
-    "audited_reached_modules": 990,
+    "total_lean_modules": 1525,
+    "audited_reached_modules": 995,
     "unintegrated_modules": 530,
-    "root_direct_imports": 328,
-    "structural_modules": 554,
+    "root_direct_imports": 330,
+    "structural_modules": 559,
     "certificate_chunk_modules": 966,
-    "structural_share_pct": 36.4,
+    "structural_share_pct": 36.7,
     "distinct_mathlib_imports_in_structural": 143,
     "hygiene_violations": 0
   },
@@ -195,7 +195,7 @@
       "PAUSED": 2
     },
     "claims": {
-      "REPLAY": 15,
+      "REPLAY": 16,
       "CANDIDATE-NEW": 10,
       "LIBRARY": 6,
       "REDUCTION": 7
@@ -242,8 +242,8 @@
         "OddPerfect.SixthPowerFreeTargetReuseObstruction"
       ],
       "fresh_olean": 0,
-      "stale_olean": 11,
-      "unbuilt": 3,
+      "stale_olean": 0,
+      "unbuilt": 14,
       "ready_pct": 0.0
     },
     {
@@ -265,8 +265,8 @@
         "OddPerfect.CountChain45"
       ],
       "fresh_olean": 0,
-      "stale_olean": 9,
-      "unbuilt": 158,
+      "stale_olean": 0,
+      "unbuilt": 167,
       "ready_pct": 0.0
     },
     {
@@ -276,8 +276,8 @@
         "OddPerfect.HarmonicTauSmooth"
       ],
       "fresh_olean": 0,
-      "stale_olean": 83,
-      "unbuilt": 239,
+      "stale_olean": 0,
+      "unbuilt": 322,
       "ready_pct": 0.0
     }
   ],

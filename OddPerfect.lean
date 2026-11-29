@@ -328,3 +328,5 @@ public import OddPerfect.FiveThirdsNineLargePrime
 public import OddPerfect.FiveThirdsRecurringPrefix
 public import OddPerfect.FiveThirdsGapReduction
 public import OddPerfect.FiveThirdsQuarticReduction
+public import OddPerfect.FiveThirdsQuarticTightRow
+public import OddPerfect.FiveThirdsWitnessStep

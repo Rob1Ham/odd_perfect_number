@@ -50,3 +50,7 @@ Round 2 completed two audited structural reductions and froze both count-LP/elem
 - **Frozen tracks (`ROOT`, `A1_SPF`):** `ROOT` is frozen (`NO_GO §§8, 12`: `S = 0` powerful-`m` barrier); `A1_SPF` is frozen (`NO_GO §§11, 13`: `Ray_18` 364-var integer + bipartite log-height witness at `ω = 1800` and `lower-square-count` survive every linear count, residue, complete-factorization, and log-height LP).
 
 For the ordered five-thirds prefix, the current target is to certify the rational-gap and quartic exclusions of the 394 fourth primes. The [research report](FIVE_THIRDS_MORDELL_RESEARCH.md#the-largest-exponent-in-the-recurring-prefix) records the exact branch conditions and the status of each step.
+
+### Constructive five-thirds search
+
+The denominator of the remaining index forces the next prime of any genuine witness. Retain all possible positive even exponents within an explicit size budget. The out-of-order prime control and direct-divisor-sum comparisons pass. The next proof target is that the executable search returns every witness under its stated bound. The next branch to test has exact components $3^4$ and $11^4$. [Constructive research record](FIVE_THIRDS_MORDELL_RESEARCH.md#constructing-a-witness-one-prime-power-at-a-time)
