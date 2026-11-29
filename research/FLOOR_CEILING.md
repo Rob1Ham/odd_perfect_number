@@ -32,3 +32,5 @@ A lower bound (a floor) closes a branch only when it meets an upper bound (a cei
 ## Count models
 
 The [strategy review](STRATEGY_REVIEW.md#what-survives-the-calculation) gives the baseline, target-reuse comparison, audited modulo-five cut and an exact unbounded family remaining after all three. An improvement can remove one direction while others remain. A single printed ray is only one witness for the relaxation.
+
+When a two-residue cofactor has at most nine prime divisors and all except 61 are at least 83, at most two are at least 99212. The exponent-four lower index and limiting upper index establish this ceiling over every eligible subset below 239. At least three large residuals from actual components then exclude the least primes 83 and 89 in the external calculation. [Uniform ceiling](../OddPerfect/FiveThirdsTwelveThirdPrime.lean) · [Component tests](FIVE_THIRDS_ABUNDANCY.md#reducing-the-least-ordinary-prime-to-23-or-29)

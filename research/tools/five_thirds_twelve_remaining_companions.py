@@ -47,7 +47,7 @@ def index_tuples():
     return groups
 
 
-def scan(scanner, bases, cutoff, height, characters, *, minimum=min(FAMILIES)):
+def scan(scanner, bases, cutoff, height, characters, *, minimum=min(FAMILIES), excluded=(47,)):
     """Record the small factors and the stripped quadratic character vector."""
     caps = {p: component_cap(height, p) for p in sorted(bases)}
     args = [str(scanner), str(cutoff)]
@@ -62,9 +62,9 @@ def scan(scanner, bases, cutoff, height, characters, *, minimum=min(FAMILIES)):
             assert previous < (p, ell) and 5 <= ell <= caps[p] and fmpz(ell).is_prime()
             previous = (p, ell)
             assert small == sorted(set(small)) and all(q <= cutoff and fmpz(q).is_prime() for q in small)
-            # The shared scanner permits 47. Here z >= 59 is least outside
-            # 41 and 61. The length at 61 has a prime divisor 5 modulo 6.
-            if 47 in small or (p == 61 and ell % 6 != 5):
+            # Companion runs exclude 47 by default; a global least-prime
+            # case supplies its own exclusions. At 61 choose an index 5 mod 6.
+            if any(q in excluded for q in small) or (p == 61 and ell % 6 != 5):
                 continue
             residue = reduced_residue(p, ell, small, modulus)
             if residue == 1:
