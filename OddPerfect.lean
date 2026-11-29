@@ -374,7 +374,7 @@ public import OddPerfect.FiveThirdsSixtyOneFourLarge
 public import OddPerfect.FiveThirdsSixtyOneFourthLengthThree
 public import OddPerfect.FiveThirdsThreeHighClosure
 public import OddPerfect.FiveThirdsVariableClosure
-public import OddPerfect.FiveThirdsTwoHighRemaining
+public import OddPerfect.FiveThirdsSupplierChainClosure
 public import OddPerfect.FiveThirdsLocalLifts
 public import OddPerfect.FiveThirdsArbitraryModulus
 public import OddPerfect.PerfectSquareMissingInert
