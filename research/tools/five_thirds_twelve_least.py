@@ -1,6 +1,6 @@
 """Bound the least prime other than 61 in a twelve-prime two-residue cofactor.
 
-Requires python-flint and a C++17 compiler. The bound of 101 is independent
+Requires python-flint and a C++17 compiler. The bound of 89 is independent
 of the separate exclusion for 41.
 """
 
@@ -14,7 +14,7 @@ from tempfile import TemporaryDirectory
 
 from flint import fmpz
 
-from five_thirds_twelve_characters import character_moduli, character_rows
+from five_thirds_twelve_characters import character_moduli, character_rows, independent_selections
 from five_thirds_twelve_fixed import prime_flags
 from five_thirds_twelve_pairs import TARGET, component_cap, index, limit
 
@@ -28,12 +28,23 @@ def verify():
     # cutoff leave at most six further ordinary primes.
     assert limit(61) * prod(limit(q) for q in [p for p in primes if p >= 137][:8]) < TARGET
     assert limit(61) * prod(limit(q) for q in [p for p in primes if p >= 107][:6]) * limit(cutoff)**2 < TARGET
-    cases = [q for q in primes if 107 <= q < 137]
-    assert cases == [107, 113, 131]
+    cases = [q for q in primes if 101 <= q < 137]
+    assert cases == [101, 107, 113, 131]
     # At most one large prime permits retaining 61,z and up to six further
     # small primes in Nielsen's estimate. With t<=9 primes this leaves
     # at most 2t-(t-1)<=10 doublings.
-    height = fmpz(1170 * 61 * max(cases) * cutoff**6)**1024
+    one_large_height = fmpz(1170 * 61 * max(cases) * cutoff**6)**1024
+    # With z=101 and exactly two primes above the cutoff, either 107 is
+    # the next smallest or the five smallest other bases cannot fill the gap.
+    after_101 = [q for q in primes if q > 101]
+    initial = limit(61) * limit(101)
+    assert after_101[0] == 107
+    assert initial * prod(map(limit, after_101[1:6])) * limit(cutoff)**2 < TARGET
+    assert initial * prod(map(limit, after_101[:4])) * limit(cutoff)**3 < TARGET
+    # Retain 61,101,107 and up to four other small primes. Then at least
+    # t-2 labels are retained in a support of t<=9; 2t-(t-2)<=11.
+    two_large_height = fmpz(1170 * 61 * 101 * 107 * cutoff**4)**2048
+    height = max(one_large_height, two_large_height)
     bases = {61, *cases, 21491, 973001}
     factors = defaultdict(list)
     with TemporaryDirectory() as tmp:
@@ -65,8 +76,19 @@ def verify():
         for a, b in product(first, second):
             assert a != b and groups[a].isdisjoint(groups[b])
         print(f'At least two cofactor primes exceed {cutoff} when the least ordinary prime is {z}.')
-    possible = [q for q in primes if 23 <= q <= 101]
-    print('The index and two-source checks leave', possible, 'before the separate 41 exclusion.')
+    # Two large primes would give at most two independent square classes.
+    # A smooth component at 61 is again replaced by its forced prime 21491.
+    groups = {}
+    for p in (61, 21491, 101, 107):
+        rows, smooth = character_rows(p, factors[p], (61,101,107), 101, 6, chars)
+        assert rows and smooth == ([(5, (131,21491))] if p == 61 else [])
+        groups[p] = rows
+    for first in (61, 21491):
+        independent_selections(groups[101], groups[107], groups[first], [])
+    print('At 101, two large primes force the next ordinary base to be 107, '
+          'and the three component sources require a third large prime.')
+    possible = [q for q in primes if 23 <= q <= 89]
+    print('The index and component checks leave', possible, 'before the separate 41 exclusion.')
     return possible
 
 
