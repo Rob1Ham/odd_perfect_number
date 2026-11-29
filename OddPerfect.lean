@@ -330,3 +330,9 @@ public import OddPerfect.FiveThirdsEightReduction
 public import OddPerfect.FiveThirdsLastSupport
 public import OddPerfect.FiveThirdsSupportCount
 public import OddPerfect.FiveThirdsNineLargePrime
+public import OddPerfect.FiveThirdsResidualCard
+public import OddPerfect.FiveThirdsThirteenChecks
+public import OddPerfect.FiveThirdsEightLengths
+public import OddPerfect.FiveThirdsEightFiftyThreeFull
+public import OddPerfect.QuestionTenEvenExponents
+public import OddPerfect.Euler293OutsideThree

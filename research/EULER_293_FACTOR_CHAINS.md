@@ -63,6 +63,8 @@ Suppose $293^5$ is the Euler component and $v_3(N)=2$. If $53\mid N$, the compon
 
 When $v_3(N)=6$, $17\mid N$ and 86143 supplies 293, the length $v_7(N)+1$ is coprime to five. At every $v_3(N)\ge4$, the presence of 17 also excludes $7\mid v_7(N)+1$. The global case still allows other suppliers and arbitrarily large exponents. [Length restrictions at seven](../OddPerfect/Euler293SupplierBudget.lean)
 
+At exact $3^6$ with $17\mid N$, some prime outside $\{3,7,17,19,79,293,1093,86143\}$ must supply three. The known components force an abundancy too large if any of 31, 37, 43, 109 or 127 is added. The corresponding forbidden geometric sums leave the known components with at most five copies of 3. Perfection requires six. This identifies a necessary outside supplier for every choice of the exponents at the other primes. [Formal supplier theorem](../OddPerfect/Euler293OutsideThree.lean)
+
 ## The remaining mathematical question
 
 After the exponent exclusions, the cases are $e=2$, $e=6$, and even $e>6$ with $\gcd(e+1,15)=1$ and $253\nmid e+1$. On each, any candidate must satisfy the full equation below, including every input and output prime. The [initial restrictions](GALLARDO_HIRAKAWA_COHEN.md#testing-the-exact-exponents-2-and-6) still apply to $t$. In particular at $e=2$, $13^2\cdot7\cdot19\cdot79\cdot86143\mid t$, and at $e=6$, $1093^2\mid N$. In either case 86143 supplies all five copies of 293 or some outside prime supplies at least one. The tests using 1229 cover concrete instances of the second possibility. Other outside suppliers remain unrestricted except by the actual equation and the proven order constraints.

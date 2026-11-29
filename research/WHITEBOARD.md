@@ -44,7 +44,7 @@ The bridges B1 (cap on ω), B2 (cap on i_p) and B3 (cap on Ω(i_p)) are correct 
 
 ## 4. Current sketches
 
-For abundancy $5/3$ at exact $61^4$, the residual cofactor must return 51 copies of 21491 whenever it has at most nine prime divisors. Determine how many of those copies must come from the largest component and which residue classes that forces on its prime base. The next possible exponent, 52, requires 51 outside copies of 61. For Question 10, an argument covering larger output pairs must go beyond the fixed conductor cutoff. [Research questions and controls](FIVE_THIRDS_ABUNDANCY.md#where-the-proof-stops)
+For abundancy $5/3$ at exact $61^4$, the residual cofactor must return 51 copies of 21491 whenever it has at most nine prime divisors. The original integer has at least twelve distinct primes. To certify the proposed thirteenth, check the remaining finite trees with five free prime bases. At nine residual primes, determine the contributions of the largest component and the resulting residue classes. The next possible exponent, 52, requires 51 outside copies of 61. For Question 10 the even-gap argument now works at arbitrary output size. The odd-gap case and exponents above the fivefold bound remain. [Research questions and controls](FIVE_THIRDS_ABUNDANCY.md#where-the-proof-stops)
 
 For the fixed Euler component $293^5$, the remaining task is to produce a prime with an excessive divisor-sum valuation from each complete candidate. The worked cases at $v_3(N)=2,6$ and the excluded family $253\mid v_3(N)+1$ are recorded in [the factor-chain report](EULER_293_FACTOR_CHAINS.md). The parent partition is still open.
 
