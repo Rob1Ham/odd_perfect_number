@@ -219,3 +219,41 @@ For any two prime outputs the even-gap argument applies at arbitrary output size
 To reproduce the full run, use the `allcurves` directory from the pinned revision and run `python3 research/tools/q10_base29_check.py --full /path/to/ecdata/allcurves`. The checker verifies the full directory against the Git tree, computes the conductor-specific bounds and tests both orders of each pair. [Pinned catalogue revision](https://github.com/JohnCremona/ecdata/tree/6fedd3ab463a70e52061ebc0b04832ad19fd2e01/allcurves)
 
 **Euler component $293^5$.** At $v_3(N)=2$ with $53\mid N$, components outside 53 and 86143 must supply at least four copies of 293. The $v_3(N)=6$ case has further restrictions when 17 occurs. [Proof and remaining cases](EULER_293_FACTOR_CHAINS.md#how-many-copies-of-293-must-come-from-other-primes)
+
+
+## Eleven distinct primes and two primes one modulo three
+
+Let $d>0$, $3\sigma(d)=5d$ and $N=5d$. The arithmetic replay excludes the case in which $N$ has at most eleven distinct prime divisors and $d$ has at most two distinct prime divisors congruent to one modulo three. Equivalently, a witness having at most two such primes would require at least twelve distinct prime divisors in $N$. The argument covers all prime sizes and all exponents under these hypotheses. Several finite certificates still require translation into Lean. [Audited candidate theorem](../OddPerfect/FiveThirdsHeightCandidates.lean) · [Complete arithmetic replay](tools/five_thirds_bounded_lengths.py)
+
+| Deduction in the arithmetic replay | Possible lengths $n=v_{61}(d)+1$ |
+| --- | ---: |
+| Previously checked geometric sums, including lengths 233, 359 and 383 | 369 |
+| Eliminate 120 lengths with one known prime factor | 249 |
+| Apply 47 further prime divisors across 42 lengths | 207 |
+| Transfer the ordinary-prime argument to length 569 | 206 |
+| Compare the compulsory supplier's size with the cofactor height | 34 |
+| Check the output primes and the exact component at 23 | 0 |
+
+**The size comparison.** Write $d=3^2 13^2 v$, so $61\sigma(v)=65v$. In this case $v$ has at most eight distinct prime divisors. At most three exceed 600 million, and at most two exceed $10^{17}$. One, denoted by $s$, exceeds $10^{32}$ and supplies 61 through a component whose length is a multiple of five. Put $G=(61^n-1)/60$. If every prime of $G$ exceeds a billion, at most two of them differ from $s$. A fifth-power residue test, with all 2193 possible multiplicities covered, distinguishes those primes from an additional highly lifted supplier. Charging the length valuations to the primes equal to one modulo 61 leaves $61^{n-54}\mid s^5-1$. The cofactor height and $s^{2v_s(v)}\le65v$ exclude a lift of height 2766. Hence $n\le2819$, leaving the 34 candidates from 587 to 2741. At height 462 an actual supplier of this kind has exponent four. Lean proves the complete implication for a witness. Whenever $n>2819$, some prime divisor of $G$ is at most one billion. This implication covers every prime length divisor of the length at 61 as well. The numerical count of 34 also uses the preceding arithmetic exclusions. [Height calculation](tools/five_thirds_supplier_height_ceiling.py) · [Formal supplier bounds](../OddPerfect/FiveThirdsSupplierHeightCeiling.lean) · [Congruence with actual multiplicities](../OddPerfect/FiveThirdsSingleLowOutput.lean) · [Valuation count](../OddPerfect/FiveThirdsSupplierDebit.lean) · [Required prime divisor](../OddPerfect/FiveThirdsNoSmallOutput.lean)
+
+**The last 34 lengths.** A prime $q$ of $G$ has order $n$ at base 61, so it appears among $1+2nk$. Two integer implementations independently checked that no such prime is at most 500363689985 at any of the 34 lengths. The public segmented sieve covers 5945735960 progression positions. It also finds the known factor 16504024213 at its exact inclusive endpoint for length 1217. For each remaining length, compositeness and a proper-power check force at least two distinct primes in $G$. The lifting test forces two different from the chosen supplier. The four remaining ordinary primes fall into the same 4080 possible supports as at length 233. Per-length gcds check compatibility with all 425076 finite components before transferring those supports. Every support contains 23 with exponent at least 24. After all possible ordinary prime divisors have been removed from its divisor sum, every one of the 26659 exponent choices fails the supplier's fifth-power test. [Progression scanner](tools/five_thirds_progression_scan.cpp) · [Transfer and gcd checks](tools/five_thirds_unfactored_transfer.py)
+
+**Reproduction.** The full command uses ordinary Python with python-flint, a C++17 compiler supporting 128-bit integer intermediates, and Brent's updated factor archive. Run from the repository root with assertions enabled. The compressed September 2011 archive used here has SHA-256 `1adcc3d76c8fdb54c7ce49fda4e6ef7759b7599de08146538e8885712a8bc00d`. [Archive description](https://maths-people.anu.edu.au/~brent/factors.html) · [Factor data](https://maths-people.anu.edu.au/~brent/ftp/factors/factors.gz)
+
+```sh
+python3 research/tools/five_thirds_bounded_lengths.py --brent-archive /path/to/factors.gz --check-all
+```
+
+The formal list has 347 distinct prime lengths, with minimum 233 and maximum 10733. At the ten largest entries of the previous list, Lean verifies that the geometric sum has no prime divisor through one billion. Each exceeds 2819, so all ten are excluded. The remaining formal work includes the other prime-divisor scans, the support intervals and the common exclusion at 23. [Candidate list and verified endpoints](../OddPerfect/FiveThirdsHeightCandidates.lean)
+
+At twelve distinct primes the cofactor can have nine prime divisors, which allows a fourth free ordinary prime where the three-position test was used. The merged construction gives deficient odd squares with exactly one residue-one prime arbitrarily close to $5/3$. The prime $p$ is one modulo 15 and every square-tail prime is minus one modulo a multiple of three. This shows why an abundancy gap alone cannot decide the unbounded-support case. The case with three or more primes one modulo three in $d$, the two-residue case with at least twelve distinct primes in $N$, and the other Euler components survive this result. [Research decisions](WHITEBOARD.md#the-eleven-prime-case-at-exponent-106)
+
+**First test at twelve distinct primes.** A fourth free ordinary prime permits both sides of the index comparison even when four other primes must exceed a billion. Write $I(p,e)=σ(p^e)/p^e$ and let $P=\{61,41,47,2063,3329\}$. Exact rational multiplication gives
+
+$$
+\frac{65}{61}-\prod_{p\in P}\frac{p}{p-1}=\frac{90191}{46213715558400}>0,
+\qquad
+\left(\prod_{p\in P} I(p,10)\right) I(1000000007,4) I(1000000097,4)>\frac{65}{61}+\frac{179}{10^{12}}.
+$$
+
+All six displayed primes other than 61 are five modulo six. At admissible exponents of at least ten on $P$, four additional sufficiently large prime powers leave the product deficient. Taking two of them to be the displayed fourth powers makes it abundant even as the remaining two bases grow. For the concrete assignment with exponent 42 at 47, its divisor sum rules it out. Both 1291 and 5595019993 are prime, equal one modulo three, and divide $1+47+⋯+47^{42}$. The second factor is in Brent’s September 2011 archive at base 47, index 43, minus sign. If 43 divides the exponent length at 47, both primes divide the full component sum and hence $d$. The two allowed primes in this residue class are already 13 and 61. This excludes every such length at 47 even with larger support. The existing Lean factor table already proves this exclusion using the published divisor. Other admissible lengths at these four bases require their own component tests. [Lean table and theorem](../OddPerfect/FiveThirdsTabulatedLengths.lean) · [Published factor archive](https://maths-people.anu.edu.au/~brent/ftp/factors/factors.gz)

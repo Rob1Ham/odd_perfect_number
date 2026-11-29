@@ -12,7 +12,8 @@ and --check-four-small to include the two independent interval constraints.
 --check-residuals also includes the additional published Ochem–Rao factors
 and tests lengths with one or more named outputs against the remaining slots.
 Use --brent-archive PATH --check-all for the complete published and residual
-replay including the two-residual-prime and component-at-23 checks.
+replay including the supplier height, complete progression scan and component-at-23
+checks. The final progression scan requires a C++17 compiler.
 Additional deductions use the base-61 minus rows at 7, 37, 43 and 67 in the
 2000 Millennium tables.
 Sources: https://maths-people.anu.edu.au/~brent/factors.html and
@@ -268,7 +269,8 @@ def check_additional_outputs(lengths, outputs, floor, is_prime):
         if any(q % 3 == 1 for q in known):
             results['prime one modulo three'].append(n)
             continue
-        if len(known) >= 2 and len(known) <= 5:
+        distinct_from_supplier = all(q <= 10**32 or pow(q, 5, 61**3) != 1 for q in known)
+        if 2 <= len(known) <= 5 and distinct_from_supplier:
             if check_residual_intervals(n, known, floor, is_prime=is_prime).excluded:
                 results['multiple named outputs'].append(n)
                 continue
@@ -288,6 +290,34 @@ def check_additional_outputs(lengths, outputs, floor, is_prime):
     for reason, hits in sorted(results.items()):
         print(f'{reason}: {len(hits)} excluded. Lengths: {hits}')
     return keep
+
+
+def check_unfactored_lengths(lengths, outputs, scan_bound, is_prime):
+    from five_thirds_length233_large_output import FLOOR
+    from five_thirds_progression_scan import scan_lengths
+    from five_thirds_supplier_height_ceiling import check_supplier_height_ceiling
+    from five_thirds_unfactored_transfer import check_unfactored_transfers
+
+    kept = check_supplier_height_ceiling(lengths, outputs, scan_bound=scan_bound)
+    print(f'Supplier height leaves {len(kept)} candidate lengths: {kept}', flush=True)
+    # Compute the deeper floor independently for each length. A discovered
+    # positive factor returns to the named-prime argument.
+    deeper = scan_lengths(kept, FLOOR)
+    named = [n for n, qs in deeper.items() if qs]
+    survivors = []
+    if named:
+        factors = [(n, q) for n, qs in deeper.items() for q in qs]
+        survivors = check_additional_outputs(named, factors, FLOOR, is_prime)
+    unnamed = [n for n, qs in deeper.items() if not qs]
+    transfers = check_unfactored_transfers(unnamed, FLOOR, is_prime=is_prime)
+    assert set(transfers) == set(unnamed)
+    for n, result in transfers.items():
+        if not result.excluded:
+            print(f'Unresolved transfer at {n}: {result.reason}')
+            survivors.append(n)
+    print(f'Tested {len(unnamed)} lengths without a divisor through {FLOOR} '
+          f'and {len(named)} with a named divisor.')
+    return sorted(survivors)
 
 
 def main():
@@ -430,8 +460,12 @@ def main():
         floor, supports, exponents = check_length_569_exclusion()
         keep = [n for n in keep if n != 569]
         print(f'Length 569: verified floor {floor}, {supports} supports, {exponents} exponents at 23.')
-        print(f'{len(keep)} numerical candidates remain after all stages. First lengths: {keep[:6]}; '
-              f'last: {keep[-1] if keep else None}.')
+        keep = check_unfactored_lengths(keep, outputs, args.prime_bound, is_prime)
+        if keep:
+            print(f'{len(keep)} numerical candidates remain after all stages. '
+                  f'First lengths: {keep[:6]}; last: {keep[-1]}.')
+        else:
+            print('0 numerical candidates remain in the eleven-prime, two-residue case.')
 
 
 if __name__ == '__main__':

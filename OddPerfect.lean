@@ -328,6 +328,7 @@ public import OddPerfect.FiveThirdsFortyOneThreeLarge
 public import OddPerfect.FiveThirdsLength107
 public import OddPerfect.FiveThirdsResidualLengthCandidates
 public import OddPerfect.FiveThirdsFourBillionPrimes
+public import OddPerfect.FiveThirdsHeightCandidates
 public import OddPerfect.FiveThirdsResidual233Powers
 public import OddPerfect.FiveThirdsEighteenCopyControl
 public import OddPerfect.FiveThirdsTwentyThreePair
@@ -376,6 +377,7 @@ public import OddPerfect.FiveThirdsSixtyOneFourthLengthThree
 public import OddPerfect.FiveThirdsThreeHighClosure
 public import OddPerfect.FiveThirdsVariableClosure
 public import OddPerfect.FiveThirdsForkClosure
+import OddPerfect.FiveThirdsNearIndex
 public import OddPerfect.FiveThirdsLocalLifts
 public import OddPerfect.FiveThirdsArbitraryModulus
 public import OddPerfect.PerfectSquareMissingInert
