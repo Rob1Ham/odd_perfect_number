@@ -649,3 +649,9 @@ With at most two prime divisors of $d$ one modulo three and at most eleven prime
 At the sharper endpoint the modular sieve leaves 1,416 lengths. Checking every base-61 archive row, the separate length-191 exclusion, and the published factors at lengths 7 and 43 leaves 1,192. The smallest surviving length in this numerical calculation is 233. The general five-thirds and odd perfect questions remain open. [Counts and factor hypotheses](FIVE_THIRDS_ABUNDANCY.md#the-number-of-distinct-primes) · [Archive replay](tools/five_thirds_bounded_lengths.py)
 
 The combined default build passed all 9,284 jobs. The audit covered 11,007 named theorems and checked the axioms of 66,591 project declarations. All 132 registered claims passed. The strict check found zero hygiene violations and zero untracked imports. The constructive replay checked both five-thirds decisions on 942 eligible canonical parts through 20,001.
+
+## Excluding three further high exponents throughout the exact Cohen prefix
+
+With exact components $5,3^2,13^2,61^4$, four further distinct primes must occur to exponent at least four. This removes the last configurations with exactly three further high primes, including exponents at 21491 of unrestricted length. A catalogue of 149 possible small-square pairs and a uniform abundancy bound for arbitrarily many large prime squares exclude every configuration in that family.
+
+**Verification.** The project build and audit covered 11,036 named theorems and 66,756 declarations. The two count theorems and the finite certificate passed the foundational audit. The classification is REDUCTION. The case with four further high exponents and the case with a different exponent at 61 remain open. [Registered results](CLAIMS.md) · [Derivation and literature](FIVE_THIRDS_MORDELL_RESEARCH.md#five-prime-fourth-powers-for-the-full-exact-prefix)
