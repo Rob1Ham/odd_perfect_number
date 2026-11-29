@@ -25,6 +25,8 @@ A lower bound (a floor) closes a branch only when it meets an upper bound (a cei
 
 | 1,252nd smallest exponent-two prime divisor | Exact 5 and at most two prime fourth powers | Greater than 1,000 | One finite B independent of N | B has no numerical value in the formal result. The upper bound rules out every support with fewer than 1,252 such primes in the interval | Eliminate those possible sets of divisors or bound their contribution to the divisor sum. [Uniform finite interval](../OddPerfect/FiveThirdsBrunConvergence.lean) |
 
+| Abundancy of components with base above B and exponent length divisible by three | Every perfect N | At least one, the empty product | Below 1+ε for one B depending only on ε | The rest of the components must supply the missing abundancy | A uniform gap below two for a proper subproduct of bounded size. [Uniform tail](../OddPerfect/PerfectBrunTail.lean) |
+
 ## Count models
 
 The [strategy review](STRATEGY_REVIEW.md#what-survives-the-calculation) gives the baseline, target-reuse comparison, audited modulo-five cut and an exact unbounded family remaining after all three. An improvement can remove one direction while others remain. A single printed ray is only one witness for the relaxation.

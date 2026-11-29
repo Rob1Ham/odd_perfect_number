@@ -793,3 +793,7 @@ Under $3\sigma(d)=5d$ and at most two primes of $d$ equal to one modulo three, t
 With no prescribed ordinary prime, the two-source replay bounds the least prime outside 61 by 101. The nine remaining possibilities are 23, 29, 47, 53, 59, 71, 83, 89 and 101. The construction-side control has twelve distinct primes, is greater than $10^{4400}$ and has actual positive relative deficiency between $10^{-63}$ and $10^{-62}$. Lean also checks why it fails the component at 41. [Least-prime test](tools/five_thirds_twelve_least.py) · [Exact divisor sum](../OddPerfect/FiveThirdsTwelveConstruction.lean)
 
 The root build and foundational audit accepted 11537 named theorems and 70594 declarations. All 185 registry entries passed the strict checks. Both the five-source and three-source arithmetic replays independently excluded the 544 pairs at 41 and 47 before the remaining companions were exhausted.
+
+## Uniform tail over every perfect number and a control on the existence side
+
+The all-perfect-number sieve and the exact-five construction comparison passed a full build and the audit of 11,580 named theorems and 70,744 declarations. The head cutoff precedes N in both the reciprocal and the abundancy theorems. Oddness, a restriction on the Euler prime, and a bound on exceptional components are unnecessary for these two estimates. The result supplies no concrete numerical cutoff. The existence-side controls satisfy each listed congruence and have strictly deficient abundancy. [Audit-backed results](CLAIMS.md)
