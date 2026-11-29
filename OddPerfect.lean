@@ -342,3 +342,7 @@ public import OddPerfect.Euler293Seventeen
 public import OddPerfect.FiveThirdsFortyChecks
 public import OddPerfect.FiveThirds65537
 public import OddPerfect.FiveThirdsTabulatedLengths
+public import OddPerfect.FiveThirdsTwentyNineMultiplicity
+public import OddPerfect.FiveThirdsTwentyNineOutputs
+public import OddPerfect.FiveThirds251
+public import OddPerfect.FiveThirdsRemainingChecks

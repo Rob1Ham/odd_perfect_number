@@ -1,9 +1,11 @@
-"""Replay two factor restrictions for the (29, 251) prefix.
+"""Replay factor restrictions at 29 and 251 on the two-residue-prime branch.
 
 Assume eight residual primes 131, 21491, P and 29 < 251 < c < d < x < P,
 with c < 20000 and P > 10**31. All residual prime exponents are at least 4
 and are 0 or 4 modulo 6. The only possible divisor-sum outputs outside the
-residual primes are 13 and 61. All residual primes are 2 modulo 3.
+residual primes are 13 and 61. All residual primes are 2 modulo 3. The
+length-19 check at 29 covers every second base from 251 through 700. The
+prime-output check at 29 uses only the length sieve and works at any exponent of 61.
 """
 
 from fractions import Fraction
@@ -39,6 +41,14 @@ def sigma_power(p, exponent):
     return (p ** (exponent + 1) - 1) // (p - 1)
 
 
+def component_index(p, e):
+    return Fraction(sigma_power(p, e), p**e)
+
+
+def limit(p):
+    return Fraction(p, p - 1)
+
+
 def check_29():
     # If 19 divides v_29(u)+1, both factors divide u and must occupy d and x.
     d, x = FACTOR_19
@@ -59,6 +69,35 @@ def check_29():
     print("Length divisible by 19 at 29 forces 5245 < c < 5247, which contains no odd prime.")
 
 
+def check_29_all_second_bases():
+    """Only the second and third free prime remain after the two factors of Phi_19."""
+    s, x = FACTOR_19
+    target = Fraction(13 * 61**3, 131 * 21491)
+    upper = prod(map(limit, (131, 21491, 29, s, x, 10**31)))
+    lower = prod(component_index(p, e) for p, e in ((131, 10), (21491, 28), (29, 6), (s, 1), (x, 1)))
+    for b in range(251, 701):
+        r = target / (upper * limit(b))
+        assert r > 1
+        cap = r / (r - 1)
+        n = cap.numerator // cap.denominator
+        assert n >= 1 and upper * limit(b) * limit(n+1) <= target
+        assert n <= b or lower * component_index(b, 4) * component_index(n, 4) >= target
+    print("Length 19 at 29 is impossible for all 450 possible integer second bases in [251,700].")
+
+
+def check_29_prime_outputs():
+    """The order of 29 at an output divides both the length and q-1."""
+    primes = [q for q in range(2, 228) if all(q % i for i in range(2, isqrt(q) + 1))]
+    for q in primes[:-1]:
+        for order in range(1, q):
+            if (q - 1) % order == 0 and 19 % order != 0:
+                assert any(order % p == 0 for p in primes if p < 97 and p != 19)
+    assert [q for q in primes[:-1] if pow(29, 19, q) == 1] == [2, 7]
+    assert all(29 % q == 1 for q in (2, 7))
+    assert primes[-1] == 227 and 113 in primes and sigma_power(29, 112) % 227 == 0
+    print("Every possible prime output from 29 is at least 227. The length 113 gives 227 locally.")
+
+
 def check_251():
     witnesses = {4: 5, 6: 251059142817757, 10: 309277, 12: PHI_13,
                  16: PHI_17, 18: 2281, 22: 139, 24: 5, 28: 59}
@@ -74,8 +113,33 @@ def check_251():
     print("Excluded all nine admissible exponents below 30 at 251.")
 
 
+def check_251_length_29():
+    """At most nine residual primes cannot accommodate a multiple of length 29 at 251."""
+    target = Fraction(13 * 61**3, 131 * 21491)
+    outputs = (59, 174407, 30838253)
+    for q in outputs:
+        verify_prime(q)
+        assert sigma_power(251, 28) % q == 0 and q % 3 == 2
+    fixed = (59, 131, 251, 21491, 174407, 30838253)
+    # If another prime is at most 53, these four components alone exceed the target.
+    assert prod(component_index(q, 1) for q in (53, 59, 131, 251)) > target
+    upper = prod(limit(q) for q in (*fixed, 10**31))
+    lower = prod(component_index(q, 4) for q in fixed)
+    assert upper * limit(71) < target and upper * limit(113)**2 < target
+    bases = [p for p in range(54, 113) if p % 6 == 5 and p not in fixed
+             and all(p % i for i in range(2, isqrt(p) + 1))]
+    assert bases == [71, 83, 89, 101, 107]
+    for a, n in zip(bases, (250, 165, 145, 121, 114)):
+        assert upper * limit(a) * limit(n+1) <= target
+        assert lower * component_index(a, 4) * component_index(n, 4) >= target
+    print("Length 29 at 251 excludes all five possible smallest additional primes at nine or fewer residual primes.")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O so the certificate assertions are checked.")
     check_29()
+    check_29_all_second_bases()
+    check_29_prime_outputs()
     check_251()
+    check_251_length_29()
