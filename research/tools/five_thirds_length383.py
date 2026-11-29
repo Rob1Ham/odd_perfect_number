@@ -84,23 +84,23 @@ def check_two_outputs():
     return min(roots), forced_height
 
 
-def check_support_transfer():
+def check_support_transfer(length=LENGTH, prime_floor=PRIME_FLOOR):
     """The cofactor interval and exact-component filters agree with length 233."""
     # The outside components supply e61-1 >= 381 copies. Six live bases with
     # nonidentity fifth-power valuations bounded by 63 would supply at most
     # 6*63, by high_supplier_of_live_capacity. Select a 64-lift supplier.
-    demand = LENGTH-2
+    demand = length-2
     assert 6*63 < demand
     supplier_floor = min(x for x in power_roots(5, 1, 27) if x != 1)
     assert 27 <= 64 and supplier_floor > 10**47
 
-    # The same rounded interval covers 61 at all e>=382 and this supplier.
+    # The same rounded interval covers 61 at all e>=length-1 and this supplier.
     # The lower endpoint omits the supplier and the upper includes it once.
     first = SCALE*index(61, 232)
-    initial = SCALE*index(61, LENGTH-1)
+    initial = SCALE*index(61, length-1)
     assert (floor(first), ceil(first)) == (floor(initial), ceil(initial))
     assert SCALE*limit(61)*limit(supplier_floor) <= ceil(first)+1
-    assert PRIME_FLOOR > FLOOR
+    assert prime_floor >= FLOOR
 
     # An exact bin has (s-1)*s^e <= 10^32. Cover all bases 5 modulo 6,
     # admitting composites as well. The two sums have coprime product
@@ -108,7 +108,7 @@ def check_support_transfer():
     # change any permitted ordinary prime divisor. Each finite sum is also
     # too small to contain the supplier.
     old_output = (61**233-1)//60
-    modulus = old_output*OUTPUT
+    modulus = old_output*((61**length-1)//60)
     residue = batch = 1
     count = 0
     s = 5

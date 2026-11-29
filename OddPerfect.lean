@@ -326,7 +326,8 @@ public import OddPerfect.FiveThirdsLength53Count
 public import OddPerfect.FiveThirdsSmallNonsupplier
 public import OddPerfect.FiveThirdsFortyOneThreeLarge
 public import OddPerfect.FiveThirdsLength107
-public import OddPerfect.FiveThirdsPublishedLengthFactors
+public import OddPerfect.FiveThirdsResidualLengthCandidates
+public import OddPerfect.FiveThirdsFourBillionPrimes
 public import OddPerfect.FiveThirdsResidual233Powers
 public import OddPerfect.FiveThirdsEighteenCopyControl
 public import OddPerfect.FiveThirdsTwentyThreePair

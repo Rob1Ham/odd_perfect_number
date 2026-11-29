@@ -12,7 +12,7 @@ and --check-four-small to include the two independent interval constraints.
 --check-residuals also includes the additional published Ochem–Rao factors
 and tests lengths with one or more named outputs against the remaining slots.
 Use --brent-archive PATH --check-all for the complete published and residual
-replay including lengths 233, 359 and 383.
+replay including the two-residual-prime and component-at-23 checks.
 Additional deductions use the base-61 minus rows at 7, 37, 43 and 67 in the
 2000 Millennium tables.
 Sources: https://maths-people.anu.edu.au/~brent/factors.html and
@@ -182,6 +182,17 @@ def three_forced_outputs(length, factors):
     return sum(states)
 
 
+def include_published_outputs(table, is_prime):
+    source = Path(__file__).with_name('five_thirds_ochem_factors.txt')
+    for line in source.read_text().splitlines():
+        if line.startswith('#') or not line.strip():
+            continue
+        base, n, q = map(int, line.split())
+        assert base == 61 and is_prime(n) and is_prime(q) and q > 65
+        assert pow(61, n, q) == 1 and 61 % q != 1
+        table[n].add(q)
+
+
 def check_published_and_residuals(lengths, outputs, floor, is_prime):
     """Combine positive published factors with the complete small-factor scan."""
     table = defaultdict(set)
@@ -198,14 +209,7 @@ def check_published_and_residuals(lengths, outputs, floor, is_prime):
             square_exceptions.append(n)
     print(f'Residual fifth powers equal to one modulo 61²: {square_exceptions}; '
           f'modulo 61³: {cube_exceptions}')
-    source = Path(__file__).with_name('five_thirds_ochem_factors.txt')
-    for line in source.read_text().splitlines():
-        if line.startswith('#') or not line.strip():
-            continue
-        base, n, q = map(int, line.split())
-        assert base == 61 and is_prime(n) and is_prime(q) and q > 65
-        assert pow(61, n, q) == 1 and 61 % q != 1
-        table[n].add(q)
+    include_published_outputs(table, is_prime)
 
     forbidden = [n for n in lengths if any(q % 3 == 1 for q in table[n])]
     keep = [n for n in lengths if n not in forbidden]
@@ -238,6 +242,52 @@ def check_published_and_residuals(lengths, outputs, floor, is_prime):
     print(f'{len(survivors)} numerical candidates remain, first {survivors[:6]}, '
           f'last {survivors[-1] if survivors else None}.')
     return survivors
+
+
+def check_additional_outputs(lengths, outputs, floor, is_prime):
+    """Every negative conclusion uses a verified divisor and the complete input scan."""
+    from five_thirds_one_output_family import check_one_output_family
+
+    table = defaultdict(set)
+    for n, q in outputs:
+        table[n].add(q)
+    include_published_outputs(table, is_prime)
+    source = Path(__file__).with_name('five_thirds_additional_outputs.txt')
+    for line in source.read_text().splitlines():
+        if not line.strip() or line.startswith('#'):
+            continue
+        n, q = map(int, line.split())
+        assert is_prime(n) and n > 61 and is_prime(q) and q > 65
+        assert pow(61, n, q) == 1
+        table[n].add(q)
+
+    results = defaultdict(list)
+    keep = []
+    for n in lengths:
+        known = sorted(table[n])
+        if any(q % 3 == 1 for q in known):
+            results['prime one modulo three'].append(n)
+            continue
+        if len(known) >= 2 and len(known) <= 5:
+            if check_residual_intervals(n, known, floor, is_prime=is_prime).excluded:
+                results['multiple named outputs'].append(n)
+                continue
+        # A second named factor above the scan cutoff may be treated as
+        # anonymous. Every prime below the cutoff must be accounted for.
+        small = [q for q in known if q <= floor]
+        if len(small) > 1:
+            keep.append(n)
+            continue
+        for q in small or known:
+            check = check_one_output_family(n, q, floor, is_prime=is_prime)
+            if check.excluded:
+                results[check.reason].append(n)
+                break
+        else:
+            keep.append(n)
+    for reason, hits in sorted(results.items()):
+        print(f'{reason}: {len(hits)} excluded. Lengths: {hits}')
+    return keep
 
 
 def main():
@@ -372,6 +422,14 @@ def main():
         from five_thirds_length383 import check_length_383_exclusion
         check_length_383_exclusion(recertify_floor=True)
         keep = [n for n in keep if n != 383]
+        keep = check_additional_outputs(keep, outputs, args.prime_bound, is_prime)
+        if args.prime_bound >= 10**9:
+            from five_thirds_two_factor_lengths import check_two_factor_lengths
+            print('Two-factor constraints and supplier heights:', check_two_factor_lengths(outputs))
+        from five_thirds_two_factor_lengths import check_length_569_exclusion
+        floor, supports, exponents = check_length_569_exclusion()
+        keep = [n for n in keep if n != 569]
+        print(f'Length 569: verified floor {floor}, {supports} supports, {exponents} exponents at 23.')
         print(f'{len(keep)} numerical candidates remain after all stages. First lengths: {keep[:6]}; '
               f'last: {keep[-1] if keep else None}.')
 

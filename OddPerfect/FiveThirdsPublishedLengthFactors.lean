@@ -154,23 +154,30 @@ private theorem row_prime {r : ℕ × ℕ} (mem : r ∈ ochemLengthRows) : Nat.P
 private theorem row_data : ∀ r ∈ ochemLengthRows,
     0 < r.1 ∧ 65 < r.2 ∧ r.2 % 3 = 1 ∧ powMod 61 r.1 r.2 = 1 := by decide +kernel
 
+/-- A positive length n with a prime q above 65 and 61^n = 1 modulo q
+forces q at every multiple of n in the cofactor length. -/
+theorem cofactor_prime_of_sixty_one_power {v n q : ℕ} (hv : 0 < v) (bal : 61*sigma 1 v = 65*v)
+    (pos : 0 < n) (prime : q.Prime) (big : 65 < q) (power : powMod 61 n q = 1)
+    (len : n ∣ v.factorization 61+1) : q ∈ v.primeFactors := by
+  have eq : 61^n ≡ 1 [MOD q] := by
+    change 61^n % q = 1 % q
+    rw [← powMod_def, power, Nat.mod_eq_of_lt (by omega : 1 < q)]
+  have dvd := (Nat.modEq_iff_dvd' (Nat.one_le_pow _ _ (by decide : 0 < 61))).mp eq.symm
+  rw [← geom_sum_mul_of_one_le (by decide : 1 ≤ 61)] at dvd
+  have geom := (prime.dvd_mul.mp dvd).resolve_right (fun away =>
+    (Nat.le_of_dvd (by decide : 0 < 61-1) away).not_gt (by omega))
+  have cop := prime.coprime_iff_not_dvd.mpr (fun away => (Nat.le_of_dvd (by decide : 0 < 65) away).not_gt big)
+  have len' : (n-1)+1 ∣ v.factorization 61+1 := by simpa only [Nat.sub_add_cancel pos] using len
+  apply sixty_one_output_mem_of_length (e := n-1) hv bal len' prime cop
+  simpa only [Nat.sub_add_cancel pos] using geom
+
 /-- Every matching published row forces its output into any 65/61 cofactor. -/
 theorem cofactor_ochem_length_forces_prime {v : ℕ} (hv : 0 < v) (bal : 61*sigma 1 v = 65*v)
     {r : ℕ × ℕ} (row : r ∈ ochemLengthRows) (len : r.1 ∣ v.factorization 61+1) :
     r.2 ∈ v.primeFactors := by
   obtain ⟨pos,big,_,power⟩ := row_data r row
   have prime := row_prime row
-  have eq : 61^r.1 ≡ 1 [MOD r.2] := by
-    change 61^r.1 % r.2 = 1 % r.2
-    rw [← powMod_def, power, Nat.mod_eq_of_lt (by omega : 1 < r.2)]
-  have dvd := (Nat.modEq_iff_dvd' (Nat.one_le_pow _ _ (by decide : 0 < 61))).mp eq.symm
-  rw [← geom_sum_mul_of_one_le (by decide : 1 ≤ 61)] at dvd
-  have geom := (prime.dvd_mul.mp dvd).resolve_right (fun away =>
-    (Nat.le_of_dvd (by decide : 0 < 61-1) away).not_gt (by omega))
-  have cop := prime.coprime_iff_not_dvd.mpr (fun away => (Nat.le_of_dvd (by decide : 0 < 65) away).not_gt big)
-  have len' : (r.1-1)+1 ∣ v.factorization 61+1 := by simpa only [Nat.sub_add_cancel pos] using len
-  apply sixty_one_output_mem_of_length (e := r.1-1) hv bal len' prime cop
-  simpa only [Nat.sub_add_cancel pos] using geom
+  exact cofactor_prime_of_sixty_one_power hv bal pos prime big power len
 
 /-- The sixteen published factors exclude length multiples at every support size. -/
 theorem five_thirds_ochem_length_excluded {d : ℕ} (hd : 0 < d) (h : 3*sigma 1 d = 5*d)
