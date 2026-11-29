@@ -677,3 +677,7 @@ The 9,330-job default build passed. The full Lean audit checked 11,083 named the
 ## Four prime fourth powers for every exponent at 61
 
 The ROOT reduction now excludes the entire exact 5, 3², 13² family with fewer than four distinct prime fourth powers. It includes all cases missing 131 or 21491. The full build and axiom audit passed for 11,172 named theorems and 67,833 project declarations. The open family can still have arbitrarily many high prime powers. [Registered result](CLAIMS.md) · [Proof and finite certificate](FIVE_THIRDS_MORDELL_RESEARCH.md#four-prime-fourth-powers-from-the-exact-components-at-5-3-and-13)
+
+## Three prime fourth powers without fixing the exponent at 13
+
+Exact 5 and 3² suffice to exclude the family with at most two distinct prime fourth powers. The remaining five-thirds candidates with at most two must have 3⁴ as a divisor. The sharp four-prime result still applies when 13 is also exactly squared. The full build and axiom audit passed for 11,199 named theorems and 67,980 project declarations. [Registered result](CLAIMS.md) · [Proof](FIVE_THIRDS_MORDELL_RESEARCH.md#three-prime-fourth-powers-with-only-5-and-3²-fixed)
