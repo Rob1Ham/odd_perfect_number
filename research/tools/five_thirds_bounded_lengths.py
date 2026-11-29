@@ -11,6 +11,8 @@ then searches for prime outputs through one billion. Use --check-three-outputs
 and --check-four-small to include the two independent interval constraints.
 --check-residuals also includes the additional published Ochem–Rao factors
 and tests lengths with one or more named outputs against the remaining slots.
+Use --brent-archive PATH --check-all for the complete published and residual
+replay including lengths 233, 359 and 383.
 Additional deductions use the base-61 minus rows at 7, 37, 43 and 67 in the
 2000 Millennium tables.
 Sources: https://maths-people.anu.edu.au/~brent/factors.html and
@@ -256,7 +258,12 @@ def main():
                         help='also run the length-233 cofactor support and exponent proof')
     parser.add_argument('--check-length-359', action='store_true',
                         help='also replay the residual factor and support proof at length 359')
+    parser.add_argument('--check-all', action='store_true',
+                        help='run every stage, including the length-383 transfer')
     args = parser.parse_args()
+    if args.check_all:
+        args.check_three_outputs = args.check_four_small = args.check_residuals = True
+        args.check_length_233 = args.check_length_359 = True
     if args.check_length_359 and not args.check_length_233:
         parser.error('--check-length-359 follows --check-length-233.')
     if args.check_length_233 and not args.check_residuals:
@@ -359,6 +366,13 @@ def main():
         check_length_359_exclusion()
         keep = [n for n in keep if n != 359]
         print(f'{len(keep)} numerical candidates remain after 359. First lengths: {keep[:6]}; '
+              f'last: {keep[-1] if keep else None}.')
+
+    if args.check_all:
+        from five_thirds_length383 import check_length_383_exclusion
+        check_length_383_exclusion(recertify_floor=True)
+        keep = [n for n in keep if n != 383]
+        print(f'{len(keep)} numerical candidates remain after all stages. First lengths: {keep[:6]}; '
               f'last: {keep[-1] if keep else None}.')
 
 
