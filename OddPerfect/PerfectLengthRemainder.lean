@@ -106,6 +106,41 @@ theorem inert_not_dvd_sigma_tail {U r : ℕ} (hU : 0<U) (shape : PureThreeLength
   rw [sigma_one_apply_prime_pow (Nat.prime_of_mem_primeFactors hp), len] at hit
   exact inert_not_dvd_geometricBlock_three_pow pr hr p a hit
 
+/-- A single inert divisor-sum factor is incompatible modulo its square
+with any coprime pure-three-length completion. -/
+theorem pure_three_rejects_of_single_inert {C r U : ℕ} (cp : 0<C) (pr : r.Prime)
+    (inert : r%3=2) (unit : ¬r∣2*C) (single : (sigma 1 C).factorization r=1)
+    (up : 0<U) (cop : C.Coprime U) (pure : PureThreeLengths U) :
+    ¬sigma 1 (C*U) ≡ 2*(C*U) [MOD r^2] := by
+  have su := (sigma_pos 1 U up.ne').ne'
+  have sc := (sigma_pos 1 C cp.ne').ne'
+  have nz := (sigma_pos 1 (C*U) (Nat.mul_pos cp up).ne').ne'
+  have sv : (sigma 1 (C*U)).factorization r=1 := by
+    rw [isMultiplicative_sigma.map_mul_of_coprime cop,Nat.factorization_mul sc su,Finsupp.add_apply,
+      single,Nat.factorization_eq_zero_of_not_dvd (inert_not_dvd_sigma_tail up pure pr inert)]
+  intro bal
+  have qdv : r∣sigma 1 (C*U) := by
+    have hd := (pr.pow_dvd_iff_le_factorization nz (k:=1)).mpr sv.ge
+    simpa using hd
+  have ur : r∣U := by
+    have dest := (bal.dvd_iff (dvd_pow_self r (by decide : 2≠0))).mp qdv
+    rw [←Nat.mul_assoc] at dest
+    exact (pr.dvd_mul.mp dest).resolve_left unit
+  have val := pr.factorization_pos_of_dvd up.ne' ur
+  obtain ⟨a,ha⟩ := pure r (Nat.mem_primeFactors.mpr ⟨pr,ur,up.ne'⟩)
+  have v2 : 2≤U.factorization r := by
+    cases a with
+    | zero => simp at ha; omega
+    | succ a =>
+      rw [pow_succ] at ha
+      have := pow_pos (by decide : 0<3) a
+      omega
+  have udv := (pr.pow_dvd_iff_le_factorization up.ne').mpr v2
+  have rhs : r^2∣2*(C*U) := dvd_mul_of_dvd_right (dvd_mul_of_dvd_right udv C) 2
+  have lhs := (bal.dvd_iff dvd_rfl).mpr rhs
+  have := (pr.pow_dvd_iff_le_factorization nz).mp lhs
+  omega
+
 theorem split_tail_card_le_three {C U : ℕ} (hp : (C*U).Perfect) (cop : C.Coprime U)
     (shape : PureThreeLengths U) :
     (U.primeFactors.filter (fun p => p%3=1)).card ≤ (C*U).factorization 3 := by

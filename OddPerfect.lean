@@ -388,6 +388,7 @@ public import OddPerfect.FiveThirdsForkClosure
 public import OddPerfect.FiveThirdsLength101Gap
 public import OddPerfect.FiveThirdsSplitOrders
 public import OddPerfect.FiveThirdsSplitNear
+public import OddPerfect.FiveThirdsFreshRejection
 public import OddPerfect.FiveThirdsSurplusClosure
 public import OddPerfect.FiveThirdsSieveAvoidance
 public import OddPerfect.FiveThirdsOrdinaryHitting
@@ -397,9 +398,14 @@ public import OddPerfect.PerfectQuinticCharts
 public import OddPerfect.PerfectQuinticFullCokernel
 public import OddPerfect.PerfectQuinticLine
 public import OddPerfect.PerfectLengthRemainder
+public import OddPerfect.PerfectLengthLocalModulus
 public import OddPerfect.PerfectQuinticSeparated
 public import OddPerfect.PerfectQuinticSections
+public import OddPerfect.PerfectQuinticProper
 public import OddPerfect.PerfectSquareLocalModulus
+public import OddPerfect.PerfectSquareResidueTransfer
+public import OddPerfect.PerfectSquareFreeModulus
+public import OddPerfect.PerfectCoreTopology
 public import OddPerfect.PerfectSquareLocalFive
 import OddPerfect.FiveThirdsNearIndex
 public import OddPerfect.FiveThirdsLocalLifts
