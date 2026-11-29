@@ -696,3 +696,24 @@ Consider odd perfect N with 5 exactly once and at most two primes whose fourth p
 Let k be the number of ordinary square bases congruent to one modulo three. There are at most E−1 of them. At most 2k inert square bases send their divisor sum to an ordinary split prime, since each such recipient occurs twice. Every remaining inert square base x satisfies x²+x+1=pʲ, with at most one x per j. For j≥2 the exact incoming multiplicity at x and the ascending chains give x≤A. Comparing powers gives j≤⌊E/4⌋. Altogether ω(N)≤3E+⌊E/4⌋. The effective Dickson bound on N now gives a finite decision for every fixed E even with the other prime bases and exponents unspecified. Its direct enumeration is impractically large. [Pure powers](../OddPerfect/FiveThirdsPureSquareBound.lean) · [Counting](../OddPerfect/FiveThirdsFixedRank.lean) · [Finite test](../OddPerfect/FiveThirdsFixedExponentClosure.lean)
 
 For E=100 the test is provably false. In fact every E with 101 dividing E+1 is excluded. The prime Q=50316775668019759306202964023 divides (3¹⁰¹−1)/2, forcing Q to divide N. Its residue 8 modulo 15 forces it to occur exactly twice. Since Q≡160 modulo 277, its square-component divisor sum is divisible by 277, which has already been excluded. The same divisibility holds for any multiple of the length 101. The lower bound of 101 on prime length factors, together with this exclusion, moves the smallest length still allowed by these two theorems to 103. [Certified exclusion](../OddPerfect/FiveThirdsLength101.lean) · [Published factors, table 3−](https://homes.cerias.purdue.edu/~ssw/cun/third/pmain901)
+
+### What one modulus decides at lengths divisible by 101
+
+Put Q=50316775668019759306202964023 and M=7·277·Q. Consider a positive square d satisfying 3σ(d)≡5d modulo M. Suppose 101 divides v₃(d)+1, and only 3 and a number p≡1 modulo 15 can be bases of prime fourth powers in d. No perfectness assumption is needed. Reduction modulo Q forces Q into d. Its exponent has to be two, and its divisor sum is divisible by 277. The same reasoning at 277 forces 7. Every such d therefore has the divisor D=3¹⁰⁰·7²·277²·Q². The smallest possible index is exactly σ(D)/D≈1.75121997084, attained at D itself when p is optional. In particular every accepted index exceeds 7/4, more than 1/12 above 5/3. Compare the earlier approximation theorem, whose exponent at three was free to vary. [Minimum, divisors and witness](../OddPerfect/FiveThirdsLength101Gap.lean)
+
+A stronger numerical control requires two actual high primes and tests the balance to an extra digit at 3 and 5. Choose p=11491, L=65·3⁹⁷ and d=D·p^(L−1). Direct integer arithmetic gives 3σ(d)≡5d modulo 25·3¹⁰¹·M. Since d has v₃(d)=100 and v₅(d)=0, this also gives v₃(σ(d))=99 and v₅(σ(d))=1. This explicit control is a modular calculation. The sharp-minimum theorem above was independently checked in Lean. Reproduce the control without expanding d:
+
+```python
+q = 50316775668019759306202964023
+p = 11491
+length = 65 * 3**97
+base = 3**100 * 7**2 * 277**2 * q**2
+sigma_base = ((3**101 - 1) // 2) * 57 * (277**2 + 277 + 1) * (q**2 + q + 1)
+m = 25 * 3**101 * 7 * 277 * q
+sigma_high = (pow(p, length, (p - 1) * m) - 1) // (p - 1)
+assert (3 * sigma_base * sigma_high - 5 * base * pow(p, length - 1, m)) % m == 0
+```
+
+### Prime repunits across infinitely many length classes
+
+If l divides E+1, the base-three repunit R=(3ˡ−1)/2 divides σ(3ᴱ). When R is prime, it must occur either as the second high prime or as a square. The square and fifth-block outputs force a forbidden prime in seven of the sixteen length classes coprime to 60. Three other classes force the repunit to equal the same unique high prime; two different such lengths cannot both divide E+1. The seven excluded residues are 11, 17, 23, 29, 43, 47 and 59. The three forced residues are 13, 41 and 53. This uses the periodicity of the geometric sums modulo a fixed modulus. A composite R need not have the divisor sum of a square prime: at l=43, the polynomial value R²+R+1 is divisible by 61 while σ(R²) is 48 modulo 61. The prime R₁₀₃ gives an actual contradiction for all lengths divisible by 103, including the fixed exponent E=102. [Periodic proof and primality certificate](../OddPerfect/FiveThirdsPeriodicRepunits.lean)

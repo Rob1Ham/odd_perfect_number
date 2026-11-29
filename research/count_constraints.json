@@ -12,6 +12,7 @@
           "source": "OddPerfect.FiveThirdsFixedExponentClosure and OddPerfect.FiveThirdsInertClosure",
           "constraints": [
             {"expr": "omega >= 161", "source": "five_thirds_two_high_fork_restrictions", "statement_checked": true, "kernel_audited": true},
+            {"expr": "E >= 106", "source": "five_thirds_three_exponent_ge_106", "statement_checked": true, "kernel_audited": true},
             {"expr": "4*omega <= 13*E", "source": "five_thirds_fixed_exponent_rank, clearing the floor for integer inputs", "statement_checked": true, "kernel_audited": true},
             {"expr": "seeds <= terminals", "source": "FiveThirdsSupplierChain.inert_seed_count", "statement_checked": true, "kernel_audited": true}
           ]

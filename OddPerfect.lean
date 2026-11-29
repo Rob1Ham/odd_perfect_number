@@ -371,13 +371,15 @@ public import OddPerfect.FiveThirdsElevenLengthThirteen
 public import OddPerfect.FiveThirdsElevenLengthSeventeen
 public import OddPerfect.PerfectSquareCanonical
 public import OddPerfect.PerfectSquareInert
+public import OddPerfect.PerfectSmoothSquareRank
 public import OddPerfect.FiveThirdsDirectSquareCompletion
 public import OddPerfect.FiveThirdsSixtyOneFourLarge
 public import OddPerfect.FiveThirdsSixtyOneFourthLengthThree
 public import OddPerfect.FiveThirdsThreeHighClosure
 public import OddPerfect.FiveThirdsVariableClosure
 public import OddPerfect.FiveThirdsForkClosure
-public import OddPerfect.FiveThirdsLength101
+public import OddPerfect.FiveThirdsLength101Gap
+public import OddPerfect.FiveThirdsPeriodicRepunits
 import OddPerfect.FiveThirdsNearIndex
 public import OddPerfect.FiveThirdsLocalLifts
 public import OddPerfect.FiveThirdsArbitraryModulus
