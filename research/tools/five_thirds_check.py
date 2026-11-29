@@ -82,6 +82,23 @@ def check_factor_relations():
     print("Verified the forced factors and the exclusions of 131 and 21491 as suppliers.")
 
 
+def check_tabulated_length_divisors():
+    """Brent's factors.gz (2011-09-16), selected minus rows at six bases."""
+    witnesses = {
+        29: [(23, 131327761273), (37, 24603599107), (61, 13751019673)],
+        41: [(19, 87423871753)],
+        47: [(23, 6630274723), (43, 5595019993), (73, 3789560233), (89, 5110696663)],
+        131: [(17, 291092780479), (29, 526164866263), (37, 41743452763)],
+        251: [(19, 165568099843), (71, 6162150493)],
+        257: [(79, 16259314849)],
+    }
+    for base, rows in witnesses.items():
+        for length, prime in rows:
+            assert prime_by_trial_division(prime) and prime % 3 == 1 and prime not in (13, 61)
+            assert sigma_power(base, length - 1) % prime == 0
+    print("Verified fourteen tabulated prime divisors excluding multiples of the listed lengths.")
+
+
 def check_residual_257():
     """Finite arithmetic for the fifteen-prime bound when 257 divides the cofactor."""
     target = Fraction(13 * 61**3, 131 * 21491)
@@ -108,6 +125,28 @@ def check_residual_257():
     upper = prod(Fraction(p, p - 1) for p in (*fixed, *first_six, 29))
     assert upper < Fraction(1048092, 1000000) < target
     print("Verified the 257 divisor-sum witnesses and the strict bound for ten residual primes.")
+
+
+def check_large_fermat_factor():
+    """Exact abundance gaps when a Fermat prime at least 65537 divides u."""
+    def limit(p):
+        return Fraction(p, p - 1)
+
+    target = Fraction(13 * 61**3, 131 * 21491)
+    upper = limit(131) * limit(21491) * limit(65537)**4
+    lower = abundancy(131, 4) * abundancy(21491, 4)
+    assert upper * limit(29) < target
+    assert upper * limit(53)**2 < target
+
+    gaps = [(29, 239, 244), (41, 69, 70), (47, 56, 57)]
+    assert [p for p in range(29, 53) if p % 6 == 5 and prime_by_trial_division(p)] == [
+        a for a, _, _ in gaps
+    ]
+    for a, lo, hi in gaps:
+        assert lower * abundancy(a, 4) * abundancy(lo, 4) > target
+        assert upper * limit(a) * limit(hi) < target
+        assert all(n % 6 != 5 for n in range(lo + 1, hi))
+    print("Verified all three prime gaps for a residual Fermat prime at least 65537.")
 
 
 def check_prior_art_examples():
@@ -162,5 +201,7 @@ if __name__ == "__main__":
     check_roots(1, 61, 38064, [(0, 0)])
     check_roots(13, 61, 38064, [(0, 3)])
     check_factor_relations()
+    check_tabulated_length_divisors()
     check_prior_art_examples()
     check_residual_257()
+    check_large_fermat_factor()

@@ -1,9 +1,11 @@
 import OddPerfect.FiveThirdsThirteenChecks
+import OddPerfect.FiveThirdsFortyChecks
 
 /-! Evaluate the exact Boolean premises of the thirteen-prime implication.
 By default replay the 38 second primes after 29. A single argument selects
-one such prime. Use --all to cover all three parts of thirteenPrimeCheck
-or --window-counts to measure the least-29 certificate work. -/
+one such prime. Use --all to cover all three parts of thirteenPrimeCheck,
+--remaining to evaluate the forty pairs in fortyPrimeChecks, or
+--window-counts to measure the least-29 certificate work. -/
 
 open OddPerfect.FiveThirds OddPerfect.FiveThirds.EightTerminal
 
@@ -13,6 +15,10 @@ private def report (label : String) (outcome : Bool) : IO Bool := do
   return outcome
 
 def main (args : List String) : IO UInt32 := do
+  if args == ["--remaining"] then
+    for pair in remainingPrimePairs do
+      unless ← report s!"{pair.1} {pair.2}" (remainingPairCheck pair) do return 1
+    return 0
   if args == ["--window-counts"] then
     IO.println "second_prime third_prime_frames penultimate_intervals"
     for b in secondPrimes29 do
@@ -47,10 +53,10 @@ def main (args : List String) : IO UInt32 := do
           IO.eprintln s!"{b} is outside the eligible second primes."
           return 2
       | none =>
-        IO.eprintln "Use a second prime or --all."
+        IO.eprintln "Use a second prime, --all, --remaining, or --window-counts."
         return 2
     | _ =>
-      IO.eprintln "Use one second prime, --all, or no arguments."
+      IO.eprintln "Use one second prime, --all, --remaining, --window-counts, or no arguments."
       return 2
   for b in bases do
     unless ← report s!"29 {b}" (pairCheck29 b) do return 1

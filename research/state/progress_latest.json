@@ -1,13 +1,13 @@
 {
-  "timestamp": "2026-11-29T00:19:21Z",
+  "timestamp": "2026-11-29T01:41:47Z",
   "counts": {
-    "total_lean_modules": 1560,
-    "audited_reached_modules": 1014,
-    "unintegrated_modules": 546,
-    "root_direct_imports": 338,
-    "structural_modules": 594,
+    "total_lean_modules": 1567,
+    "audited_reached_modules": 1028,
+    "unintegrated_modules": 539,
+    "root_direct_imports": 341,
+    "structural_modules": 601,
     "certificate_chunk_modules": 966,
-    "structural_share_pct": 38.1,
+    "structural_share_pct": 38.4,
     "distinct_mathlib_imports_in_structural": 142,
     "hygiene_violations": 0,
     "mathlib_declarations": 230753,
@@ -180,9 +180,13 @@
           "residual_prime_gt_ten_pow_thirty_one",
           "five_thirds_fourth_card_ge_twelve",
           "five_thirds_fourth_card_ge_thirteen_of_check",
-          "eight_prefix_regions"
+          "eight_prefix_regions",
+          "five_thirds_fourth_card_ge_fifteen_of_257",
+          "five_thirds_fourth_card_ge_fifteen_of_65537",
+          "eight_remaining_prefixes",
+          "five_thirds_fourth_card_ge_thirteen_of_forty_checks"
         ],
-        "restriction_5": "With Euler component 5 and exactly two primes one modulo three in N/5, the exponent at 61 is four or at least 52. All cofactor exponents are zero or four modulo six. At exact 61^4, a cofactor with at most nine distinct primes must supply at least 51 copies of 21491 and contains a prime above 10^31. The exact-four branch requires at least twelve distinct primes in the original number. Larger prime supports and the higher-exponent branch remain open."
+        "restriction_5": "With Euler component 5 and exactly two primes one modulo three in N/5, the exponent at 61 is four or at least 52. All cofactor exponents are zero or four modulo six. At exact 61^4, a cofactor with at most nine distinct primes must supply at least 51 copies of 21491 and contains a prime above 10^31. The exact-four branch requires at least twelve distinct primes in the original number, and at least fifteen if either 257 or 65537 occurs. The thirteen-prime bound reduces to forty explicit pair checks. Larger prime supports and the higher-exponent branch remain open."
       },
       {
         "id": "A_GT1",
@@ -197,9 +201,10 @@
           "OddPerfect.Euler293.small_lengths_at_three",
           "OddPerfect.Euler293Divisibility.exclusion_iff_all_prime_surplus",
           "outside_293_supply_at_least_four",
-          "outside_three_supplier_of_seventeen"
+          "outside_three_supplier_of_seventeen",
+          "two_outside_primes_of_seventeen"
         ],
-        "restriction_293": "At 293^5, e=v_3(N) is 2, 6, or even e>6 with gcd(e+1,15)=1 and 253 not dividing e+1. The normalized divisor sum still requires a prime with excess multiplicity for every remaining multiplier. At exact 3\u00b2 with 53 present, at least four copies of 293 come from outside 53 and 86143.",
+        "restriction_293": "At 293^5, e=v_3(N) is 2, 6, or even e>6 with gcd(e+1,15)=1 and 253 not dividing e+1. The normalized divisor sum still requires a prime with excess multiplicity for every remaining multiplier. At exact 3\u00b2 with 53 present, at least four copies of 293 come from outside 53 and 86143. If 17 divides N, two distinct prime divisors are one modulo 17 outside {3,7,17,19,79,293,1093,86143} for every exponent at 3.",
         "missing": "Subcase A ((q^d+1)/2 = \u25a1, prime and composite d) isolated to the explicit external modular-forms prerequisite PrimePowerFermatObstruction (Ivorra 2003, Acta Arith. 108(4); Bennett\u2013Skinner 2004, Canad. J. Math. 56(1), Prop. 8.1 \u2014 absent from pinned Mathlib). Subcase B ((q^d+1)/2 \u2260 \u25a1) forces d.Prime unconditionally at |oddVal(I)| = 2, but prime-d Subcase B retains local witnesses (17, 13, 7) and (293, 5, 3) (NO_GO \u00a710).",
         "owner": "Carbon Strategist"
       }
@@ -210,8 +215,8 @@
       "PAUSED": 2
     },
     "claims": {
-      "REDUCTION": 39,
-      "REPLAY": 18,
+      "REDUCTION": 44,
+      "REPLAY": 19,
       "CANDIDATE-NEW": 10,
       "LIBRARY": 6
     },
@@ -257,7 +262,7 @@
   "unintegrated_tracks": [
     {
       "track": "Other Unintegrated Modules",
-      "total_modules": 30,
+      "total_modules": 23,
       "top_level_modules": [
         "OddPerfect.ExceptionalBlockCoprimeFactorizationAndTargetRouting",
         "OddPerfect.ExceptionalEuler42And486FactorDrop",
@@ -265,16 +270,9 @@
         "OddPerfect.FiveThirdsEightFortyOneThirdRange",
         "OddPerfect.FiveThirdsEightFortyOneWindowData",
         "OddPerfect.FiveThirdsEightFortySeven",
-        "OddPerfect.FiveThirdsEightMinima",
-        "OddPerfect.FiveThirdsEightRemaining",
         "OddPerfect.FiveThirdsFortySevenEightyThree",
         "OddPerfect.FiveThirdsFortySevenFiftyNine",
         "OddPerfect.FiveThirdsFortySevenWindowData",
-        "OddPerfect.FiveThirdsIntervalFive",
-        "OddPerfect.FiveThirdsIntervalFiveFirst",
-        "OddPerfect.FiveThirdsIntervalFiveTables",
-        "OddPerfect.FiveThirdsIntervalFiveTerminal",
-        "OddPerfect.FiveThirdsTwentyNineUpper",
         "OddPerfect.GlobalTier2WaveRObstruction",
         "OddPerfect.GlobalTier2WaveSObstruction",
         "OddPerfect.KummerBinomialAndCentralChooseObstruction",
@@ -287,10 +285,10 @@
         "OddPerfect.SixthPowerFreeSharpenedPureCollisionCaps",
         "OddPerfect.SixthPowerFreeTargetReuseObstruction"
       ],
-      "fresh_olean": 12,
+      "fresh_olean": 11,
       "stale_olean": 0,
-      "unbuilt": 18,
-      "ready_pct": 40.0
+      "unbuilt": 12,
+      "ready_pct": 47.8
     },
     {
       "track": "HarmonicRange (background \u2014 Cohen\u2013Sorli odd harmonic exclusion)",
@@ -420,7 +418,7 @@
   "recommendations": [
     "[ACTIVE A1] Missing ingredient: r\u2080 \u2223 m_L eliminated unconditionally (IDEAS #9), and Branch R1 (r\u2080 \u2223 g_R) restricted to r\u2080 \u2261 1 mod 4, non-Fermat 4\u2113 \u2223 q \u2212 1, A < r\u2080^(v_{r\u2080}(I)), k_R \u2264 2b, and b = 1 \u21d2 k_R = 1 (IDEAS #11). All 7 remaining local (R1/R2)\u00d7(g_L, g_R) regimes retain abundancy < 2 witnesses (Round 2 pivot budget exhausted for local/valuation attacks).",
     "[ACTIVE A_GT1] Missing ingredient: Subcase A ((q^d+1)/2 = \u25a1, prime and composite d) isolated to the explicit external modular-forms prerequisite PrimePowerFermatObstruction (Ivorra 2003, Acta Arith. 108(4); Bennett\u2013Skinner 2004, Canad. J. Math. 56(1), Prop. 8.1 \u2014 absent from pinned Mathlib). Subcase B ((q^d+1)/2 \u2260 \u25a1) forces d.Prime unconditionally at |oddVal(I)| = 2, but prime-d Subcase B retains local witnesses (17, 13, 7) and (293, 5, 3) (NO_GO \u00a710).",
-    "[LIABILITY] 546 unintegrated modules. Harvest only those on an active branch's critical path; archive the rest.",
+    "[LIABILITY] 539 unintegrated modules. Harvest only those on an active branch's critical path; archive the rest.",
     "Policy: harvesting, floor-raising and count tightening are not progress unless they change BRANCH_MAP, FLOOR_CEILING or the count-LP status (see NO_GO.md)."
   ]
 }

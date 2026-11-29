@@ -22,6 +22,21 @@ The case $v_3(d)=4$ illustrates the change at $k=4$ or higher. Now $\sigma(3^4)=
 
 For mining an individual exponent, start with an exact ordinary component $p^a\parallel N$. For each divisor $m>1$ of the odd length $a+1$, there is a prime $q\mid N$ for which $p$ has multiplicative order exactly $m$ modulo $q$. In particular $q\equiv1\bmod m$ and $q\ne p$. Different $m$ for a fixed $p$ give distinct primes, so an exponent length with $\tau(a+1)$ divisors requires at least $\tau(a+1)-1$ other primes. When comparing two different bases, the same $q$ can serve both. [Pomerance, §§1.9–1.10](https://math.dartmouth.edu/~carlp/PDF/paper1.pdf) · [Nielsen, Lemma 4](https://mathdept.byu.edu/~pace/NotEight_web.pdf#page=6)
 
+### Exponent lengths excluded by published factor tables
+
+Assume $k=2$ and let $p$ in the first column actually divide $d$ to exponent $e$. Each listed length $\ell$ satisfies **$\ell\nmid e+1$**. The adjacent entries are corresponding primes $q$ dividing $\sigma(p^{\ell-1})$. If $\ell\mid e+1$, the shorter geometric sum divides $\sigma(p^e)$, which divides $2N$ by perfection and multiplicativity. Each $q$ is odd and $1\bmod3$ and differs from both permitted primes 13 and 61. This argument applies at every permitted exponent of 61, including 52. It works for every number of additional primes $2\bmod3$. [Project identification of 13 and 61](../OddPerfect/FiveThirdsReduction.lean) · [Brent’s factor archive and provenance](https://maths-people.anu.edu.au/~brent/factors.html)
+
+| Actual base $p$ | Forbidden divisors of $e+1$, in order | Tabulated prime witnesses, in the same order |
+|---:|---|---|
+| 29 | 23, 37, 61 | 131327761273, 24603599107, 13751019673 |
+| 41 | 19 | 87423871753 |
+| 47 | 23, 43, 73, 89 | 6630274723, 5595019993, 3789560233, 5110696663 |
+| 131 | 17, 29, 37 | 291092780479, 526164866263, 41743452763 |
+| 251 | 19, 71 | 165568099843, 6162150493 |
+| 257 | 79 | 16259314849 |
+
+These entries were read directly from the September 2011 archive. The scan used the six displayed bases, prime minus-row exponents from 5 through 99, and prime factors below $10^{12}$ that violate the residue requirement. The replay checks each stated divisibility and proves the witness prime by trial division. The exclusions are written deductions from the published data. The archive’s compressed SHA-256 is `1adcc3d76c8fdb54c7ce49fda4e6ef7759b7599de08146538e8885712a8bc00d`. [Archive description](https://maths-people.anu.edu.au/~brent/factors.html) · [Source data](https://maths-people.anu.edu.au/~brent/ftp/factors/factors.gz) · [Arithmetic replay](tools/five_thirds_check.py)
+
 ### Which further primes the exponent of 61 requires
 
 **Two primes $11\bmod30$ whenever $k=2$.** If 61 supplies 5 then $5\mid v_{61}(d)+1$, so $\Phi_5(61)=5\cdot131\cdot21491$ gives both primes. Otherwise the unique 5-supplier $s$ is $1\bmod5$ and $2\bmod3$, since 13 and 61 are the only primes $1\bmod3$ and 13 is $3\bmod5$. The factor $\Phi_5(s)=1+s+s^2+s^3+s^4$ divides its divisor sum and contains 5 exactly once. As $\Phi_5(s)\equiv1\bmod3$, the integer $\Phi_5(s)/5$ is $2\bmod3$. It has a prime divisor $t\equiv2\bmod3$. Since $t\ne5$, the order of $s$ modulo $t$ is 5, so $t\equiv1\bmod5$ and $t\ne s$. Both $s$ and $t$ divide $N$ and are $11\bmod30$. Pomerance also forces *some* prime in this class to be at least 1451. The only eligible integers from 1381 through 1450 are $1391=13\cdot107$ and $1421=49\cdot29$. [Published order and size arguments, §§1.9–1.12](https://math.dartmouth.edu/~carlp/PDF/paper1.pdf) · [Project’s two-residue reduction](../OddPerfect/FiveThirdsReduction.lean)
@@ -58,7 +73,31 @@ H(u)<
 <\frac{2950753}{2815321}=H(u).
 $$
 
-Thus $\omega(u)\ge11$, and the four distinct primes $3,5,13,61$ outside $u$ give **$\omega(N)\ge15$** for every placement of 257, including the ordered pair $(29,257)$. The argument allows arbitrary prime sizes and exponents. Its verification status is a written proof with exact arithmetic replay. The audited Lean lower bound for the whole exact-four, $k=2$ branch is twelve. Run `python3 research/tools/five_thirds_check.py` from the repository root. The published inputs are Nielsen’s counting argument and Cohen’s ratio. The project supplies the exponent restrictions and this specialization. [Replay](tools/five_thirds_check.py) · [Lean proof of the exponent restriction](../OddPerfect/FiveThirdsMordell.lean)
+Thus $\omega(u)\ge11$, and the four distinct primes $3,5,13,61$ outside $u$ give **$\omega(N)\ge15$** for every placement of 257, including the ordered pair $(29,257)$. Lean proves the fifteen-prime bound with no finite-check premise. Nielsen supplies the counting argument and Cohen gives the exact residual ratio. The project combines these with the exponent exclusions. [Lean proof at 257](../OddPerfect/FiveThirds257.lean) · [Exact arithmetic replay](tools/five_thirds_check.py) · [Ordinary-component counting lemma](../OddPerfect/FermatOrdinaryCount.lean)
+
+### The prime 65537 in the same branch
+
+If $65537\mid d$ under the same hypotheses, Lean also proves **$\omega(5d)\ge15$**. For each possible positive exponent $e=v_{65537}(u)$ below 30 the displayed prime divides $\sigma(65537^e)$. All are $1\bmod3$ and differ from 13 and 61, so each contradicts the support of the exact residual equation.
+
+| $e$ | 4 | 6 | 10 | 12 | 16 | 18 | 22 | 24 | 28 |
+|---|---|---|---|---|---|---|---|---|---|
+| Forbidden prime | 3571 | $\Phi_7(65537)$ | $\Phi_{11}(65537)$ | 79 | 919 | 229 | 691 | 3571 | 349 |
+
+The two entire cyclotomic values are $79236625382393117320177582087$ and $1461746964244473690837367624619975106327089709067$. Lean checks a Lucas primality certificate for each. Now $30\le e\le t(t-1)$, where $t$ counts prime divisors $1\bmod65537$, so $t\ge6$. Each such divisor is at least 65538. Write $L(p)=p/(p-1)$. With at most ten residual primes, the three distinct reserved primes $131,21491,65537$, six targets and at most one further prime would give $H(u)<L(131)L(21491)L(65537)L(65538)^6L(29)<1.044$. Cohen’s exact ratio is above $1.048$. This proves $\omega(u)\ge11$ and contributes four additional prime divisors when passing to $5d$. [Prime certificates and exponent proof](../OddPerfect/FiveThirds65537Exponent.lean) · [Abundancy proof](../OddPerfect/FiveThirds65537.lean) · [Nielsen, Lemmas 5–6](https://mathdept.byu.edu/~pace/NotEight_web.pdf#page=7) · [Cohen, p. 525](https://www.fq.math.ca/Scanned/16-6/cohen.pdf#page=3)
+
+### At least thirteen distinct primes when a large Fermat prime divides the cofactor
+
+Suppose $k=2$, $61^4\parallel N$ and a prime $F\ge65537$ divides $u$, with $F-1$ a power of two. Then **$\omega(u)\ge9$ and $\omega(N)\ge13$**. This written deduction applies to any such prime. The exponent $v_F(u)$ is at least four and $F\nmid\sigma(5)=6$. Nielsen’s Fermat-prime count gives $4\le t(t-1)$, so at least three distinct prime divisors are $1\bmod F$. They exceed $F$ and hence differ from $3,5,13,61,131,21491$ and $F$ itself. Reserve $131,21491,F$ and three of these primes in $u$. [Nielsen, Lemmas 5–6](https://mathdept.byu.edu/~pace/NotEight_web.pdf#page=7) · [Project exponent restrictions](../OddPerfect/FiveThirdsMordell.lean)
+
+Write $L(p)=p/(p-1)$ and $h_4(p)=1+1/p+1/p^2+1/p^3+1/p^4$. Each component of $u$ contributes at least $h_4(p)$ and strictly less than $L(p)$. Both functions decrease with $p$. The six reserved components contribute less than $B=L(131)L(21491)L(65537)^4$ and more than $C=h_4(131)h_4(21491)$. Suppose $\omega(u)\le8$. There are at most two free primes, each at least 29 and $5\bmod6$. Since $B L(29)<T=2950753/2815321=H(u)$, there must be two, say $a<b$. Since $B L(53)^2<T$, the smaller prime lies below 53. The possibilities are $29,41,47$. [Lower bound for residual primes](../OddPerfect/FiveThirdsIntervalInput.lean) · [Cohen’s residual ratio](https://www.fq.math.ca/Scanned/16-6/cohen.pdf#page=3)
+
+| $a$ | $\ell$ | $h$ | Required interval for $b$ |
+|---:|---:|---:|---|
+| 29 | 239 | 244 | $239<b<244$ |
+| 41 | 69 | 70 | $69<b<70$ |
+| 47 | 56 | 57 | $56<b<57$ |
+
+In each row, $C h_4(a) h_4(\ell)>T$ and $B L(a)L(h)<T$, which force the displayed strict bounds. None of the three intervals contains an integer $5\bmod6$. This excludes $\omega(u)\le8$. The four primes $3,5,13,61$ outside $u$ give the stated bound for $N$. The arithmetic replay checks the eight strict comparisons and all three residue gaps using exact fractions. [Arithmetic replay](tools/five_thirds_check.py)
 
 ## The question under its other names
 

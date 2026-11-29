@@ -338,3 +338,6 @@ public import OddPerfect.FiveThirdsEightLengths
 public import OddPerfect.FiveThirdsEightFiftyThreeFull
 public import OddPerfect.QuestionTenEvenExponents
 public import OddPerfect.Euler293OutsideThree
+public import OddPerfect.Euler293Seventeen
+public import OddPerfect.FiveThirdsFortyChecks
+public import OddPerfect.FiveThirds65537

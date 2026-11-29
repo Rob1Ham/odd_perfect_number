@@ -1,5 +1,13 @@
 # Current proof ideas
 
+### Fifteen prime divisors when 257 or 65537 occurs, and two outside divisors when 17 occurs
+
+In A1, rule out every exact-four candidate containing 257 and at most fourteen distinct prime divisors. The six forbidden divisor sums force exponent at least 22. An ordinary Fermat-prime count forces six distinct targets, which leave insufficient abundancy with at most ten residual primes. In A_GT1, exclude every $293^5$ candidate divisible by 17 with at most one outside prime congruent to one modulo 17. Its Euler component supplies zero copies of 17. [257 derivation](FIVE_THIRDS_PRIOR_ART.md#at-least-fifteen-distinct-primes-when-257-divides-the-exact-four-candidate) · [17 derivation](EULER_293_FACTOR_CHAINS.md#two-further-primes-when-17-divides-the-number)
+
+Both arguments need genuine prime components and actual multiplicative orders. The parent count projections remain unbounded. Local controls allow different suppliers to share a target. Independent review reproduced the six exponent witnesses, the ordered prime thresholds and the positive rational gap at ten residual primes. For the companion it checked that none of the eight listed primes is one modulo 17. An outside supplier of 3 could occupy either position. Both arguments survived independent review.
+
+The same test applies to 65537 in the exact-four branch. The nine admissible exponents below 30 each force a forbidden prime. At lengths seven and eleven the entire geometric sums are prime. Independent Lucas checks verify the latter. Six distinct primes one modulo 65537 all exceed 65537. With ten residual prime positions the product ceiling is below 1.044, while the exact ratio exceeds 1.048. The global count ray and arbitrarily large supports survive. Independent Skeptic review checked the exponent witnesses, the disjoint primes and the positive rational gap. This excludes every exact-four candidate containing 65537 and at most fourteen distinct prime divisors.
+
 | # | Idea | Branch | Status | Deliverable |
 | --- | --- | --- | --- | --- |
 | 1 | Locate existing target-reuse work and check its count families | A1_SPF | DONE | Abstract families checked. The [review](STRATEGY_REVIEW.md) records the standalone replay limit. |
