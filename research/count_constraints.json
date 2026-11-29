@@ -1,6 +1,23 @@
 {
   "_doc": "Linear count constraints proven (or transcribed) per BRANCH_MAP node. Consumed by research/tools/count_lp.py (gate G2). 'statement_checked': true means the inequality matches the cited Lean statement text; 'kernel_audited': true means the cited Lean theorem is in OddPerfect.lean public imports and passed lake build && lake lean research/Audit.lean. Uncompiled/staged profile rows MUST have kernel_audited: false. All variables are nonnegative integers (relaxed to rationals in the LP).",
   "branches": {
+    "ROOT": {
+      "description": "General odd perfect numbers. The exact-five, two-high restrictions apply only in their named profile.",
+      "variables": {"omega": "Distinct prime divisors of N", "E": "Exponent of three", "seeds": "Odd-multiplicity inert primes other than five in the supplier fifth block in the profile", "terminals": "Simple inert factors greater than five of the three-component sum absent from the supplier length in the profile"},
+      "objective": "omega",
+      "constraints": [],
+      "profiles": {
+        "exact-five-two-high": {
+          "description": "Assume v₅(N)=1 and at most two primes whose fourth powers divide N.",
+          "source": "OddPerfect.FiveThirdsFixedExponentClosure and OddPerfect.FiveThirdsInertClosure",
+          "constraints": [
+            {"expr": "omega >= 161", "source": "five_thirds_two_high_fork_restrictions", "statement_checked": true, "kernel_audited": true},
+            {"expr": "4*omega <= 13*E", "source": "five_thirds_fixed_exponent_rank, clearing the floor for integer inputs", "statement_checked": true, "kernel_audited": true},
+            {"expr": "seeds <= terminals", "source": "FiveThirdsSupplierChain.inert_seed_count", "statement_checked": true, "kernel_audited": true}
+          ]
+        }
+      }
+    },
     "A1": {
       "description": "Euler component 5. Use the named profile for the fourth-power residual cofactor and its unique 13-supplier congruent to one modulo 61. The base model records unconstrained counts.",
       "variables": {"class14": "Distinct residual primes congruent to 14 modulo 39", "total": "Distinct residual primes", "w": "61-adic contribution of the component supplying 13"},

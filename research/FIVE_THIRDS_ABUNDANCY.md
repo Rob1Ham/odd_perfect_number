@@ -257,3 +257,14 @@ $$
 $$
 
 All six displayed primes other than 61 are five modulo six. At admissible exponents of at least ten on $P$, four additional sufficiently large prime powers leave the product deficient. Taking two of them to be the displayed fourth powers makes it abundant even as the remaining two bases grow. For the concrete assignment with exponent 42 at 47, its divisor sum rules it out. Both 1291 and 5595019993 are prime, equal one modulo three, and divide $1+47+⋯+47^{42}$. The second factor is in Brent’s September 2011 archive at base 47, index 43, minus sign. If 43 divides the exponent length at 47, both primes divide the full component sum and hence $d$. The two allowed primes in this residue class are already 13 and 61. This excludes every such length at 47 even with larger support. The existing Lean factor table already proves this exclusion using the published divisor. Other admissible lengths at these four bases require their own component tests. [Lean table and theorem](../OddPerfect/FiveThirdsTabulatedLengths.lean) · [Published factor archive](https://maths-people.anu.edu.au/~brent/ftp/factors/factors.gz)
+
+Under the same prescribed support, each ordinary exponent $10≤e≤100$ has 31 admissible lengths $n=e+1$, with $n≡1$ or $5$ modulo six. Let $M$ be the product of all primes through one million, omitting 5, 13 and the five primes of $P$. The equation $61σ(v)=65v$ forces $\gcd(M,σ(p^e))=1$ because all remaining bases exceed one billion. Direct gcds and a separate multiplicative-order search give the following complete list passing this test.
+
+| Ordinary base | Lengths passing the one-million divisor test |
+| ---: | --- |
+| 41 | 17, 47, 61, 71, 73, 83 |
+| 47 | 29, 71, 79, 97 |
+| 2063 | 17, 31, 41, 47, 61, 71, 79 |
+| 3329 | 13, 17, 19, 31, 43, 83, 97 |
+
+This excludes 100 of the 124 base and exponent pairs. Each base retains choices. Exponents above 100 remain unrestricted by this calculation. For a direct replay, divide `flint.fmpz.primorial_ui(10**6)` by the product of the seven omitted primes and take its gcd with `(p**n-1)//(p-1)` for the 31 lengths at each base.
