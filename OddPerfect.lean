@@ -379,7 +379,8 @@ public import OddPerfect.FiveThirdsThreeHighClosure
 public import OddPerfect.FiveThirdsVariableClosure
 public import OddPerfect.FiveThirdsForkClosure
 public import OddPerfect.FiveThirdsLength101Gap
-public import OddPerfect.FiveThirdsPeriodicRepunits
+public import OddPerfect.FiveThirdsSplitOrders
+public import OddPerfect.FiveThirdsSplitNear
 import OddPerfect.FiveThirdsNearIndex
 public import OddPerfect.FiveThirdsLocalLifts
 public import OddPerfect.FiveThirdsArbitraryModulus
