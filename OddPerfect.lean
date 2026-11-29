@@ -341,3 +341,4 @@ public import OddPerfect.Euler293OutsideThree
 public import OddPerfect.Euler293Seventeen
 public import OddPerfect.FiveThirdsFortyChecks
 public import OddPerfect.FiveThirds65537
+public import OddPerfect.FiveThirdsTabulatedLengths

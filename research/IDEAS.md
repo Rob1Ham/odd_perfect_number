@@ -8,6 +8,10 @@ Both arguments need genuine prime components and actual multiplicative orders. T
 
 The same test applies to 65537 in the exact-four branch. The nine admissible exponents below 30 each force a forbidden prime. At lengths seven and eleven the entire geometric sums are prime. Independent Lucas checks verify the latter. Six distinct primes one modulo 65537 all exceed 65537. With ten residual prime positions the product ceiling is below 1.044, while the exact ratio exceeds 1.048. The global count ray and arbitrarily large supports survive. Independent Skeptic review checked the exponent witnesses, the disjoint primes and the positive rational gap. This excludes every exact-four candidate containing 65537 and at most fourteen distinct prime divisors.
 
+### Exponent lengths from Brent’s factor archive
+
+Exclude every two-residue-prime witness in which one of the fourteen tabulated lengths divides the corresponding component length. Each published prime $q$ divides a geometric sum at an actual base $p$. If that length divides $v_p(d)+1$, the full component sum forces $q\mid 5d$, contradicting the exact residue support $\{13,61\}$. This covers arbitrary exponents of 61 and arbitrary additional primes. The base must actually occur. The count projection remains unbounded, and a contradiction on the specified length families supplies the closure argument. Independent review reproduced the compressed archive digest, all fourteen distinct source rows, primality and multiplicative order, and checked transfer to $5d$. [Source table and witnesses](FIVE_THIRDS_PRIOR_ART.md#exponent-lengths-excluded-by-published-factor-tables)
+
 | # | Idea | Branch | Status | Deliverable |
 | --- | --- | --- | --- | --- |
 | 1 | Locate existing target-reuse work and check its count families | A1_SPF | DONE | Abstract families checked. The [review](STRATEGY_REVIEW.md) records the standalone replay limit. |

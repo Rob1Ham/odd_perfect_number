@@ -1,11 +1,11 @@
 {
-  "timestamp": "2026-11-29T01:41:47Z",
+  "timestamp": "2026-11-29T01:44:37Z",
   "counts": {
-    "total_lean_modules": 1567,
-    "audited_reached_modules": 1028,
+    "total_lean_modules": 1568,
+    "audited_reached_modules": 1029,
     "unintegrated_modules": 539,
-    "root_direct_imports": 341,
-    "structural_modules": 601,
+    "root_direct_imports": 342,
+    "structural_modules": 602,
     "certificate_chunk_modules": 966,
     "structural_share_pct": 38.4,
     "distinct_mathlib_imports_in_structural": 142,
@@ -172,6 +172,7 @@
           "joint_supplier_forces_two_targets",
           "cofactor_exponents_mod_six",
           "sixty_one_exponent_four_or_ge_fifty_two",
+          "tabulated_length_not_dvd",
           "fifty_two_external_supply",
           "joint_supplier_residue_one_multiplicity",
           "residual_return_exponent_gap",
@@ -186,7 +187,7 @@
           "eight_remaining_prefixes",
           "five_thirds_fourth_card_ge_thirteen_of_forty_checks"
         ],
-        "restriction_5": "With Euler component 5 and exactly two primes one modulo three in N/5, the exponent at 61 is four or at least 52. All cofactor exponents are zero or four modulo six. At exact 61^4, a cofactor with at most nine distinct primes must supply at least 51 copies of 21491 and contains a prime above 10^31. The exact-four branch requires at least twelve distinct primes in the original number, and at least fifteen if either 257 or 65537 occurs. The thirteen-prime bound reduces to forty explicit pair checks. Larger prime supports and the higher-exponent branch remain open."
+        "restriction_5": "With Euler component 5 and exactly two primes one modulo three in N/5, the exponent at 61 is four or at least 52. All cofactor exponents are zero or four modulo six. At any exponent of 61, fourteen specific base and length-divisor combinations are excluded by tabulated prime factors. At exact 61^4, a cofactor with at most nine distinct primes must supply at least 51 copies of 21491 and contains a prime above 10^31. The exact-four branch requires at least twelve distinct primes in the original number, and at least fifteen if either 257 or 65537 occurs. The thirteen-prime bound reduces to forty explicit pair checks. Larger prime supports and the higher-exponent branch remain open."
       },
       {
         "id": "A_GT1",
@@ -215,7 +216,7 @@
       "PAUSED": 2
     },
     "claims": {
-      "REDUCTION": 44,
+      "REDUCTION": 45,
       "REPLAY": 19,
       "CANDIDATE-NEW": 10,
       "LIBRARY": 6
