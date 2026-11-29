@@ -373,6 +373,7 @@ public import OddPerfect.FiveThirdsSixtyOneFourLarge
 public import OddPerfect.FiveThirdsSixtyOneFourthLengthThree
 public import OddPerfect.FiveThirdsThreeHighClosure
 public import OddPerfect.FiveThirdsVariableClosure
+public import OddPerfect.FiveThirdsSparseFourHigh
 public import OddPerfect.PerfectSquareMissingInert
 public import OddPerfect.FiveThirdsQuarticNonsquare
 public import OddPerfect.FiveThirdsQuarticClosure

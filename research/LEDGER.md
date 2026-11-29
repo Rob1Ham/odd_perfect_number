@@ -673,3 +673,7 @@ In the exact $5,3^2,13^2$ branch, factorization at 61 now gives a condition on i
 The 9,330-job default build passed. The full Lean audit checked 11,083 named theorems and the axioms of 67,178 imported project declarations. Each new public theorem also passed its individual axiom check.
 
 **Combined verification.** The merged library passed all 9,340 build jobs. The Lean audit checked 11,123 named theorems and the allowed axioms of 67,326 imported project declarations. All 138 registered claims passed, with zero hygiene violations and zero untracked imports. The variable-exponent reconstruction replay independently checked all 149 catalogue pairs.
+
+## Four prime fourth powers for every exponent at 61
+
+The ROOT reduction now excludes the entire exact 5, 3², 13² family with fewer than four distinct prime fourth powers. It includes all cases missing 131 or 21491. The full build and axiom audit passed for 11,172 named theorems and 67,833 project declarations. The open family can still have arbitrarily many high prime powers. [Registered result](CLAIMS.md) · [Proof and finite certificate](FIVE_THIRDS_MORDELL_RESEARCH.md#four-prime-fourth-powers-from-the-exact-components-at-5-3-and-13)
