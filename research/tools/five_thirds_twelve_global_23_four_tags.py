@@ -21,10 +21,12 @@ from collections import defaultdict
 from functools import cache
 from math import gcd, prod
 from pathlib import Path
+from pickle import load
 from tempfile import TemporaryDirectory
 
 from flint import fmpz
 
+from five_thirds_twelve_23_conditioned import batches, prepare_components
 from five_thirds_twelve_23_prime_candidates import candidates as possible_23_lengths
 from five_thirds_twelve_characters import character_moduli
 from five_thirds_twelve_fixed import balanced_product, prime_flags
@@ -292,7 +294,27 @@ CASES = {
 }
 
 
-def verify(xs=None):
+def compact_rank(scanner, checker, work, by_x, rows23, characters):
+    """Strip every possible small support prime, even when it exceeds 100,000."""
+    cache = work / "small-prime-components"
+    cache.mkdir()
+    supports = [row for group in by_x.values() for row in group]
+    prepare_components(scanner, cache, supports, characters)
+    for x, rows in by_x.items():
+        by_y = defaultdict(list)
+        for row in rows:
+            by_y[row[1]].append(row)
+        for ys in batches(sorted(by_y), 8):
+            chosen = sorted(row for y in ys for row in by_y[y])
+            components = {23: rows23}
+            for p in {61, *(q for row in chosen for q in row)}:
+                with (cache / str(p)).open("rb") as stream:
+                    components[p] = load(stream)
+            verify_four(checker, work, chosen, components, least=23)
+        print(f"The small-prime label test excludes all {len(rows)} supports at {x}.", flush=True)
+
+
+def verify(xs=None, *, full_screen=False):
     xs = sorted(CASES) if xs is None else sorted(set(xs))
     if not xs or not set(xs) <= CASES.keys():
         raise ValueError("Choose at least one of the listed first bases.")
@@ -345,6 +367,12 @@ def verify(xs=None):
             )
             triples[x] = sorted(survivors)
         coprime_groups(slices)
+        # These three cases also passed the complete scan through their largest
+        # small labels. The restricted sieve tests all labels that can be actual
+        # divisors and admits any additional row until the character test.
+        compact = {} if full_screen else {x: triples.pop(x) for x in (419, 443, 491) if x in triples}
+        if compact:
+            compact_rank(scanner, checker, work, compact, candidates[23], characters)
         for x, survivors in triples.items():
             if not survivors:
                 continue
@@ -372,5 +400,10 @@ def verify(xs=None):
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--x", type=int, nargs="+", choices=sorted(CASES), default=sorted(CASES))
+    parser.add_argument(
+        "--full-screen",
+        action="store_true",
+        help="scan every prime through the largest small label also for 419, 443 and 491",
+    )
     args = parser.parse_args()
-    verify(args.x)
+    verify(args.x, full_screen=args.full_screen)

@@ -1,5 +1,5 @@
 // Enumerate the distinct prime divisors through an inclusive bound of
-// Phi_n(61) for prime n. Build with c++ -O3 -std=c++17.
+// Phi_n(base) for prime n. Build with c++ -O3 -std=c++17.
 #include <algorithm>
 #include <charconv>
 #include <cstdint>
@@ -11,7 +11,6 @@
 using Word = std::uint64_t;
 using DoubleWord = __uint128_t;
 constexpr Word maxBound = 500363689985;
-constexpr Word maxLength = 11057;
 
 Word parse(std::string_view input) {
     Word result;
@@ -75,7 +74,7 @@ struct Power {
     Word initial = 1;
     std::vector<unsigned> multipliers;
 
-    explicit Power(unsigned n) {
+    Power(unsigned n, unsigned base) {
         // Read the longest available binary prefix e<=10; 61^10 fits a word.
         unsigned mask = 1;
         while (2 * mask <= n) mask *= 2;
@@ -86,8 +85,8 @@ struct Power {
             e = 2 * e + digit;
             mask /= 2;
         }
-        for (unsigned i = 0; i < e; ++i) initial *= 61;
-        for (; mask; mask /= 2) multipliers.push_back((n & mask) ? 61 : 1);
+        for (unsigned i = 0; i < e; ++i) initial *= base;
+        for (; mask; mask /= 2) multipliers.push_back((n & mask) ? base : 1);
     }
 
     bool isOne(Word q) const {
@@ -95,7 +94,7 @@ struct Power {
         if (q <= (Word(1) << 32)) {
             for (unsigned m : multipliers) {
                 x = (x*x) % q;
-                if (m == 61) x = (x*61) % q;
+                if (m != 1) x = (x*m) % q;
             }
         } else {
             Word reciprocal = Word((DoubleWord(1) << 96) / q); // fits since q>2^32
@@ -106,19 +105,19 @@ struct Power {
     }
 };
 
-std::vector<Word> scan(unsigned n, Word bound, const std::vector<unsigned>& primes) {
+std::vector<Word> scan(unsigned base, unsigned n, Word bound, const std::vector<unsigned>& primes) {
     std::vector<Word> result;
     if (n == 2) {
-        for (auto q : {2u, 31u}) if (q <= bound) result.push_back(q);
+        for (auto q : {2u, base == 23 ? 3u : 31u}) if (q <= bound) result.push_back(q);
         return result;
     }
-    // For q|60, Phi_n(61) is n modulo q. All other prime divisors give
-    // 61 exact order n, so q=2*n*k+1 for k>=1 (n is an odd prime).
-    if ((n == 3 || n == 5) && n <= bound) result.push_back(n);
+    // For q|(base-1), Phi_n(base) is n modulo q. All other prime divisors give
+    // the base exact order n, so q=2*n*k+1 for k>=1 (n is an odd prime).
+    if ((base-1) % n == 0 && n <= bound) result.push_back(n);
     if (bound < 2*n + 1) return result;
     const unsigned step = 2*n;
     const Word last = (bound - 1) / step;
-    const Power exponent(n);
+    const Power exponent(n, base);
     std::vector<Mark> marks;
     for (auto p : primes) {
         unsigned a = step % p;
@@ -142,7 +141,7 @@ std::vector<Word> scan(unsigned n, Word bound, const std::vector<unsigned>& prim
         for (Word k = first; k < end; ++k) {
             if (composite[k - first]) continue;
             Word q = 1 + step*k;
-            if (exponent.isOne(q)) result.push_back(q);
+            if ((base-1) % q != 0 && exponent.isOne(q)) result.push_back(q);
         }
     }
     return result;
@@ -150,15 +149,23 @@ std::vector<Word> scan(unsigned n, Word bound, const std::vector<unsigned>& prim
 
 int main(int argc, char** argv) {
     try {
-        if (argc < 3) throw std::invalid_argument("usage: scan INCLUSIVE_BOUND PRIME_LENGTH...");
-        Word bound = parse(argv[1]);
+        int first = 1;
+        unsigned base = 61;
+        if (argc > 1 && std::string_view(argv[1]) == "--base23") {
+            base = 23;
+            ++first;
+        }
+        if (argc < first + 2)
+            throw std::invalid_argument("usage: scan [--base23] INCLUSIVE_BOUND PRIME_LENGTH...");
+        Word bound = parse(argv[first]);
         if (bound > maxBound) throw std::invalid_argument("bound exceeds 500363689985");
         auto primes = sievePrimes(bound);
-        for (int i = 2; i < argc; ++i) {
+        const Word maxLength = base == 23 ? 11657 : 11057;
+        for (int i = first + 1; i < argc; ++i) {
             Word n = parse(argv[i]);
             if (n > maxLength || !primeLength(static_cast<unsigned>(n)))
-                throw std::invalid_argument("length must be a prime through 11057");
-            auto factors = scan(static_cast<unsigned>(n), bound, primes);
+                throw std::invalid_argument("length must be prime and within the supported range");
+            auto factors = scan(base, static_cast<unsigned>(n), bound, primes);
             std::cout << n;
             for (Word factor : factors) std::cout << ' ' << factor;
             std::cout << std::endl;
