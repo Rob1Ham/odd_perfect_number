@@ -335,7 +335,7 @@ public import OddPerfect.FiveThirdsGotoOhnoLengths
 public import OddPerfect.FiveThirdsTwelveConstruction
 public import OddPerfect.FiveThirdsTwelveThirdPrime
 public import OddPerfect.FiveThirdsTwelveSmallRank
-public import OddPerfect.FiveThirdsTwentyThreeExponent
+public import OddPerfect.FiveThirdsTwentyThreeOrderCount
 public import OddPerfect.FiveThirdsResidual233Powers
 public import OddPerfect.FiveThirdsEighteenCopyControl
 public import OddPerfect.FiveThirdsTwentyThreePair

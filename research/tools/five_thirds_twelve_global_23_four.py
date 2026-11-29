@@ -26,7 +26,7 @@ LOW = index(23,30)*index(61,106)
 HIGH = H(23)*H(61)*H(D)**4
 
 
-def support_intervals(primes):
+def support_intervals(primes, *, upper=HIGH):
     """Return (x,y,first,last) with a half-open range of indices for z.
 
     In a twelve-prime witness there are exactly three additional small
@@ -36,11 +36,11 @@ def support_intervals(primes):
     """
     intervals = []
     shorter = []
-    assert HIGH < TARGET
+    assert upper < TARGET
     for i, x in enumerate(primes):
-        if HIGH*H(x)**3 <= TARGET:
+        if upper*H(x)**3 <= TARGET:
             break
-        lx, hx = LOW*index(x), HIGH*H(x)
+        lx, hx = LOW*index(x), upper*H(x)
         if lx >= TARGET:
             continue
         assert hx < TARGET
@@ -76,6 +76,15 @@ def verify():
     for x, _, first, last in intervals:
         counts[x] += last-first
     assert len(intervals) == 2274 and sum(counts.values()) == 6187250
+    # Prior eleven-prime exclusion leaves full support here. Five small
+    # opening labels leave at most 13 doublings. The component-square
+    # estimate then bounds the actual exponent length at each fixed base.
+    largest = max((x*y*primes[j-1], (x,y,primes[j-1])) for x,y,_,j in intervals)
+    assert largest == (1131982775481881, (401,28229,99999989))
+    global_height = fmpz(1170*23*61*largest[0])**8192
+    assert (component_cap(global_height,23),component_cap(global_height,61)) == (63976,48797)
+    print('With four large primes on full twelve-prime support, the lengths at 23 '
+          'and 61 are at most 63976 and 48797, respectively.', flush=True)
     threshold = 797
     assert all(x < threshold for x, _ in shorter)
     tuples = [(x,y,z) for x,y,a,b in intervals if x>=threshold for z in primes[a:b]]
