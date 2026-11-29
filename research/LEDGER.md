@@ -805,3 +805,7 @@ The all-perfect-number sieve and the exact-five construction comparison passed a
 ## A uniform upper bound at every fixed rank
 
 For bound h on high components and rank K, the Kth exact-square prime, when present, lies in one interval for every odd perfect number meeting the cap. A finite truncated subproduct has a uniform gap below two, and the rest is covered by the previously audited tail. The full project built successfully and audited 11,586 named theorems and 70,815 declarations. The gap itself is a published result of Yamada in greater generality. [Registered results](CLAIMS.md) · [Rank proof](../OddPerfect/PerfectBoundedRank.lean)
+
+## Pointwise Mordell reduction
+
+The global build and axiom audit covered 11,592 named theorems and 70,836 project declarations. The formal implication proves finiteness for bounded high and split-square counts, including the bounded-v₃ instance, from the stated nonuniform height bound on each fixed curve. Independent review checked the bound on the depth of the finite branching argument and that every possible coefficient is positive. This improves the required external premise over the earlier conditional smooth-value theorem. It does not enumerate or eliminate any perfect number from such a finite set by itself. [Claim and dependency](CLAIMS.md) · [Formal reduction](../OddPerfect/PerfectMordellFiniteness.lean)
