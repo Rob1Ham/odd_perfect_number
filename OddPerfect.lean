@@ -386,7 +386,7 @@ public import OddPerfect.FiveThirdsSplitNear
 public import OddPerfect.FiveThirdsSurplusClosure
 public import OddPerfect.FiveThirdsSieveAvoidance
 public import OddPerfect.FiveThirdsOrdinaryHitting
-public import OddPerfect.FiveThirdsBrunTruncation
+public import OddPerfect.FiveThirdsBrunConvergence
 import OddPerfect.FiveThirdsNearIndex
 public import OddPerfect.FiveThirdsLocalLifts
 public import OddPerfect.FiveThirdsArbitraryModulus
