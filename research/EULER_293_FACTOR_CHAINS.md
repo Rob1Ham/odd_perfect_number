@@ -37,6 +37,12 @@ $$\sum_{p\in A\cup B}v_{293}(n_p)+\sum_{p\in B}v_{293}(p^{73}-1)=5.$$
 
 In particular, the contribution of an order-73 supplier need not equal one even when its length is coprime to 293. A proof that enumerates only ordinary primes below a fixed bound, or assumes all the values in the second sum are one, leaves additional cases.
 
+## Two further primes when 17 divides the number
+
+For $N$ odd perfect with exact Euler component $293^5$, the factorization $\sigma(293^5)/2=(3\cdot7\cdot19)^2\cdot79\cdot86143$ forces $3,7,19,79,86143$. If $v_3(N)=2$, then $\sigma(3^2)=13$ also forces 13. If $v_3(N)=6$, then $\sigma(3^6)=1093$ also forces 1093. The following published condition applies as soon as $17\mid N$. [Pomerance, §§1.13 and 5.17](https://math.dartmouth.edu/~carlp/PDF/paper1.pdf)
+
+There must be **two distinct prime divisors $1\bmod17$**. Indeed $17\nmid293+1$, so Pomerance’s §1.13 applies, also recorded as (34) by Hagis. Equivalently, $17\nmid\sigma(293^5)$, so an ordinary component supplies 17. Its base is $1\bmod17$ and its exponent length is divisible by 17. A prime of order 17 for that base supplies the second distinct divisor. Neither belongs to $\{3,7,17,19,79,293,1093,86143\}$, as none of the eight is $1\bmod17$. Hence the case with $v_3(N)=6$ and $17\mid N$ requires at least **two primes outside these eight**. The audited theorem also requires a prime outside the eight whose divisor sum supplies 3. That prime could be one of the two. [Hagis, (34), p. 1028](https://doi.org/10.1090/S0025-5718-1980-0572873-9) · [Nielsen, Lemmas 5–6](https://mathdept.byu.edu/~pace/NotEight_web.pdf#page=7) · [Audited outside supplier of 3](../OddPerfect/Euler293OutsideThree.lean)
+
 ## Extending a finite chain
 
 The following is a written argument about finite deficient integers. It explains why identifying a missing factor in one test integer does not ensure that the same rule works at a fixed depth for every multiplier.

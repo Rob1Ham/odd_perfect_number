@@ -5,8 +5,9 @@ allcurves files. Without it, use the recorded catalogue bounds.
 """
 
 import argparse
+from fractions import Fraction
 from hashlib import sha256
-from math import isqrt
+from math import isqrt, prod
 from pathlib import Path
 
 from euler293_check import abundancy, prime_by_trial_division, sigma_power
@@ -81,7 +82,44 @@ def check_factor_relations():
     print("Verified the forced factors and the exclusions of 131 and 21491 as suppliers.")
 
 
+def check_residual_257():
+    """Finite arithmetic for the fifteen-prime bound when 257 divides the cofactor."""
+    target = Fraction(13 * 61**3, 131 * 21491)
+    forbidden = {4: 11, 6: 160174771, 10: 23, 12: 1327, 16: 115057, 18: 1238383}
+    assert set(forbidden) == {a for a in range(1, 22) if a % 6 in (0, 4)}
+    for exponent, prime in forbidden.items():
+        assert prime_by_trial_division(prime)
+        assert sigma_power(257, exponent) % prime == 0
+        assert prime in (11, 23) or (prime % 3 == 1 and prime not in (13, 61))
+
+    # The fixed components exclude 11. Every prime of the square u is at least 29.
+    assert prod(abundancy(p, e) for p, e in ((3, 2), (5, 1), (11, 2), (13, 2))) > 2
+    assert abundancy(19, 2) > target
+    assert abundancy(23, 2) * abundancy(131, 2) > target
+    assert [p for p in range(20, 29) if prime_by_trial_division(p)] == [23]
+
+    # Nielsen gives a <= t(t-1) with t primes 1 mod 257. Now a >= 22 forces t >= 6.
+    assert 5 * 4 < 22
+    fixed = (131, 257, 21491)
+    assert all(p % 257 != 1 for p in (*fixed, 3, 5, 13, 61))
+    assert [n for n in range(771) if n % 257 == 1 and n % 3 == 2] == [515]
+    first_six = [p for p in range(515, 45234, 771) if prime_by_trial_division(p)]
+    assert first_six == [9767, 17477, 26729, 34439, 43691, 45233]
+    upper = prod(Fraction(p, p - 1) for p in (*fixed, *first_six, 29))
+    assert upper < Fraction(1048092, 1000000) < target
+    print("Verified the 257 divisor-sum witnesses and the strict bound for ten residual primes.")
+
+
 def check_prior_art_examples():
+    # The published 61^52 factorization and the two congruence requirements.
+    large, remainder = divmod(sigma_power(61, 52), 107 * 2333)
+    assert remainder == 0 and len(str(large)) == 88
+    known = (3, 5, 13, 61, 107, 2333, large)
+    assert all(p % 30 != 11 and p % 39 != 14 for p in known)
+    assert [p for p in known if p > 10000] == [large]
+    assert [n for n in range(390) if n % 30 == 11 and n % 39 == 14] == [131]
+    assert [n for n in range(1381, 1452) if n % 30 == 11 and prime_by_trial_division(n)] == [1451]
+
     # Cohen's residual abundancy, and the two residue tests for the Mordell reduction.
     assert 13 * 61**3 == 2950753 and 131 * 21491 == 2815321
     for modulus, expected in ((7, {0, 2, 3}), (97, {0, 1, 3, 4})):
@@ -125,3 +163,4 @@ if __name__ == "__main__":
     check_roots(13, 61, 38064, [(0, 3)])
     check_factor_relations()
     check_prior_art_examples()
+    check_residual_257()
