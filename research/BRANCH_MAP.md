@@ -44,7 +44,7 @@ flowchart TD
     {"id": "ROOT", "kind": "partition", "parent": null, "status": "OPEN", "active": false,
      "missing": "FROZEN at Round 2 pivot checkpoint: IDEAS #7 and multi-degree cyclotomic count-LPs killed (NO_GO §8); S = 0 powerful-m non-cardinality mechanisms killed (NO_GO §12).", "owner": "Carbon Strategist",
      "description": "Odd perfect N in Euler form q^a m^2, q ≡ a ≡ 1 (mod 4).",
-     "lean": ["euler_form"], "floors": "N > 10^300, ω ≥ 6, Ω ≥ 37 (frontier: 10^1500, ω ≥ 10, Ω ≥ 101)"},
+     "lean": ["euler_form", "OddPerfect.FiveThirds.recurring_prefix_of_perfect"], "floors": "N > 10^300, ω ≥ 6, Ω ≥ 37 (frontier: 10^1500, ω ≥ 10, Ω ≥ 101)"},
     {"id": "A1", "kind": "partition", "parent": "ROOT", "status": "OPEN", "active": true,
      "description": "Euler exponent a = 1. Then m^2 is odd deficient-perfect with omitted divisor i_q (Tóth pair with prime multiplier q).",
      "missing": "r₀ ∣ m_L eliminated unconditionally (IDEAS #9), and Branch R1 (r₀ ∣ g_R) restricted to r₀ ≡ 1 mod 4, non-Fermat 4ℓ ∣ q − 1, A < r₀^(v_{r₀}(I)), k_R ≤ 2b, and b = 1 ⇒ k_R = 1 (IDEAS #11). All 7 remaining local (R1/R2)×(g_L, g_R) regimes retain abundancy < 2 witnesses (Round 2 pivot budget exhausted for local/valuation attacks).",

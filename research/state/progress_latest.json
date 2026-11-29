@@ -1,17 +1,17 @@
 {
-  "timestamp": "2026-11-28T04:59:58Z",
+  "timestamp": "2026-11-29T01:36:21Z",
   "counts": {
-    "total_lean_modules": 1457,
-    "audited_reached_modules": 927,
+    "total_lean_modules": 1500,
+    "audited_reached_modules": 970,
     "unintegrated_modules": 530,
-    "root_direct_imports": 310,
-    "structural_modules": 491,
+    "root_direct_imports": 326,
+    "structural_modules": 534,
     "certificate_chunk_modules": 966,
-    "structural_share_pct": 33.7,
-    "distinct_mathlib_imports_in_structural": 137,
+    "structural_share_pct": 35.6,
+    "distinct_mathlib_imports_in_structural": 141,
     "hygiene_violations": 0,
     "mathlib_declarations": 230753,
-    "project_structural_declarations": 4991,
+    "project_structural_declarations": 5229,
     "project_certificate_declarations": 41648
   },
   "hygiene_violations": [],
@@ -193,7 +193,7 @@
       "REPLAY": 15,
       "CANDIDATE-NEW": 10,
       "LIBRARY": 6,
-      "REDUCTION": 4
+      "REDUCTION": 5
     },
     "claims_problems": [],
     "count_lp": {
@@ -236,21 +236,19 @@
         "OddPerfect.SixthPowerFreeSharpenedPureCollisionCaps",
         "OddPerfect.SixthPowerFreeTargetReuseObstruction"
       ],
-      "fresh_olean": 11,
-      "stale_olean": 0,
+      "fresh_olean": 0,
+      "stale_olean": 11,
       "unbuilt": 3,
-      "ready_pct": 78.6
+      "ready_pct": 0.0
     },
     {
-      "track": "HarmonicRange (background \u2014 Cohen\u2013Sorli odd harmonic exclusion)",
-      "total_modules": 322,
-      "top_level_modules": [
-        "OddPerfect.HarmonicTauSmooth"
-      ],
-      "fresh_olean": 67,
-      "stale_olean": 16,
-      "unbuilt": 239,
-      "ready_pct": 20.8
+      "track": "DeficientFour & \u03c9(N) \u2265 6 (background \u2014 Yang\u2013Togb\u00e9 / Gradshtein)",
+      "total_modules": 27,
+      "top_level_modules": [],
+      "fresh_olean": 0,
+      "stale_olean": 0,
+      "unbuilt": 27,
+      "ready_pct": 0.0
     },
     {
       "track": "CountBound47 (background \u2014 \u03a9(N) \u2265 47)",
@@ -261,18 +259,20 @@
         "OddPerfect.CountBound47",
         "OddPerfect.CountChain45"
       ],
-      "fresh_olean": 7,
-      "stale_olean": 2,
+      "fresh_olean": 0,
+      "stale_olean": 9,
       "unbuilt": 158,
-      "ready_pct": 4.2
+      "ready_pct": 0.0
     },
     {
-      "track": "DeficientFour & \u03c9(N) \u2265 6 (background \u2014 Yang\u2013Togb\u00e9 / Gradshtein)",
-      "total_modules": 27,
-      "top_level_modules": [],
+      "track": "HarmonicRange (background \u2014 Cohen\u2013Sorli odd harmonic exclusion)",
+      "total_modules": 322,
+      "top_level_modules": [
+        "OddPerfect.HarmonicTauSmooth"
+      ],
       "fresh_olean": 0,
-      "stale_olean": 0,
-      "unbuilt": 27,
+      "stale_olean": 83,
+      "unbuilt": 239,
       "ready_pct": 0.0
     }
   ],
