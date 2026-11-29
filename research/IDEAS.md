@@ -1,5 +1,11 @@
 # Current proof ideas
 
+### Shared prime factors in the twelve-prime case
+
+Suppose the $65/61$ cofactor has at most nine distinct prime divisors. For a specified set of its primes, the ordered height argument bounds each component exponent. For every prime divisor $l$ of the component length at a fixed base $p$, the entire sum $1+p+⋯+p^{l-1}$ divides $65v$. Strip the known primes and reject any length forcing an impossible prime. A nonsquare remainder congruent to one modulo three must contain at least two distinct prime factors if every remaining divisor is two modulo three. Pairwise gcds of the products over the allowed lengths test for sharing without factoring those remainders. A lower bound of five different outside primes contradicts four available places.
+
+This uses true component divisibility and the exact abundance to obtain an exponent ceiling and a floor for unnamed primes. The ordinary count relaxations for A1 and A_GT1 remain unbounded. Independent checking found a prime shared by all five bases at a length beyond the ceiling, so only the verified height range may be used in the gcd test. Test the five-prime prefix first, then remove a fixed prime and check the actual overlaps at the larger height before deciding which hypothesis is essential.
+
 ### Can the compulsory supplier exceed the actual cofactor size?
 
 The existing seven- and eight-prime rank arguments bound $1040v$. For every cofactor prime $p$ with exponent $f$, the square $p^{2f}$ is at most $65v$. Enumerate the five fifth roots modulo $61^{2766}$. Even the least representative above one makes $16p^8$ exceed both possible bounds, while every $f$ is at least four. At height 462 the same comparison with $16p^{48}$ requires $f<24$, leaving only four if five divides $f+1$. The orbit includes identity primes and all possible residues of ordinary primes. The unrestricted count rays survive. The comparison applies only to the cofactor whose size was bounded. Independent checks reproduce the roots and both inequalities.

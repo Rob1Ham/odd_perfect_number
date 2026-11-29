@@ -20,11 +20,11 @@ open ArithmeticFunction Finset
 /-- A product bound on chosen opening labels pays for any other labels
 below the same cutoff while preserving the number of remaining doublings. -/
 private theorem prefix_with_chosen_labels {ι : Type*} [DecidableEq ι]
-    (s B : Finset ι) (f : ι → ℕ) {C P k : ℕ} (sub : B ⊆ s)
-    (low : ∀ i ∈ B, f i ≤ C) (prod : B.prod f ≤ P) (cut : C ≤ 1040*P)
+    (s B : Finset ι) (f : ι → ℕ) {C P k scale : ℕ} (scalePos : 0 < scale) (sub : B ⊆ s)
+    (low : ∀ i ∈ B, f i ≤ C) (prod : B.prod f ≤ P) (cut : C ≤ scale*P)
     (pos : 0 < P) (room : s.card-B.card ≤ k)
-    (bound : 1040*s.prod f ≤ (1040*(s.filter (fun i => f i≤C)).prod f)^(2^(s.filter (fun i => C<f i)).card)) :
-    1040*s.prod f ≤ (1040*P)^(2^k) := by
+    (bound : scale*s.prod f ≤ (scale*(s.filter (fun i => f i≤C)).prod f)^(2^(s.filter (fun i => C<f i)).card)) :
+    scale*s.prod f ≤ (scale*P)^(2^k) := by
   let F := s.filter (fun i => f i≤C)
   let R := s.filter (fun i => C<f i)
   let T := F \ B
@@ -40,28 +40,28 @@ private theorem prefix_with_chosen_labels {ι : Type*} [DecidableEq ι]
       (mem_filter.mp (mem_sdiff.mp hi).1).2)
     _ = C^T.card := by simp
   have fold : T.prod f * B.prod f = F.prod f := prod_sdiff inc
-  have start : 1040*F.prod f ≤ (1040*P)^(2^T.card) := calc
-    _ = 1040 * (T.prod f * B.prod f) := by rw [fold]
-    _ ≤ 1040 * (C^T.card * P) := Nat.mul_le_mul_left _ (Nat.mul_le_mul tail prod)
-    _ = (1040*P)*C^T.card := by ring
-    _ ≤ (1040*P)*(1040*P)^T.card := Nat.mul_le_mul_left _ (Nat.pow_le_pow_left cut _)
-    _ = (1040*P)^(T.card+1) := (pow_succ' _ _).symm
-    _ ≤ (1040*P)^(2^T.card) := Nat.pow_le_pow_right (by positivity) Nat.lt_two_pow_self
-  change 1040*s.prod f ≤ (1040*F.prod f)^(2^R.card) at bound
+  have start : scale*F.prod f ≤ (scale*P)^(2^T.card) := calc
+    _ = scale * (T.prod f * B.prod f) := by rw [fold]
+    _ ≤ scale * (C^T.card * P) := Nat.mul_le_mul_left _ (Nat.mul_le_mul tail prod)
+    _ = (scale*P)*C^T.card := by ring
+    _ ≤ (scale*P)*(scale*P)^T.card := Nat.mul_le_mul_left _ (Nat.pow_le_pow_left cut _)
+    _ = (scale*P)^(T.card+1) := (pow_succ' _ _).symm
+    _ ≤ (scale*P)^(2^T.card) := Nat.pow_le_pow_right (by positivity) Nat.lt_two_pow_self
+  change scale*s.prod f ≤ (scale*F.prod f)^(2^R.card) at bound
   calc
-    _ ≤ (1040*F.prod f)^(2^R.card) := bound
-    _ ≤ ((1040*P)^(2^T.card))^(2^R.card) := Nat.pow_le_pow_left start _
-    _ = (1040*P)^(2^(T.card+R.card)) := by rw [← pow_mul,pow_add]
-    _ ≤ (1040*P)^(2^k) := Nat.pow_le_pow_right (by positivity)
+    _ ≤ (scale*F.prod f)^(2^R.card) := bound
+    _ ≤ ((scale*P)^(2^T.card))^(2^R.card) := Nat.pow_le_pow_left start _
+    _ = (scale*P)^(2^(T.card+R.card)) := by rw [← pow_mul,pow_add]
+    _ ≤ (scale*P)^(2^k) := Nat.pow_le_pow_right (by positivity)
       (Nat.pow_le_pow_right (by decide : 0 < 2) count)
 
 /-- Any set of opening primes meeting the cutoff and product bounds gives
 a height certificate for the actual cofactor. -/
-theorem cofactor_height_from_chosen_primes {v C P k : ℕ} (hv : 0 < v) (h : 61*sigma 1 v = 65*v)
-    (small : v.primeFactors.card ≤ 8) (B : Finset ℕ) (sub : B ⊆ v.primeFactors)
-    (low : ∀ p ∈ B, p ≤ C) (prod : B.prod id ≤ P) (cut : C ≤ 1040*P)
+theorem cofactor_height_from_chosen_primes_of_card_le {v C P k m : ℕ} (hv : 0 < v) (h : 61*sigma 1 v = 65*v)
+    (rank : 0 < m) (small : v.primeFactors.card ≤ m) (B : Finset ℕ) (sub : B ⊆ v.primeFactors)
+    (low : ∀ p ∈ B, p ≤ C) (prod : B.prod id ≤ P) (cut : C ≤ (65*(2*m))*P)
     (pos : 0 < P) (room : 2*v.primeFactors.card-B.card ≤ k) :
-    1040*v ≤ (1040*P)^(2^k) := by
+    (65*(2*m))*v ≤ ((65*(2*m))*P)^(2^k) := by
   let s := PrefixGap.indices v
   let f := PrefixGap.label v
   let A := B.disjSum (∅ : Finset ℕ)
@@ -87,9 +87,9 @@ theorem cofactor_height_from_chosen_primes {v C P k : ℕ} (hv : 0 < v) (h : 61*
     | inr p => exact ⟨one_lt_pow₀ (Nat.prime_of_mem_primeFactors (inr_mem_disjSum.mp hi)).one_lt
         (Nat.succ_ne_zero _),Or.inr ⟨rfl,rfl⟩⟩
   have bound := product_bound_above_prefix_ratio s f (PrefixGap.numer v) (PrefixGap.denom v)
-    (k := 16) (u := 61) (v := 65) (M := 65) (by omega) (by decide) (by decide) (by decide) (by decide)
+    (k := 2*m) (u := 61) (v := 65) (M := 65) (by omega) (by omega) (by decide) (by decide) (by decide)
     (PrefixGap.full hv h) pairs (PrefixGap.gap hv h) C
-  have labels := prefix_with_chosen_labels (k := k) s A f asub alow aprod cut pos (by rwa [sc,ac]) bound
+  have labels := prefix_with_chosen_labels (k := k) s A f (by positivity) asub alow aprod cut pos (by rwa [sc,ac]) bound
   have positive : 0 < v.primeFactors.prod id := prod_pos (fun _ hp => (Nat.prime_of_mem_primeFactors hp).pos)
   have powers : v ≤ v.primeFactors.prod (fun p => p^(v.factorization p+1)) := calc
     v = v.primeFactors.prod (fun p => p^v.factorization p) := Nat.prod_primeFactors_pow_factorization hv.ne'
@@ -97,7 +97,15 @@ theorem cofactor_height_from_chosen_primes {v C P k : ℕ} (hv : 0 < v) (h : 61*
       Nat.pow_le_pow_right (Nat.prime_of_mem_primeFactors hp).pos (Nat.le_succ _))
   have pbound : v ≤ s.prod f := by
     simpa [s,f,PrefixGap.indices,PrefixGap.label] using powers.trans (Nat.le_mul_of_pos_left _ positive)
-  exact (Nat.mul_le_mul_left 1040 pbound).trans labels
+  exact (Nat.mul_le_mul_left (65*(2*m)) pbound).trans labels
+
+/-- The chosen-prime height bound specialized to at most eight cofactor primes. -/
+theorem cofactor_height_from_chosen_primes {v C P k : ℕ} (hv : 0 < v) (h : 61*sigma 1 v = 65*v)
+    (small : v.primeFactors.card ≤ 8) (B : Finset ℕ) (sub : B ⊆ v.primeFactors)
+    (low : ∀ p ∈ B, p ≤ C) (prod : B.prod id ≤ P) (cut : C ≤ 1040*P)
+    (pos : 0 < P) (room : 2*v.primeFactors.card-B.card ≤ k) :
+    1040*v ≤ (1040*P)^(2^k) :=
+  cofactor_height_from_chosen_primes_of_card_le (m := 8) hv h (by decide) small B sub low prod cut pos room
 
 set_option exponentiation.threshold 23000 in
 /-- A height bound strictly below this explicit comparison excludes the

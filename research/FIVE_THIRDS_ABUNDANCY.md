@@ -268,3 +268,65 @@ Under the same prescribed support, each ordinary exponent $10≤e≤100$ has 31 
 | 3329 | 13, 17, 19, 31, 43, 83, 97 |
 
 This excludes 100 of the 124 base and exponent pairs. Each base retains choices. Exponents above 100 remain unrestricted by this calculation. For a direct replay, divide `flint.fmpz.primorial_ui(10**6)` by the product of the seven omitted primes and take its gcd with `(p**n-1)//(p-1)` for the 31 lengths at each base.
+
+## Twelve distinct primes with 41 and 47
+
+For positive $d$ with $3σ(d)=5d$ and at most two prime divisors of $d$ congruent to one modulo three, the arithmetic calculation gives
+
+$$
+41\mid d,\quad 47\mid d,\quad 2063\mid d
+\quad\Longrightarrow\quad \omega(5d)\ge13.
+$$
+
+The calculation imposes no bound on the size of $d$ or on the exponents. To prove the implication, assume $\omega(5d)≤12$ and write $d=3^2 13^2 v$. Then $61σ(v)=65v$, $v$ has at most nine distinct prime divisors, its only prime divisor one modulo three is 61, and every exponent in $v$ is at least four and is zero or four modulo six. For a fixed base $p$, choose any prime $l$ dividing its exponent plus one. Then $l≥5$ and $\Phi_l(p)=(p^l-1)/(p-1)$ divides $65v$. [Height bounds](../OddPerfect/FiveThirdsTwelveFixedHeight.lean) · [Component divisibility](../OddPerfect/FiveThirdsTwelveDisjointOutputs.lean)
+
+**When 3329 also divides $d$.** The index contributions from 61, 41, 47, 2063 and 3329 at exponent four already force every further prime above one million. The ordered height bound for these five bases places the lengths at 47, 2063 and 3329 below or equal to 36684, 18507 and 17415. Remove every copy of 5, 13 and the five fixed primes from $\Phi_l(p)$. At 47 and 2063 every surviving remainder exceeds one, is one modulo three and is a nonsquare. If all its prime divisors are two modulo three, at least two distinct primes occur. The remainder at 3329 always requires at least one. The small-divisor test leaves 2766, 1405 and 1341 prime indices respectively. Two actual common factors between the last two groups, 1838659 at length 10567 and 3982057 at length 12763, are one modulo three and exclude their rows. After removing them, the products of all remainders at the three bases have pairwise gcd one. The three components therefore require five distinct additional primes in four available positions. [Exact replay](tools/five_thirds_twelve_fixed.py) · [Prime floor](../OddPerfect/FiveThirdsTwelveFixedFloor.lean)
+
+**When 3329 is absent.** Set $P=\{41,47,61,2063\}$, and let $H(p)=p/(p-1)$ be the limiting index of one prime power. Every cofactor prime outside $P$ is at least 3347 by the index lower bound and the allowed residues. There are at most five. Writing $A=\prod_{p\in P}H(p)$, exact multiplication gives $A H(17000)^5<65/61$ and $A H(3347)H(4000000)^4<65/61$. Two additional primes must occur, the least below 17000 and the next below four million. At most three cofactor primes exceed four million. The six specified opening bounds give
+$$
+1170v\le\left(1170\cdot41\cdot47\cdot61\cdot2063\cdot17000\cdot4000000\right)^{4096}.
+$$
+Together with $p^{2v_p(v)}≤65v$, this bounds the exponent lengths. [General height lemma](../OddPerfect/FiveThirdsRankHeightBound.lean) · [Component square bound](../OddPerfect/FiveThirdsComponentSize.lean)
+
+For each possible prime index $l$, remove every prime factor through four million from $\Phi_l(p)$. A divisor $q$ of $\Phi_l(p)$ is either $l$ dividing $p-1$ or has order $l$ at base $p$, so the small factors can be found by testing $q=1+2lk$. The single admissible case where the remainder is one is $\Phi_5(41)=5\cdot579281$. In this case use the forced prime 579281 as the fourth source in place of 41.
+
+| Base | Upper bound on length | Rows with a nontrivial remainder |
+| ---: | ---: | ---: |
+| 41 | 28300 | 2527 |
+| 47 | 27296 | 2450 |
+| 61 | 25565 | 2292 |
+| 2063 | 13770 | 1283 |
+| 579281 | 7920 | 759 |
+
+Each remainder has all its prime factors among at most three large primes. To test this, record for 48 auxiliary odd primes whether the remainder is a quadratic nonresidue. Multiplication adds these bits modulo two. Four remainders formed from three primes must have a nonempty subset whose bits sum to zero. The program includes the empty choice in each pair table. Comparing 5620143 pair choices from 47 and 61 against 3245952 choices from 2063 and 41 gives only the all-empty selection. Replacing 41 by 579281 gives the same result across 975840 choices. This contradicts the three available large primes. A separate implementation checked all 128 auxiliary characters and the same two cases. [Character calculation](tools/five_thirds_twelve_characters.py)
+
+**If only 41 and 47 are prescribed.** The arithmetic also forces a further cofactor prime between 1277 and 3824. The lower endpoint comes from the fourth powers of 41, 47 and 61. If all other primes were at least 3825, at least four of the six remaining positions would have to lie below four million, because $H(41)H(47)H(61)H(3825)^3H(4000000)^3<65/61$. This leaves at most two primes above four million. The three vectors from 47, 61 and either 41 or 579281 are independent throughout their corresponding length ranges. The direct replay checks 3507115 choices on the first side against 1982 and 587 on the other side. This bounds the least prime outside $\{41,47,61\}$ even when 2063 is absent.
+
+**Four primes above one hundred million.** Keep only the prescribed primes 41 and 47, the two-residue hypothesis, and the cap of twelve primes in $5d$. Write $P=\{41,47,61\}$. Outside $P$, the cofactor has exactly two small primes $x<y$ and four primes above $10^8$. Of the possible pairs $(x,y)$, 544 pass the following necessary tests. These counts concern distinct bases, with every allowed exponent considered.
+
+| Necessary test | Surviving pairs |
+| --- | ---: |
+| Exactly two primes outside $P$ up to four million | 24,650 |
+| Apply Goto–Ohno's published largest-prime theorem | 15,345 |
+| Three cofactor primes above $10^8$ by the component calculation | 4,370 |
+| Four cofactor primes above $10^8$ | 729 |
+| Exponents at 41, 47 and 61 at least ten | 544 |
+
+For the first row write $K=4{,}000{,}000$. Since $\prod_{p\in P}H(p)H(1277)H(K)^5<65/61$, at least two outsiders are below $K$. Suppose there were three. For each of the 163 possible least primes $1277≤x≤3824$, use $x$ as a fourth source alongside 47, 61 and 41. If $x≥2549$, the second outsider must be below 13000 by the limiting index. Use opening bounds $(3824,13000,K)$ in this upper band and $(2543,K,K)$ below it, in addition to $P$. The height exponent is at most $2^{12}$. Pool the possible character vectors of $x$ over each band. When the component has no large factor at $(x,l)=(1319,5)$ or $(2657,5)$, it forces the prime 1168751 or 225341 respectively. Its own component supplies the fourth vector. The two rank calculations in each band exclude every selection, including the replacement at 41. This leaves exactly two outsiders below $K$.
+
+Write $D=10^8$. If at most two cofactor primes exceed $D$, use the three fixed bases and up to four outsiders bounded by $D$ in the height calculation. The uniform bound is $(1170\prod_{p\in P}p\ D^4)^{2048}$. Remove prime factors through $D$ and compute the 128 quadratic characters at the first 128 odd primes. The 2091, 2045 and 1906 nonsmooth rows at 41, 47 and 61 give three independent vectors for every choice. The index-five exception at 41 forces 579281, with 634 nonsmooth replacement rows. Thus at least three primes exceed $D$. The interval test in the table leaves 44 possible $x$, with $x≤2477$ and $y≤619613$.
+
+Suppose exactly three primes exceed $D$. There is at most one additional prime between $K$ and $D$. Use $P$, the upper bounds on $x,y$, and $D$ as the six opening bounds. If the cofactor contains fewer primes, use only the actual available openings. In both height estimates, dropping one opening together with one prime lowers the exponent in Nielsen's bound. A row with a divisor at most $K$ outside $P,5,13$ must have that divisor in its possible pair $(x,y)$. After these tests the 44 least primes supply 44284 fourth-source rows. The product of the row counts including the empty choice at 47 and 61 is 3653130. The 89677125 choices at 41 and $x$ and the 25596730 choices with 579281 each give only the empty match. Four independent vectors require four primes above $D$.
+
+For the pair counts let $I_e(p)=\sigma(p^e)/p^e$. For each $x$, put $L=I_4(x)\prod_{p\in P}I_e(p)$ and $U=H(x)\prod_{p\in P}H(p)\prod_{i=1}^4 H(B_i)$, where $B_i$ are the available lower bounds on the four large primes. Then $L(1+1/y)<65/61<UH(y)$ gives an exact interval for $y$. With four copies of $D$ the 729 pairs have $y≤539351$. At 41 the lengths five and seven force 579281 and 43. At 47 they force 11 and 43. At 61 the exponent is four modulo six, and exponent four forces 131. All these outputs contradict the small-prime limits. Applying $e=10$ leaves 544 pairs at 22 possible least primes, including 435 pairs with $x=1277$. Pair membership alone gives no solution of $61\sigma(v)=65v$. [Exponent at 61](../OddPerfect/FiveThirdsSixtyOneLengths.lean) · [Paired-prime and rank replay](tools/five_thirds_twelve_pairs.py) · [Goto–Ohno](https://www.ams.org/mcom/2008-77-263/S0025-5718-08-02050-4/S0025-5718-08-02050-4.pdf)
+
+**Construction control and literature.** At the prime length 500037341, the prime 1000074683 divides all five component sums at 41, 47, 61, 2063 and 3329. Its predecessor is twice the index, and modular exponentiation gives order 500037341 at all five bases. This explicit shared factor explains the need for the verified height cutoff. Nielsen's Theorem 2.6 already uses gcds of different component sums and gives explicit examples of large common factors. Its theorem assumes at most nine primes in the entire odd perfect number. Here the bound of nine is on $v$, which excludes 3, 5 and 13. Priority for the specialized thirteen-prime implication remains undetermined. [Nielsen, Lemma 1.5 and Theorem 2.6](https://mathdept.byu.edu/~pace/BestBound_web.pdf#page=11)
+
+**Reproduction.** From the repository root, use ordinary Python with python-flint and assertions enabled. The command verifies the five-base prerequisite before the character calculation.
+
+```sh
+python3 research/tools/five_thirds_twelve_characters.py
+python3 research/tools/five_thirds_twelve_pairs.py --write-pairs /tmp/five-thirds-small-primes.txt
+```
+
+The pair replay also uses a C++17 compiler. It writes one pair per line. Both character exclusions are exact external integer computations. Lean checks the five-base height and prime floor and the three-source exclusion when all three chosen prime indices are at most 101.
