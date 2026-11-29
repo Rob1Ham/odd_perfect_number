@@ -65,7 +65,7 @@ A useful prior-art boundary concerns the larger equation $G(x)=13z^3$. Taking $X
 
 ### The recurring nine-prime support
 
-Cohen’s Theorem (i) already uses the fraction $2950753/2815321$ that defines the residual abundancy here. A search for the joint fixed primes 5231, 21491 and 251 with the exponent 34 led to component factorizations. It did not locate the precise result for the ordered nine-prime family with $5\cdot10^9\le x<25\cdot10^9$. Priority for this conditional exponent result is undetermined. The [research report](FIVE_THIRDS_MORDELL_RESEARCH.md#the-largest-exponent-in-the-recurring-prefix) identifies the theorem and the separate computational exclusion awaiting formal proof. [Cohen, *On odd perfect numbers*, p. 525](https://www.fq.math.ca/Scanned/16-6/cohen.pdf#page=3)
+Cohen’s Theorem (i) already uses the fraction $2950753/2815321$ that defines the residual abundancy here. A search for the joint fixed primes 5231, 21491 and 251 with the exponent 34 led to component factorizations. It did not locate the precise result for the ordered nine-prime family with $5\cdot10^9\le x<25\cdot10^9$. Priority for this conditional exponent result is undetermined. The [research report](FIVE_THIRDS_MORDELL_RESEARCH.md#the-largest-exponent-in-the-recurring-prefix) identifies the theorem and the subsequent verified index-gap exclusions and the remaining quartic computation. [Cohen, *On odd perfect numbers*, p. 525](https://www.fq.math.ca/Scanned/16-6/cohen.pdf#page=3)
 
 ## Search scope and limits
 

@@ -447,3 +447,13 @@ Each round appends:
 **Classification.** REDUCTION. Cohen gives the earlier cofactor ratio. Priority of the stated exponent and interval consequences is undetermined. [Prior-art review](FIVE_THIRDS_PRIOR_ART.md#the-recurring-nine-prime-support)
 
 **Audit.** `lake build` and `lake lean research/Audit.lean` completed successfully. The audit checked 10,265 named theorems and the axiom dependencies of all 62,293 project declarations. The headline theorem uses only `propext`, `Classical.choice` and `Quot.sound`.
+
+## Five-thirds fourth-prime exclusions, 28 November 2026
+
+**Branch impact.** Under the recurring nine-prime support and interval hypotheses, 213 fourth-prime choices give an index-gap contradiction and one more gives a quartic contradiction. Every surviving choice has exponent four at the third-largest prime. The ROOT partition remains open. [Headline result](CLAIMS.md) · [Derivation and the remaining quartic target](FIVE_THIRDS_MORDELL_RESEARCH.md#the-remaining-fourth-primes)
+
+**Gate record.** The proof uses primality and actual factorization of the residual integer, which exclude composite spoof factors. The ROOT count model supplies no certificate for these rows. The ordered-index bounds, certified prime divisors, and the parity and modulo-three restrictions give the strict contradiction. The independent exact replay checked both short exponents for all 394 primes. The first complete quartic witness excludes 5,794,133. A further whole-row exclusion requires a passing exhaustive certificate.
+
+**Classification.** REDUCTION. Mathematical priority remains undetermined.
+
+**Audit.** The full build and axiom audit passed for 10,309 named theorems and 63,407 project declarations. The headline result uses only `propext`, `Classical.choice`, and `Quot.sound`.

@@ -326,3 +326,5 @@ public import OddPerfect.FiveThirdsLastSupport
 public import OddPerfect.FiveThirdsSupportCount
 public import OddPerfect.FiveThirdsNineLargePrime
 public import OddPerfect.FiveThirdsRecurringPrefix
+public import OddPerfect.FiveThirdsGapReduction
+public import OddPerfect.FiveThirdsQuarticReduction

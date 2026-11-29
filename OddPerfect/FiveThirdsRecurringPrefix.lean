@@ -31,11 +31,13 @@ private abbrev highFixed : ℚ := primeAbundancyLimit 131 * primeAbundancyLimit 
 private theorem lower_fixed_index : target ≤ lowFixed * (ratio + 1/10^25) := by decide +kernel
 private theorem upper_fixed_index : highFixed * ratio = target := by decide +kernel
 
-private theorem second_prime_lt {t u x y p : ℕ} (ht : t ≠ 0) (hsq : IsSquare t)
+/-- The first crossing is already a lower bound for x. The upper index at
+the next integer also bounds the second-largest prime. -/
+theorem prefix_crossing_and_second_prime_lt {t u x y p : ℕ} (ht : t ≠ 0) (hsq : IsSquare t)
     (h : ResidualBalance t) (hs : ∀ q ∈ t.primeFactors, q%3=2)
     (hsupp : t.primeFactors={131,21491,29,251,5231,u,x,y,p})
     (hu : 5794131 ≤ u) (hu' : u ≤ 5806242) (hux : u < x) (hxy : x < y) (hyp : y < p) :
-    y < 10^24 := by
+    prefixCrossing u < x ∧ y < 10^24 := by
   let f := fun b => componentAbundancy b (t.factorization b)
   have idx := prefix_index_product ht h hsupp (by omega) (by omega) hux (by omega) hxy hyp
   change f 131 * (f 21491 * (f 29 * (f 251 * (f 5231 * (f u * (f x * (f y * f p))))))) = target at idx
@@ -49,9 +51,9 @@ private theorem second_prime_lt {t u x y p : ℕ} (ht : t ≠ 0) (hsq : IsSquare
     ⟨one_le_componentAbundancy _ _,prefix_index_lower hb hB hE⟩
   have upper {b B : ℕ} (hB : 1 < B) (hle : B ≤ b) : 1 ≤ f b ∧ f b ≤ primeAbundancyLimit B :=
     ⟨one_le_componentAbundancy _ _,prefix_index_upper hB hle⟩
-  by_contra! hlarge
-  by_cases hxW : x ≤ prefixCrossing u
-  · have small (q : ℕ) (hq : q ∈ t.primeFactors) (hq' : q < 1386660) :
+  have hcross : prefixCrossing u < x := by
+    by_contra! hxW
+    have small (q : ℕ) (hq : q ∈ t.primeFactors) (hq' : q < 1386660) :
         q ∈ ({131,21491,29,251,5231} : Finset ℕ) := by
       rw [hsupp] at hq; simp only [mem_insert,mem_singleton] at hq ⊢; omega
     obtain ⟨d29,d251⟩ := prefix_fixed_exponent_floors ht hsq h hs small (by simp [hsupp]) (by simp [hsupp])
@@ -76,20 +78,22 @@ private theorem second_prime_lt {t u x y p : ℕ} (ht : t ≠ 0) (hsq : IsSquare
       simpa only [lowFixed,mul_assoc,one_mul,mul_one] using low.2.trans_eq idx
     have hpos : 0 < lowFixed := by decide +kernel
     exact ((lower_fixed_index.trans_lt (mul_lt_mul_of_pos_left loCut hpos))).not_ge bound
-  · have xge : prefixCrossing u+1 ≤ x := by omega
-    have high := prefix_product_bound (upper (by decide) (le_refl 131))
-      (prefix_product_bound (upper (by decide) (le_refl 21491))
-      (prefix_product_bound (upper (by decide) (le_refl 29))
-      (prefix_product_bound (upper (by decide) (le_refl 251))
-      (prefix_product_bound (upper (by decide) (le_refl 5231))
-      (prefix_product_bound (upper (by omega) (le_refl u))
-      (prefix_product_bound (upper (by omega) xge)
-      (prefix_product_bound (upper (by decide) hlarge) (upper (by decide) (hlarge.trans hyp.le)))))))))
-    have bound : target ≤ highFixed * (primeAbundancyLimit u * primeAbundancyLimit (prefixCrossing u+1) *
-        primeAbundancyLimit (10^24)^2) := by
-      simpa only [highFixed,pow_two,mul_assoc] using idx.symm.trans_le high.2
-    have hpos : 0 < highFixed := by decide +kernel
-    exact (not_lt_of_ge bound) ((mul_lt_mul_of_pos_left hiCut hpos).trans_eq upper_fixed_index)
+  refine ⟨hcross, ?_⟩
+  by_contra! hlarge
+  have xge : prefixCrossing u+1 ≤ x := by omega
+  have high := prefix_product_bound (upper (by decide) (le_refl 131))
+    (prefix_product_bound (upper (by decide) (le_refl 21491))
+    (prefix_product_bound (upper (by decide) (le_refl 29))
+    (prefix_product_bound (upper (by decide) (le_refl 251))
+    (prefix_product_bound (upper (by decide) (le_refl 5231))
+    (prefix_product_bound (upper (by omega) (le_refl u))
+    (prefix_product_bound (upper (by omega) xge)
+    (prefix_product_bound (upper (by decide) hlarge) (upper (by decide) (hlarge.trans hyp.le)))))))))
+  have bound : target ≤ highFixed * (primeAbundancyLimit u * primeAbundancyLimit (prefixCrossing u+1) *
+      primeAbundancyLimit (10^24)^2) := by
+    simpa only [highFixed,pow_two,mul_assoc] using idx.symm.trans_le high.2
+  have hpos : 0 < highFixed := by decide +kernel
+  exact (not_lt_of_ge bound) ((mul_lt_mul_of_pos_left hiCut hpos).trans_eq upper_fixed_index)
 
 /-- From the ordered support and the interval for x alone, the fourth free prime
 belongs to the certified finite set, the second-largest is below 10^24, and the
@@ -108,7 +112,7 @@ theorem recurring_prefix_exponent_and_bounds {t u x y p : ℕ} (ht : t ≠ 0) (h
   have pbig : 10^31 ≤ p := by
     rw [hsupp] at hr; simp only [mem_insert,mem_singleton] at hr; omega
   obtain ⟨ulo,uhi⟩ := prefix_fourth_prime_window ht hsq h hs hsupp hu huR hux hx hx' hxy hyp pbig
-  have yhi := second_prime_lt ht hsq h hs hsupp ulo uhi hux hxy hyp
+  have yhi := (prefix_crossing_and_second_prime_lt ht hsq h hs hsupp ulo uhi hux hxy hyp).2
   have ee := prefix_large_exponent_eq_34 ht hsq h hs hsupp ulo uhi (by omega) hx' (by omega) (by omega) (by omega)
   have um : u ∈ t.primeFactors := by simp [hsupp]
   have up := Nat.prime_of_mem_primeFactors um
@@ -117,19 +121,14 @@ theorem recurring_prefix_exponent_and_bounds {t u x y p : ℕ} (ht : t ≠ 0) (h
   exact ⟨mem_prefixCandidates_iff.mpr ⟨ulo,uhi,up,by omega⟩, yhi, ee,
     not_thirteen_dvd_sigma_of_exponent_34 ht hsq h hs (by simp [hsupp]) ee⟩
 
-/-- Direct specialization to a perfect number with the indicated fixed part.
-The divisibility by 13 refers to the divisor sum of its largest component. -/
-theorem recurring_prefix_of_perfect {t u x y p : ℕ}
+/-- The specified perfect number gives the residual balance and a square residual factor. -/
+theorem recurring_prefix_residual_data {t u x y p : ℕ}
     (hperfect : (5*(3^2*13^2*(61^4*t))).Perfect)
-    (hs : ∀ q ∈ t.primeFactors, q%3=2)
     (hsupp : t.primeFactors={131,21491,29,251,5231,u,x,y,p})
-    (hu : 5231 < u) (huR : u ≠ 21491) (hux : u < x) (hxy : x < y) (hyp : y < p)
-    (hx : 5000000000 ≤ x) (hx' : x < 25000000000) :
-    u ∈ prefixCandidates ∧ y < 10^24 ∧ (5*(3^2*13^2*(61^4*t))).factorization p = 34 ∧
-      ¬13 ∣ sigma 1 (p^34) := by
+    (hu : 5231 < u) (hux : u < x) (hxy : x < y) (hyp : y < p) :
+    t ≠ 0 ∧ IsSquare t ∧ ResidualBalance t := by
   have pm : p ∈ t.primeFactors := by simp [hsupp]
   have ht := (Nat.mem_primeFactors.mp pm).2.2
-  have hp := Nat.prime_of_mem_primeFactors pm
   have away {q : ℕ} (hq : q.Prime) (hq' : q = 2 ∨ q = 3 ∨ q = 5 ∨ q = 13 ∨ q = 61) : ¬q ∣ t := by
     intro hd
     have hm := Nat.mem_primeFactors.mpr ⟨hq,hd,ht⟩
@@ -153,6 +152,21 @@ theorem recurring_prefix_of_perfect {t u x y p : ℕ}
   have hoddProd : Odd (131*21491*sigma 1 t) := hb.symm ▸ (by decide : Odd (13*61^3)).mul hodd
   have hsq : IsSquare t := (odd_sigma_iff_square_of_odd hodd).mp
     (hoddProd.of_dvd_nat (dvd_mul_left (sigma 1 t) (131*21491)))
+  exact ⟨ht,hsq,hb⟩
+
+/-- Direct specialization to a perfect number with the indicated fixed part.
+The divisibility by 13 refers to the divisor sum of its largest component. -/
+theorem recurring_prefix_of_perfect {t u x y p : ℕ}
+    (hperfect : (5*(3^2*13^2*(61^4*t))).Perfect)
+    (hs : ∀ q ∈ t.primeFactors, q%3=2)
+    (hsupp : t.primeFactors={131,21491,29,251,5231,u,x,y,p})
+    (hu : 5231 < u) (huR : u ≠ 21491) (hux : u < x) (hxy : x < y) (hyp : y < p)
+    (hx : 5000000000 ≤ x) (hx' : x < 25000000000) :
+    u ∈ prefixCandidates ∧ y < 10^24 ∧ (5*(3^2*13^2*(61^4*t))).factorization p = 34 ∧
+      ¬13 ∣ sigma 1 (p^34) := by
+
+  obtain ⟨ht,hsq,hb⟩ := recurring_prefix_residual_data hperfect hsupp hu hux hxy hyp
+  have hp := Nat.prime_of_mem_primeFactors (by simp [hsupp] : p ∈ t.primeFactors)
   obtain ⟨um,yhi,he,h13⟩ := recurring_prefix_exponent_and_bounds ht hsq hb hs hsupp hu huR hux hxy hyp hx hx'
   have hnf : ¬p ∣ 5*(3^2*13^2*61^4) := by
     simp only [hp.dvd_mul]
