@@ -22,14 +22,14 @@ public section
 namespace OddPerfect
 open Finset
 
-/-- A uniform bound for each fixed input rank and pointwise finiteness over
-each fixed output set imply a uniform input count when output counts are
-bounded. The finite set in the fiber hypothesis can depend on all of U. -/
-theorem bounded_input_card_of_bounded_outputs {A : Type*} (T : A → Finset ℕ)
+/-- A family-dependent set of inputs landing in each fixed output set is
+allowed. Only its cardinality needs a bound common to the family. -/
+theorem bounded_input_card_of_fiber_cap {A : Type*} (T : A → Finset ℕ)
     (O : ℕ → Finset ℕ) (s : ℕ)
     (initial : ∀ k : ℕ, ∃ B : ℕ, ∀ a : A, k ≤ (T a).card →
       k ≤ ((T a).filter (· ≤ B)).card)
-    (fibers : ∀ U : Finset ℕ, ∃ F : Finset ℕ, ∀ x : ℕ, O x ⊆ U → x ∈ F)
+    (fibers : ∀ U : Finset ℕ, ∃ M : ℕ, ∀ a : A,
+      ((T a).filter (fun x => O x ⊆ U)).card ≤ M)
     (outputCap : ∀ a : A, ((T a).biUnion O).card ≤ s) :
     ∃ C : ℕ, ∀ a : A, (T a).card ≤ C := by
   classical
@@ -40,17 +40,17 @@ theorem bounded_input_card_of_bounded_outputs {A : Type*} (T : A → Finset ℕ)
       ∃ C : ℕ, ∀ a : A, U ⊆ outputs a → (T a).card ≤ C := by
     induction n generalizing U with
     | zero =>
-      obtain ⟨F, cover⟩ := fibers U
-      refine ⟨F.card, ?_⟩
+      obtain ⟨M, cap⟩ := fibers U
+      refine ⟨M, ?_⟩
       intro a known
       have same : U = outputs a := eq_of_subset_of_card_le known
         ((outputCap a).trans (by simpa using slots))
-      apply card_le_card
-      intro x hx
-      exact cover x (fun y hy => same ▸ output_mem hx hy)
+      have allInputs : (T a).filter (fun x => O x ⊆ U) = T a :=
+        filter_eq_self.mpr fun x hx y hy => same ▸ output_mem hx hy
+      simpa only [allInputs] using cap a
     | succ n ih =>
-      obtain ⟨F, cover⟩ := fibers U
-      obtain ⟨B, first⟩ := initial (F.card+1)
+      obtain ⟨M, cap⟩ := fibers U
+      obtain ⟨B, first⟩ := initial (M+1)
       let children := (range (B+1)).biUnion O
       have child (y : ℕ) : ∃ C : ℕ, y ∉ U → ∀ a : A,
           insert y U ⊆ outputs a → (T a).card ≤ C := by
@@ -59,19 +59,34 @@ theorem bounded_input_card_of_bounded_outputs {A : Type*} (T : A → Finset ℕ)
         · obtain ⟨C, hC⟩ := ih (insert y U) (by rw [card_insert_of_notMem member]; omega)
           exact ⟨C, fun _ => hC⟩
       choose C bound using child
-      refine ⟨max F.card (children.sup C), ?_⟩
+      refine ⟨max M (children.sup C), ?_⟩
       intro a known
-      by_cases small : (T a).card ≤ F.card
+      by_cases small : (T a).card ≤ M
       · exact small.trans (le_max_left _ _)
       have many := first a (by omega)
-      obtain ⟨x, hx, outside⟩ := exists_mem_notMem_of_card_lt_card many
+      obtain ⟨x, hx, outside⟩ := exists_mem_notMem_of_card_lt_card (lt_of_le_of_lt (cap a) many)
       obtain ⟨hxT, hxB⟩ := mem_filter.mp hx
-      have fresh : ¬O x ⊆ U := fun h => outside (cover x h)
+      have fresh : ¬O x ⊆ U := fun h => outside (mem_filter.mpr ⟨hxT,h⟩)
       obtain ⟨y, hy, newOutput⟩ := not_subset.mp fresh
       have branch : y ∈ children := mem_biUnion.mpr ⟨x, mem_range.mpr (by omega), hy⟩
       have cap := bound y newOutput a (insert_subset (output_mem hxT hy) known)
       exact cap.trans ((le_sup (f:=C) branch).trans (le_max_right _ _))
   obtain ⟨C,hC⟩ := tree s ∅ (by simp)
   exact ⟨C, fun a => hC a (empty_subset _)⟩
+
+
+/-- A common finite set of inputs at each fixed output set provides a
+family-independent bound on each fiber. -/
+theorem bounded_input_card_of_bounded_outputs {A : Type*} (T : A → Finset ℕ)
+    (O : ℕ → Finset ℕ) (s : ℕ)
+    (initial : ∀ k : ℕ, ∃ B : ℕ, ∀ a : A, k ≤ (T a).card →
+      k ≤ ((T a).filter (· ≤ B)).card)
+    (fibers : ∀ U : Finset ℕ, ∃ F : Finset ℕ, ∀ x : ℕ, O x ⊆ U → x ∈ F)
+    (outputCap : ∀ a : A, ((T a).biUnion O).card ≤ s) :
+    ∃ C : ℕ, ∀ a : A, (T a).card ≤ C := by
+  apply bounded_input_card_of_fiber_cap T O s initial _ outputCap
+  intro U
+  obtain ⟨F, cover⟩ := fibers U
+  exact ⟨F.card, fun a => card_le_card fun x hx => cover x (mem_filter.mp hx).2⟩
 
 end OddPerfect

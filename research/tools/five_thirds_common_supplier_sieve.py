@@ -5,6 +5,7 @@ fifth-power sum. The final reciprocal bound is integer arithmetic. This replay
 is separate from the Lean audit.
 """
 from collections import defaultdict, deque
+from fractions import Fraction
 from functools import cache
 from math import gcd, isqrt, prod
 
@@ -43,6 +44,33 @@ def exclude_roles(limit, primes):
                             absent[q] = 1
                             pending.append(q)
     return absent, no_square
+
+
+def tail_rank_bound(endpoint, reciprocal_bound, no_square):
+    """Count how many largest possible terms are needed above the endpoint.
+
+    If R is the required tail product and z = (R-1)/(R+1), the first five
+    positive terms of the series for log R give a strict lower bound. Each
+    log(1+1/q+1/q²) is less than 1/(q-1). Rounding every candidate term
+    upward and the target downward keeps the resulting rank conservative.
+    """
+    required = Fraction(1111, 1000) * (1 - reciprocal_bound)
+    z = (required - 1) / (required + 1)
+    assert 0 < z < 1
+    log_floor = 2 * sum(z**n / n for n in range(1, 10, 2))
+    scale = 10**17
+    target = (scale * log_floor.numerator) // log_floor.denominator
+    primes = prime_sieve(6_000_001)
+    total = 0
+    count = 0
+    for q in range(endpoint + 1, len(primes)):
+        if not primes[q] or (q < len(no_square) and no_square[q]):
+            continue
+        total += (scale + q - 2) // (q - 1)
+        count += 1
+        if total >= target:
+            return count, q
+    raise ArithmeticError("Tail rank did not reach the target in the sieve interval")
 
 
 def measure():
@@ -99,6 +127,15 @@ def measure():
     assert (len(inputs), len(ordinary), len(by_supplier), largest) == (5767, 1367, 434, 1024921)
     assert bound == 23_161_168
     assert 1000 * scale < 1024 * (scale - bound)
+
+    for label, mask, expected in [
+        ("primality only", (), (74_866, 1_531_997)),
+        ("square role through two million", no_square, (253_748, 5_624_743)),
+    ]:
+        count, last = tail_rank_bound(endpoint, Fraction(bound, scale), mask)
+        assert (count, last) == expected
+        print(f"Minimum count above {endpoint} ({label}): {count}, crossing at {last}")
+
 
 
 if __name__ == "__main__":

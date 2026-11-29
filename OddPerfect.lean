@@ -394,7 +394,13 @@ public import OddPerfect.FiveThirdsOrdinaryHitting
 public import OddPerfect.FiveThirdsBoundedCoreControls
 public import OddPerfect.PerfectQuinticFiniteness
 public import OddPerfect.PerfectQuinticCharts
-public import OddPerfect.PerfectQuinticRestrictions
+public import OddPerfect.PerfectQuinticFullCokernel
+public import OddPerfect.PerfectQuinticLine
+public import OddPerfect.PerfectLengthRemainder
+public import OddPerfect.PerfectQuinticSeparated
+public import OddPerfect.PerfectQuinticSections
+public import OddPerfect.PerfectSquareLocalModulus
+public import OddPerfect.PerfectSquareLocalFive
 import OddPerfect.FiveThirdsNearIndex
 public import OddPerfect.FiveThirdsLocalLifts
 public import OddPerfect.FiveThirdsArbitraryModulus

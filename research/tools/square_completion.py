@@ -6,12 +6,14 @@ component already in S to have exponent different from two. Use --three-free S
 for the direct test when 3 does not divide the completed number, or --five-thirds F
 when the components at 5, 3, and 13 are exactly 5, 9, and 169. No size bound
 on U or on its primes is an input.
-Trial division can be expensive on large arguments.
+Use --local-modulus C to compute a finite congruence test for odd completions
+of a specified core, including abundant candidates. Trial division can be
+expensive on large arguments.
 """
 
 import argparse
 from fractions import Fraction
-from math import gcd, isqrt, prod
+from math import gcd, isqrt, lcm, prod
 
 from five_thirds_arithmetic import sigma_power
 from five_thirds_witness_search import least_factor_within
@@ -88,6 +90,46 @@ def perfect_completion(prefix, *, odd=True, canonical=False):
     return candidate
 
 
+def local_completion_modulus(core, *, odd=True):
+    """Return (modulus, forced square bases, perfect prefix or None).
+
+    Congruent candidates must contain each forced square as a full component.
+    A missing copy of a prime in twice the prefix forces a new square, or
+    contradicts coprimality. The test at three bounds the number of forced
+    bases one modulo three. All inert forced bases divide the initial sum.
+    """
+    if core <= 1:
+        raise ValueError("The specified prefix must exceed one")
+    if odd and core % 2 == 0:
+        return 1, (), None
+    prefix = core
+    total = prod(sigma_power(p, e) for p, e in factorization(core).items())
+    cap_three = valuation_three(core) if core % 3 == 0 else 2
+    # At most one base is 3, and omega(total) <= log2(total).
+    max_steps = total.bit_length() + 1 + cap_three
+    path = []
+    modulus = 1
+    while total != 2 * prefix:
+        if valuation_three(total) > cap_three:
+            return lcm(modulus, 3**(cap_three + 1)), tuple(path), None
+        outstanding = total // gcd(total, 2 * prefix)
+        if outstanding == 1:
+            raise ArithmeticError("Only a perfect prefix can have no outstanding prime")
+        q = smallest_prime(outstanding)
+        test = q
+        while (2 * prefix) % test == 0:
+            test *= q
+        modulus = lcm(modulus, test)
+        if prefix % q == 0 or (odd and q == 2):
+            return modulus, tuple(path), None
+        path.append(q)
+        if len(path) > max_steps:
+            raise ArithmeticError("Forced-square count exceeded the core's capacity")
+        prefix *= q*q
+        total *= sigma_power(q, 2)
+    return modulus, tuple(path), prefix
+
+
 def direct_completion(prefix, *, odd=True, three_free=False):
     """Complete by squares of primes congruent to zero or two modulo three."""
     if prefix <= 1:
@@ -123,6 +165,10 @@ def five_thirds_completion(fixed):
 
 
 def check():
+    assert local_completion_modulus(5) == (21_411, (3, 13, 61), None)
+    assert local_completion_modulus(7) == (4, (), None)
+    assert local_completion_modulus(7, odd=False) == (4, (2,), 28)
+    assert local_completion_modulus(28, odd=False) == (1, (), 28)
     expected = {
         Fraction(1): (),
         Fraction(97, 61): (61, 3, 13),
@@ -191,6 +237,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--index", type=Fraction, metavar="A/B")
+    mode.add_argument("--local-modulus", type=int, metavar="C")
     mode.add_argument("--prefix", type=int, metavar="S")
     mode.add_argument("--canonical", type=int, metavar="S")
     mode.add_argument("--three-free", type=int, metavar="S")
@@ -199,6 +246,16 @@ def main():
     args = parser.parse_args()
     if args.check:
         check()
+    elif args.local_modulus is not None:
+        core = args.local_modulus
+        if core <= 1:
+            parser.error("The specified core must exceed one")
+        modulus, path, completed = local_completion_modulus(core)
+        print(f"Core {core}, modulus {modulus}, forced square bases {path}")
+        if completed is None:
+            print("No odd coprime square tail satisfies the perfectness congruence at this modulus.")
+        else:
+            print(f"Every passing odd candidate contains the perfect prefix {completed}.")
     elif args.index is not None:
         if not 0 < args.index < 2:
             parser.error("--index must be positive and less than two")
