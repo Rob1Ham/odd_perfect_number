@@ -357,4 +357,6 @@ public import OddPerfect.FiveThirdsElevenSupplier
 public import OddPerfect.FiveThirdsElevenThreeUnit
 public import OddPerfect.FiveThirdsElevenTwoLarge
 public import OddPerfect.FiveThirdsElevenLengthEleven
+public import OddPerfect.FiveThirdsElevenJointSupply
+public import OddPerfect.FiveThirdsElevenLengthThirteen
 public import OddPerfect.FiveThirdsQuarticClosure

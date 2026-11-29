@@ -46,6 +46,14 @@ McDaniel used the chain from 3221 through 10378063 to 769 in 1971 under the assu
 
 If $11∣E+1$, $σ(3221^{10})$ divides $σ(t)$. It factors as $PQ$, where $P=381510691$ and $Q=315163118203085670683224621$. Both primes must divide $t$. Its prime floor is 73, and the balance forbids 5, 7 and 29 as outputs of any of its components. The square sum at either base contains 7 and the fourth-power sum at either contains 5. The sixth- and eighth-power sums at $Q$ contain 29 and 7 respectively. This proves **$v_P(t)≥6$ and $v_Q(t)≥10$** for every $E$ in this length class. The theorem checks the factorization and the primality of both factors. [Lean theorem](../OddPerfect/FiveThirdsElevenLengthEleven.lean) · [Published factor tree, row 7303](https://maths-people.anu.edu.au/brent/pd/rpb116p.pdf#page=112)
 
+### Which two components can supply the remaining primes?
+
+Suppose every prime of $t$ outside 3221 and a second prime $h$ has exponent two. Write $E=v_{3221}(t)$ and $e=v_h(t)$. For any prime $r≡2$ modulo 3, the square sum $p^2+p+1$ has no root modulo $r$. Thus every copy of $r$ in $σ(t)$ comes from $C=σ(3221^E)σ(h^e)$. The residual balance makes $v_r(C)$ even for every such $r$ except 3221. In particular $σ(h^e)$ must contain exactly two copies of 11 and exactly $E-1$ copies of 3221. [Proof for all residue-two primes](../OddPerfect/FiveThirdsElevenJointSupply.lean)
+
+The two required valuations alone are locally compatible. For the prime $h=3489864759834680150915460285997666148476339$, $σ(h^4)$ contains exactly two factors of 11 and eleven factors of 3221. It also contains exactly one factor of 761. The residue of $h$ modulo $761^2$ is 567874. Every prime in that class has the same defect at exponent four. The 3221 component cannot add a factor of 761 at any even exponent, since its order modulo 761 is even. The parity requirement therefore excludes the whole class of quartic suppliers, for every allowed $E$. [Residue-class exclusion](../OddPerfect/FiveThirdsElevenJointSupply.lean)
+
+If $13∣E+1$, the prime $Q=σ(3221^{12})$ divides $t$. At exponent two its divisor sum forces 538357, whose square sum contains the forbidden prime 19. The even-exponent component at 538357 supplies no 11. At larger exponents $Q$ cannot supply both copies of 11, since doing so would force the forbidden prime 23. Either way there are at least two large exponents outside 3221. Combined with the earlier length exclusions this gives $E≥16$ whenever at most one prime outside 3221 has exponent at least four. [Length-thirteen theorem and exponent floor](../OddPerfect/FiveThirdsElevenLengthThirteen.lean) · [Published factor tree, rows 7314–7316](https://maths-people.anu.edu.au/brent/pd/rpb116p.pdf#page=112)
+
 ## Characteristics every candidate must satisfy
 
 Here $N$ is the hypothetical perfect number, $\omega(N)$ counts its **distinct** prime factors, and $\Omega(N)$ counts prime factors **with multiplicity**.
