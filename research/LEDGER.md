@@ -674,6 +674,10 @@ The 9,330-job default build passed. The full Lean audit checked 11,083 named the
 
 **Combined verification.** The merged library passed all 9,340 build jobs. The Lean audit checked 11,123 named theorems and the allowed axioms of 67,326 imported project declarations. All 138 registered claims passed, with zero hygiene violations and zero untracked imports. The variable-exponent reconstruction replay independently checked all 149 catalogue pairs.
 
+## Four prime fourth powers for every exponent at 61
+
+The ROOT reduction now excludes the entire exact 5, 3², 13² family with fewer than four distinct prime fourth powers. It includes all cases missing 131 or 21491. The full build and axiom audit passed for 11,172 named theorems and 67,833 project declarations. The open family can still have arbitrarily many high prime powers. [Registered result](CLAIMS.md) · [Proof and finite certificate](FIVE_THIRDS_MORDELL_RESEARCH.md#four-prime-fourth-powers-from-the-exact-components-at-5-3-and-13)
+
 ## The ordered-prime bound, published factors and the construction at length 233
 
 For positive $d$ with $3\sigma(d)=5d$, at most two prime divisors of $d$ one modulo three and at most eleven distinct prime divisors of $5d$, write $L=v_{61}(d)+1$. A rank-product and ordered height certificate, combined with fifteen three-output interval exclusions, reduce the prior 819 lengths to 417. Sixteen additional Ochem–Rao factors leave 401 in Lean. The smallest and largest entries are 233 and 11003. The published-factor exclusions apply at all support sizes in the two-residue family. At any prime length divisor above 61 a geometric-sum divisor must fail the sixtieth-power congruence modulo $61^2$. At 233 a Fermat test and a certificate excluding all proper powers force two distinct primes of order 233 into the cofactor. A repeated factor is possible. [Candidate proof](../OddPerfect/FiveThirdsPublishedLengthFactors.lean) · [Construction certificate](../OddPerfect/FiveThirdsResidual233Powers.lean) · [Literature comparison](FIVE_THIRDS_PRIOR_ART.md#additional-published-factors-at-61)

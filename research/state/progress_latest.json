@@ -1,13 +1,13 @@
 {
-  "timestamp": "2026-11-29T06:51:15Z",
+  "timestamp": "2026-11-29T07:06:17Z",
   "counts": {
-    "total_lean_modules": 1723,
-    "audited_reached_modules": 1189,
+    "total_lean_modules": 1729,
+    "audited_reached_modules": 1195,
     "unintegrated_modules": 534,
-    "root_direct_imports": 377,
-    "structural_modules": 757,
+    "root_direct_imports": 378,
+    "structural_modules": 763,
     "certificate_chunk_modules": 966,
-    "structural_share_pct": 43.9,
+    "structural_share_pct": 44.1,
     "distinct_mathlib_imports_in_structural": 150,
     "hygiene_violations": 0,
     "mathlib_declarations": 230753,
@@ -262,7 +262,7 @@
       "PAUSED": 2
     },
     "claims": {
-      "REDUCTION": 104,
+      "REDUCTION": 105,
       "REPLAY": 22,
       "CANDIDATE-NEW": 10,
       "LIBRARY": 7
