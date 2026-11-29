@@ -49,8 +49,11 @@ def check_forced_primes():
     assert SMALL_FACTOR < 10**17 < LARGE_FACTOR < SUPPLIER_BOUND
 
 
-def check_supports():
-    states = [0] * 5
+def check_four_remaining(lower, upper, reserved, max_free=4):
+    """Bound the product of zero to four sorted free components at this prefix."""
+    if not 0 <= max_free <= 4:
+        raise ValueError("The four-slot replay accepts between zero and four free components.")
+    states = [0] * (max_free+1)
 
     def visit(prefix, left, low, high):
         states[left] += 1
@@ -67,7 +70,7 @@ def check_supports():
         first = max(prefix[-1]+1 if prefix else 5, ceil(low / (TARGET-low)))
         last = floor(left*TARGET / (TARGET-high))
         for base in range(first+(5-first) % 6, last+1, 6):
-            if base == SMALL_FACTOR:
+            if base in reserved:
                 continue
             # This admits all eligible primes, plus some composites.
             if base not in WHEEL_PRIMES and gcd(base, WHEEL) != 1:
@@ -75,14 +78,16 @@ def check_supports():
             for lower, upper in component_intervals(base):
                 visit((*prefix, base), left-1, low*lower, high*upper)
 
-    # Every actual exponent at 61 is at least 190; every other exponent
-    # is at least four. The two omitted large components make the lower
-    # bound strict. The geometric limits make the fixed upper bound strict.
+    for left in range(max_free+1):
+        visit((), left, lower, upper)
+    return states
+
+
+def check_supports():
+    # The two omitted large factors make the lower bound strict.
     low = index(61, 190) * index(SMALL_FACTOR, 4)
     high = limit(61) * limit(SMALL_FACTOR) * limit(LARGE_FACTOR) * limit(SUPPLIER_BOUND)
-    for left in range(5):
-        visit((), left, low, high)
-    return states
+    return check_four_remaining(low, high, {SMALL_FACTOR})
 
 
 if __name__ == "__main__":
