@@ -1,4 +1,4 @@
-"""Replay the first divisor-sum step for each split of the three copies of 61."""
+"""Replay local supplier checks for exact exponents four and 52 at 61."""
 
 from fractions import Fraction
 from functools import cache
@@ -7,6 +7,11 @@ from math import gcd, isqrt, prod
 
 # Each entry (a, factors of p-1) certifies the order of a modulo p is p-1.
 LUCAS_CERTIFICATES = {
+    45889944354325354487: (5, (2, 7, 88001, 37247908184749)),
+    37247908184749: (2, (2, 2, 3, 3, 347, 2981740969)),
+    2981740969: (31, (2, 2, 2, 3, 3, 41413069)),
+    41413069: (6, (2, 2, 3, 3, 1150363)),
+    383737591: (12, (2, 3, 3, 5, 43, 229, 433)),
     11681692691969: (3, (2, 2, 2, 2, 2, 2, 2, 2, 2, 13, 1755062003)),
     1755062003: (2, (2, 877531001)),
     877531001: (3, (2, 2, 2, 5, 5, 5, 877531)),
@@ -75,13 +80,28 @@ def check_controls():
 def check_fifth_root_lifts():
     modulus = 61
     roots = [r for r in range(2, modulus) if pow(r, 5, modulus) == 1]
-    for _ in range(3):
+    for power in range(2, 12):
         next_modulus = modulus * 61
         roots = [r + k * modulus for r in roots for k in range(61)
                  if pow(r + k * modulus, 5, next_modulus) == 1]
         modulus = next_modulus
-    assert sorted(roots) == [5780052, 11381938, 12086072, 12289460]
-    print(f"Verified the four nontrivial fifth roots modulo {modulus}.")
+        if power == 4:
+            assert sorted(roots) == [5780052, 11381938, 12086072, 12289460]
+    assert len(roots) == 4
+    p = 45889944354325354487
+    compatible = sorted(n for r in roots for n in range(r, p + 1, modulus) if n % 6 == 5)
+    assert compatible == [p]
+    verify_prime(p)
+    component_sum = sum(p**i for i in range(5))
+    assert component_sum % modulus == 0 and component_sum % (61 * modulus) != 0
+    assert component_sum % 41 == 0 and component_sum % 41**2 != 0
+    assert p % 61 != 1 and pow(p, 5, 61) == 1
+    forbidden = 383737591
+    verify_prime(forbidden)
+    assert component_sum % forbidden == 0 and forbidden % 3 == 1 and forbidden not in (13, 61)
+    print(f"At exponent four, the least eligible prime base supplying at least eleven "
+          f"copies of 61 is {p}. Its component supplies exactly eleven and forces 41 "
+          f"and {forbidden}. The latter rules out this supplier on the two-residue-prime branch.")
 
 
 if __name__ == "__main__":
