@@ -3,7 +3,7 @@
   "branches": {
     "ROOT": {
       "description": "General odd perfect numbers. The exact-five, two-high restrictions apply only in their named profile.",
-      "variables": {"omega": "Distinct prime divisors of N", "E": "Exponent of three", "seeds": "Odd-multiplicity inert primes other than five in the supplier fifth block in the profile", "terminals": "Simple inert factors greater than five of the three-component sum absent from the supplier length in the profile"},
+      "variables": {"omega": "Distinct prime divisors of N", "E": "Exponent of three", "k": "Ordinary split-square primes in the exact-five two-high profile", "v": "Exponent of three in the high supplier length in the profile", "seeds": "Odd-multiplicity inert primes other than five in the supplier fifth block in the profile", "terminals": "Simple inert factors greater than five of the three-component sum absent from the supplier length in the profile"},
       "objective": "omega",
       "constraints": [],
       "profiles": {
@@ -12,6 +12,9 @@
           "source": "OddPerfect.FiveThirdsFixedExponentClosure and OddPerfect.FiveThirdsInertClosure",
           "constraints": [
             {"expr": "omega >= 161", "source": "five_thirds_two_high_fork_restrictions", "statement_checked": true, "kernel_audited": true},
+            {"expr": "E = 1 + k + v", "source": "FiveThirdsSupplierChain.three_exponent_split_identity", "statement_checked": true, "kernel_audited": true},
+            {"expr": "2*v <= k", "source": "FiveThirdsSupplierChain.twice_supplier_three_valuation_le_split", "statement_checked": true, "kernel_audited": true},
+            {"expr": "k >= 70", "source": "FiveThirdsSupplierChain.split_order_bounds", "statement_checked": true, "kernel_audited": true},
             {"expr": "E >= 106", "source": "five_thirds_three_exponent_ge_106", "statement_checked": true, "kernel_audited": true},
             {"expr": "4*omega <= 13*E", "source": "five_thirds_fixed_exponent_rank, clearing the floor for integer inputs", "statement_checked": true, "kernel_audited": true},
             {"expr": "seeds <= terminals", "source": "FiveThirdsSupplierChain.inert_seed_count", "statement_checked": true, "kernel_audited": true}
