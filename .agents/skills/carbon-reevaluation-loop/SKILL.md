@@ -22,6 +22,8 @@ If `OddPerfect.lean` imports untracked files, claims validation fails, more than
 
 ## Phase 1: Frontier review
 
+Use [the standing research prompt](../../../RESEARCH_GOAL.md) to compare an existence test with the best available exclusion at each round. Record the next test on both sides and the evidence for the chosen track.
+
 1. Read section 0 of `research/PROGRESS_DASHBOARD.md`, then [FLOOR_CEILING.md](../../../research/FLOOR_CEILING.md) and [NO_GO.md](../../../research/NO_GO.md).
 2. For each active node (at most 3), write one line naming its single missing ingredient: a ceiling, a cut of the count-LP ray, a descent step, or an arithmetic reuse bound.
 3. Run `python3 research/tools/count_lp.py --branch <id>` for every node that has count constraints. Record the current recession ray.
@@ -68,6 +70,8 @@ Only ideas with status `SURVIVES` are formalized. Pipeline: `neon-mathlib-scout`
 7. Commit and tag.
 
 ## Phase 6: Pivot check
+
+For construction, record the exact candidate reached, the checks it passed, and the next test that could certify or refute it. A verified counterexample to the search method also justifies a change of track. A finite search records outcomes only within its stated domain.
 
 - **Advancing** means one of:
   - a **partition** node changed status (`CLOSED` or `CONDITIONAL` on an explicit external-math prerequisite);
