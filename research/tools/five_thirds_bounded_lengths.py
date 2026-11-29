@@ -252,7 +252,15 @@ def main():
                         help='also check the four smallest free primes and the resulting height ceiling')
     parser.add_argument('--check-residuals', action='store_true',
                         help='also replay the additional published and residual factor tests')
+    parser.add_argument('--check-length-233', action='store_true',
+                        help='also run the length-233 cofactor support and exponent proof')
+    parser.add_argument('--check-length-359', action='store_true',
+                        help='also replay the residual factor and support proof at length 359')
     args = parser.parse_args()
+    if args.check_length_359 and not args.check_length_233:
+        parser.error('--check-length-359 follows --check-length-233.')
+    if args.check_length_233 and not args.check_residuals:
+        parser.error('--check-length-233 follows --check-residuals.')
     if args.check_residuals and not (args.check_three_outputs and args.check_four_small):
         parser.error('--check-residuals follows --check-three-outputs and --check-four-small.')
     if args.prime_bound < 2:
@@ -338,7 +346,20 @@ def main():
             print('First remaining lengths:', *keep[:10], 'Largest:', keep[-1])
 
     if args.check_residuals:
-        check_published_and_residuals(keep, outputs, args.prime_bound, is_prime)
+        keep = check_published_and_residuals(keep, outputs, args.prime_bound, is_prime)
+    if args.check_length_233:
+        from five_thirds_length233_exclusion import check_length_233_exclusion
+        check_length_233_exclusion(recertify_floor=True)
+        keep = [n for n in keep if n != 233]
+        print(f'{len(keep)} numerical candidates remain. First lengths: {keep[:6]}; '
+              f'last: {keep[-1] if keep else None}.')
+
+    if args.check_length_359:
+        from five_thirds_length359 import check_length_359_exclusion
+        check_length_359_exclusion()
+        keep = [n for n in keep if n != 359]
+        print(f'{len(keep)} numerical candidates remain after 359. First lengths: {keep[:6]}; '
+              f'last: {keep[-1] if keep else None}.')
 
 
 if __name__ == '__main__':
