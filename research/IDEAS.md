@@ -170,3 +170,12 @@ G4 floor/ceil: PASS — conditional `False` on all of Subcase A across `A_GT1` +
 Skeptic:       SURVIVES (separate-session pro review 2026-11-28: all Subcase A steps verified; strengthened Subcase B `d.Prime` to UNCONDITIONAL via `s ∣ q - 1` vs `s ∣ q + 1`; clarified unrestricted `I = ℓ₁ ℓ₂ t²` requires `PrimePowerFermatObstruction`, not `ExceptionalFermatObstruction`).
 Closure arg:   Conditionally closes the entire (q^d + 1)/2 = □ half of A_GT1 (prime and composite d) on PrimePowerFermatObstruction (Ivorra 2003 / Bennett–Skinner 2004), unconditionally forces d prime on Subcase B of I = ℓ₁ ℓ₂ t², and forces d prime on unrestricted I = ℓ₁ ℓ₂ t² under PrimePowerFermatObstruction.
 ```
+
+
+## Five-thirds cofactor with exactly nine distinct primes
+
+The finite target is to exclude $25\cdot10^9\le x<50\cdot10^9$ for the third-largest prime of the remaining cofactor. Its prime divisors are all $2\bmod3$. If a fourth listed prime has a length divisible by seven, remove every known possible output from its seventh cyclotomic value. In three lists the remaining integer exceeds the ceiling for $y$, is below the fifth power of the floor for $x$, and is $5\bmod9$. Its total prime multiplicity is exactly three. Cubes fail locally, leaving two products to compare with the full index equation. This forces a larger exponent in all three lists. The exact denominator gap and the integer search then exclude the whole interval.
+
+This argument uses prime factorization of the actual cofactor in the divisor-sum identity. The prime count fixes the last two possible bases after the prime $P$ has been excluded by size. The local cube test alone permits both mixed products. Their size and the exact index intervals supply the contradiction. A second integer-arithmetic implementation also checked the ranges for minima 41 and 47. The surviving minima, ceilings and replay commands are in the [five-thirds research report](FIVE_THIRDS_MORDELL_RESEARCH.md#the-25-billion-bound).
+
+For free primes beginning $29,251,5231$, the index bounds put the fourth prime in a set of 394 whenever $5\cdot10^9\le x<25\cdot10^9$. A prime-order check, primitive factors of the indicated cyclotomic values and the denominator gap exclude all six fixed components as suppliers of 13 or 61. Exactly one factor of 13 and three of 61 must then be supplied by the components at $x,y,P$. The proof and exact replay are in the same report.
