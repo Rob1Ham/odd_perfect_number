@@ -1,14 +1,14 @@
 {
-  "timestamp": "2026-11-29T03:53:31Z",
+  "timestamp": "2026-11-29T03:55:25Z",
   "counts": {
-    "total_lean_modules": 1528,
-    "audited_reached_modules": 998,
+    "total_lean_modules": 1608,
+    "audited_reached_modules": 1078,
     "unintegrated_modules": 530,
-    "root_direct_imports": 332,
-    "structural_modules": 562,
+    "root_direct_imports": 353,
+    "structural_modules": 642,
     "certificate_chunk_modules": 966,
-    "structural_share_pct": 36.8,
-    "distinct_mathlib_imports_in_structural": 143,
+    "structural_share_pct": 39.9,
+    "distinct_mathlib_imports_in_structural": 145,
     "hygiene_violations": 0
   },
   "hygiene_violations": [],
@@ -180,8 +180,35 @@
           "linear_euler_unique_q_source_and_bound",
           "universal_half_succ_index_gcd_square_parametrization",
           "linear_euler_unique_source_right_forcing",
-          "linear_euler_right_branch_structure"
-        ]
+          "linear_euler_right_branch_structure",
+          "two_prime_witness_iff_cofactor",
+          "joint_supplier_forces_two_targets",
+          "cofactor_exponents_mod_six",
+          "sixty_one_exponent_four_or_ge_fifty_two",
+          "tabulated_length_not_dvd",
+          "fifty_two_external_supply",
+          "joint_supplier_residue_one_multiplicity",
+          "residual_return_exponent_gap",
+          "residual_return_demand_fifty_one",
+          "residual_small_support_extremes",
+          "residual_prime_gt_ten_pow_thirty_one",
+          "five_thirds_fourth_card_ge_twelve",
+          "five_thirds_fourth_card_ge_thirteen_of_check",
+          "eight_prefix_regions",
+          "five_thirds_fourth_card_ge_fifteen_of_257",
+          "five_thirds_fourth_card_ge_fifteen_of_65537",
+          "eight_remaining_prefixes",
+          "five_thirds_fourth_card_ge_thirteen_of_forty_checks",
+          "twenty_nine_length_prime_divisor",
+          "five_thirds_twenty_nine_exponent_gap",
+          "twenty_nine_component_output_ge_227",
+          "five_thirds_fourth_card_ge_thirteen_of_29_length19",
+          "five_thirds_fourth_card_factors_ge_207_of_29_of_card_le_twelve",
+          "five_thirds_fourth_card_ge_fourteen_of_251_length29",
+          "five_thirds_fourth_251_exponent_ge_thirty_of_card_le_thirteen",
+          "five_thirds_fourth_card_ge_thirteen_of_remaining_checks"
+        ],
+        "restriction_5": "With Euler component 5 and exactly two primes one modulo three in N/5, the exponent at 61 is four or at least 52. All cofactor exponents are zero or four modulo six. At any exponent of 61, fourteen specific base and length-divisor combinations are excluded by tabulated prime factors. At exact 61^4, a cofactor with at most nine distinct primes must supply at least 51 copies of 21491 and contains a prime above 10^31. The exact-four branch requires at least twelve distinct primes in the original number, and at least fifteen if either 257 or 65537 occurs. At 29 the exponent is 18 or at least 96, and every prime dividing its divisor sum is at least 227, for any exponent of 61. At exact fourth power, a length multiple of 19 at 29 requires thirteen distinct primes, a length multiple of 29 at 251 requires fourteen, and 29 at twelve distinct primes requires 207 total factors with multiplicity. Four of the forty pair checks have kernel certificates, leaving 36 explicit checks for thirteen distinct primes. Larger prime supports and the higher-exponent branch remain open."
       },
       {
         "id": "A_GT1",
@@ -191,8 +218,15 @@
         "active": true,
         "description": "Euler exponent a > 1. Split by the odd-valuation primes of the Euler index I = \u03c3(m\u00b2)/q^a.",
         "lean": [
-          "high_euler_half_sum_not_square_of_prime_power_fermat"
+          "high_euler_half_sum_not_square_of_prime_power_fermat",
+          "OddPerfect.Euler293.no_length253",
+          "OddPerfect.Euler293.small_lengths_at_three",
+          "OddPerfect.Euler293Divisibility.exclusion_iff_all_prime_surplus",
+          "outside_293_supply_at_least_four",
+          "outside_three_supplier_of_seventeen",
+          "two_outside_primes_of_seventeen"
         ],
+        "restriction_293": "At 293^5, e=v_3(N) is 2, 6, or even e>6 with gcd(e+1,15)=1 and 253 not dividing e+1. The normalized divisor sum still requires a prime with excess multiplicity for every remaining multiplier. At exact 3\u00b2 with 53 present, at least four copies of 293 come from outside 53 and 86143. If 17 divides N, two distinct prime divisors are one modulo 17 outside {3,7,17,19,79,293,1093,86143} for every exponent at 3.",
         "missing": "Subcase A ((q^d+1)/2 = \u25a1, prime and composite d) isolated to the explicit external modular-forms prerequisite PrimePowerFermatObstruction (Ivorra 2003, Acta Arith. 108(4); Bennett\u2013Skinner 2004, Canad. J. Math. 56(1), Prop. 8.1 \u2014 absent from pinned Mathlib). Subcase B ((q^d+1)/2 \u2260 \u25a1) forces d.Prime unconditionally at |oddVal(I)| = 2, but prime-d Subcase B retains local witnesses (17, 13, 7) and (293, 5, 3) (NO_GO \u00a710).",
         "owner": "Carbon Strategist"
       }
@@ -203,13 +237,31 @@
       "PAUSED": 2
     },
     "claims": {
-      "REPLAY": 17,
+      "REDUCTION": 58,
+      "REPLAY": 21,
       "CANDIDATE-NEW": 10,
-      "LIBRARY": 6,
-      "REDUCTION": 9
+      "LIBRARY": 6
     },
     "claims_problems": [],
     "count_lp": {
+      "A1": {
+        "status": "unbounded",
+        "objective": "total",
+        "n_constraints": 1,
+        "ray": {
+          "class14": "1",
+          "total": "1"
+        }
+      },
+      "A_GT1": {
+        "status": "unbounded",
+        "objective": "outside",
+        "n_constraints": 1,
+        "ray": {
+          "outside": "1",
+          "demand": "1"
+        }
+      },
       "A1_SPF": {
         "status": "unbounded",
         "objective": "omega",

@@ -1,0 +1,9 @@
+import OddPerfect.Euler293Supplier
+
+open OddPerfect.Euler293
+
+#print axioms ordinary_supplier
+#print axioms no_candidate_of_avoiding_lengths
+#print axioms large_supplier_forces_two_primes
+#print axioms no_return_from_587_in_candidate
+#print axioms no_return_from_3517_at_three_squared

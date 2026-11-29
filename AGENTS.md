@@ -1,15 +1,16 @@
 # Carbon–Neon Research Architecture (`odd_perfect_number`)
 
-Use the [standing research prompt](RESEARCH_GOAL.md) to choose between constructing a witness to `OddPerfect.existsOddPerfect` and proving its negation. The existing exclusion program and the witness search share the pinned Lean `v4.36.0` and Mathlib (`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`) checkout.
+This repository investigates `OddPerfect.existsOddPerfect` (`∃ n : ℕ, Odd n ∧ Nat.Perfect n`) on pinned Lean `v4.36.0` and Mathlib (`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`). Follow the [active research goal](RESEARCH_GOAL.md) for both a nonexistence proof and a search for an explicit witness.
 
 ## 0. Research Premise (Calibrated Ambition)
 
 - **Goal.** A complete, axiom-pure resolution. No route to it is known in the literature. Treat the work as a research program, not an engineering backlog.
-- **Unit of progress.** For an exclusion, Lean derives `False` on a node of [research/BRANCH_MAP.md](research/BRANCH_MAP.md) or reduces it to a smaller named hypothesis. For construction, track which genuine candidate or family a test can recover, its outstanding exact checks, and the search domain it covers. An existence claim requires a Lean proof of the witness. Floors, residue classes, count inequalities and helper lemmas are means, never progress by themselves.
+- **Unit of progress.** On the proof side, a node of [research/BRANCH_MAP.md](research/BRANCH_MAP.md) changes status: Lean derives `False` on it, or makes it conditional on a smaller named hypothesis. On the construction side, give an exact witness for the target or use a checked example to refute a specified step and narrow the next round. Record the candidate or family, the covered domain and the exact checks still outstanding. Floors, residue classes, count inequalities and helper lemmas are means, never progress by themselves.
 - **Closure rule.** No proof task is dispatched without a one-line **closure argument**: how its result could close a node. Acceptable arguments are:
   - a floor meets a ceiling ([FLOOR_CEILING.md](research/FLOOR_CEILING.md));
   - a named family or direction is proved impossible under an arithmetic constraint, with the remaining cases stated (`research/tools/count_lp.py`);
-  - a direct contradiction.
+  - a direct contradiction;
+  - construction and exact verification of a witness for the stated target.
 
   Methods shown to be unable to finish are recorded in [research/NO_GO.md](research/NO_GO.md) and must not be repeated.
 - **Ideas before Lean.** New arguments start as informal proofs in [research/IDEAS.md](research/IDEAS.md). They pass the four gates in [research/GATES.md](research/GATES.md) (spoof, count-LP, local solvability, floor/ceiling) and a Skeptic review before any Neon prover is used.
