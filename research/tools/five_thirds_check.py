@@ -10,7 +10,7 @@ from hashlib import sha256
 from math import isqrt, prod
 from pathlib import Path
 
-from euler293_check import abundancy, prime_by_trial_division, sigma_power
+from five_thirds_arithmetic import abundancy, prime_by_trial_division, sigma_power
 
 
 # Conductor multiple -> (number of curves, largest minimal c4).

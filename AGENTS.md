@@ -5,7 +5,7 @@ This repository investigates `OddPerfect.existsOddPerfect` (`∃ n : ℕ, Odd n 
 ## 0. Research Premise (Calibrated Ambition)
 
 - **Goal.** A complete, axiom-pure resolution. No route to it is known in the literature. Treat the work as a research program, not an engineering backlog.
-- **Unit of progress.** On the proof side, a node of [research/BRANCH_MAP.md](research/BRANCH_MAP.md) changes status: Lean derives `False` on it, or makes it conditional on a smaller named hypothesis. On the construction side, give an exact witness for the target or use a checked example to refute a specified step and narrow the next round. Floors, residue classes, count inequalities and helper lemmas are means, never progress by themselves.
+- **Unit of progress.** On the proof side, a node of [research/BRANCH_MAP.md](research/BRANCH_MAP.md) changes status: Lean derives `False` on it, or makes it conditional on a smaller named hypothesis. On the construction side, give an exact witness for the target or use a checked example to refute a specified step and narrow the next round. Record the candidate or family, the covered domain and the exact checks still outstanding. Floors, residue classes, count inequalities and helper lemmas are means, never progress by themselves.
 - **Closure rule.** No proof task is dispatched without a one-line **closure argument**: how its result could close a node. Acceptable arguments are:
   - a floor meets a ceiling ([FLOOR_CEILING.md](research/FLOOR_CEILING.md));
   - a named family or direction is proved impossible under an arithmetic constraint, with the remaining cases stated (`research/tools/count_lp.py`);

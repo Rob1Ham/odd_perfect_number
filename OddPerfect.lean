@@ -346,3 +346,6 @@ public import OddPerfect.FiveThirdsTwentyNineMultiplicity
 public import OddPerfect.FiveThirdsTwentyNineOutputs
 public import OddPerfect.FiveThirds251
 public import OddPerfect.FiveThirdsRemainingChecks
+public import OddPerfect.FiveThirdsRecurringPrefix
+public import OddPerfect.FiveThirdsGapReduction
+public import OddPerfect.FiveThirdsQuarticReduction
