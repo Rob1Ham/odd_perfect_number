@@ -400,3 +400,5 @@ $$
 p\in\{23,29,47,53,59,71,83,89,101\}.
 $$
 These are necessary possibilities for the least cofactor prime outside 61. Whether any extends to a witness remains undecided. [Two-source replay](tools/five_thirds_twelve_least.py)
+
+**The endpoint 101.** If the least ordinary prime were 101, the same two-source test at 61 and 101 would require at least two primes above $10^8$. Write $A=H(61)H(101)$ and $D=10^8$. The ordered upper bounds give $A H(113)H(131)H(137)H(149)H(167)H(D)^2<65/61$. Thus if exactly two primes exceed $D$, the second least ordinary prime must be 107. The component sums at 101, 107 and either 61 or its forced replacement 21491 give three independent vectors, contradicting this case. If at least three primes exceed $D$, then $A H(107)H(113)H(131)H(137)H(D)^3<65/61$ already contradicts the index. The eight remaining possibilities for the least ordinary cofactor prime are therefore **23, 29, 47, 53, 59, 71, 83 and 89**. These exclusions cover every prime size and exponent in the stated two-residue, twelve-prime family. [Endpoint replay](tools/five_thirds_twelve_least.py)

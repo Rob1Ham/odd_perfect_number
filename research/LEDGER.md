@@ -794,6 +794,10 @@ With no prescribed ordinary prime, the two-source replay bounds the least prime 
 
 The root build and foundational audit accepted 11537 named theorems and 70594 declarations. All 185 registry entries passed the strict checks. Both the five-source and three-source arithmetic replays independently excluded the 544 pairs at 41 and 47 before the remaining companions were exhausted.
 
+The two-source upper bound on the least ordinary prime was independently reproduced with 64 additional character moduli. A further exact test removed 101. Two large primes force the second ordinary prime to equal 107, then the three forced components require three primes above $10^8$, incompatible with the limiting index. This leaves eight possibilities, from 23 to 89 with 41 excluded. [Endpoint argument and replay](FIVE_THIRDS_ABUNDANCY.md#the-least-ordinary-prime-without-prescribing-41)
+
+After merging the parallel exact-square interval results, the combined root build and audit accepted 11568 named theorems and checked 70702 project declarations. All 187 registry entries passed. The endpoint calculation was also independently checked with different character moduli and direct XOR tests.
+
 ## Uniform tail over every perfect number and a control on the existence side
 
 The all-perfect-number sieve and the exact-five construction comparison passed a full build and the audit of 11,580 named theorems and 70,744 declarations. The head cutoff precedes N in both the reciprocal and the abundancy theorems. Oddness, a restriction on the Euler prime, and a bound on exceptional components are unnecessary for these two estimates. The result supplies no concrete numerical cutoff. The existence-side controls satisfy each listed congruence and have strictly deficient abundancy. [Audit-backed results](CLAIMS.md)
