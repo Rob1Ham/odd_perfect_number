@@ -11,20 +11,21 @@ namespace OddPerfect
 open Finset
 
 /-- A bound on the product of all labels in a balance of adjacent integers.
-At each step all newly admitted labels are at most twice the number of labels
-times the product already admitted. The exponent doubles per label, including
+At each step all newly admitted labels are bounded by the larger coefficient
+times the number of labels times the product already admitted. The exponent doubles per label, including
 when more than one label enters at the same cutoff. -/
-theorem product_bound_above_prefix {ι : Type*} [DecidableEq ι]
-    (s : Finset ι) (label a b : ι → ℕ) {k : ℕ} (hk : s.card≤k) (hkpos : 0<k)
-    (hfull : s.prod a=2*s.prod b)
+theorem product_bound_above_prefix_ratio {ι : Type*} [DecidableEq ι]
+    (s : Finset ι) (label a b : ι → ℕ) {k u v M : ℕ} (hk : s.card≤k) (hkpos : 0<k)
+    (hu : u ≤ M) (hv : v ≤ M) (hM : 0 < M)
+    (hfull : u*s.prod a=v*s.prod b)
     (hp : ∀ i ∈ s, 1<label i ∧
       (a i=label i ∧ b i=label i-1 ∨ a i=label i-1 ∧ b i=label i))
     (gap : ∀ t : ℕ, (∃ i ∈ s, t<label i) →
-      (s.filter (fun i => label i≤t)).prod a ≠ 2*(s.filter (fun i => label i≤t)).prod b) :
-    ∀ t : ℕ, (2*k)*s.prod label ≤
-      ((2*k)*(s.filter (fun i => label i≤t)).prod label)^(2^(s.filter (fun i => t<label i)).card) := by
-  let C := 2*k
-  have cpos : 0<C := by dsimp [C]; omega
+      u*(s.filter (fun i => label i≤t)).prod a ≠ v*(s.filter (fun i => label i≤t)).prod b) :
+    ∀ t : ℕ, (M*k)*s.prod label ≤
+      ((M*k)*(s.filter (fun i => label i≤t)).prod label)^(2^(s.filter (fun i => t<label i)).card) := by
+  let C := M*k
+  have cpos : 0<C := Nat.mul_pos hM hkpos
   let left (t : ℕ) := s.filter (fun i => label i≤t)
   let rest (t : ℕ) := s.filter (fun i => t<label i)
   have split (t : ℕ) (f : ι→ℕ) : (left t).prod f*(rest t).prod f=s.prod f := by
@@ -38,8 +39,8 @@ theorem product_bound_above_prefix {ι : Type*} [DecidableEq ι]
       by_cases hem : (rest t).Nonempty
       · obtain ⟨j,hj⟩ := hem
         have ne := gap t ⟨j,(mem_filter.mp hj).1,(mem_filter.mp hj).2⟩
-        have eq : (left t).prod a*(rest t).prod a=(2*(left t).prod b)*(rest t).prod b := by
-          rw [split,mul_assoc,split,hfull]
+        have eq : (u*(left t).prod a)*(rest t).prod a=(v*(left t).prod b)*(rest t).prod b := by
+          rw [mul_assoc,mul_assoc,split,split,hfull]
         obtain ⟨i,hi,hsmall⟩ := exists_small_label_of_balance (rest t) label a b ne eq
           (fun i hi => hp i (mem_filter.mp hi).1)
         have htt := (mem_filter.mp hi).2
@@ -50,7 +51,8 @@ theorem product_bound_above_prefix {ι : Type*} [DecidableEq ι]
             (fun j hj => hf j (mem_filter.mp hj).1)
         have ha := hab a (fun j hj => by rcases hp j hj with ⟨_,h|h⟩ <;> omega)
         have hb := hab b (fun j hj => by rcases hp j hj with ⟨_,h|h⟩ <;> omega)
-        have hm : max ((left t).prod a) (2*(left t).prod b)≤2*P := max_le (by omega) (by omega)
+        have hm : max (u*(left t).prod a) (v*(left t).prod b) ≤ M*P :=
+          max_le (Nat.mul_le_mul hu ha) (Nat.mul_le_mul hv hb)
         have hcard : (rest t).card≤k := (card_le_card (filter_subset _ _)).trans hk
         have hcap : t'≤C*P := hsmall.trans ((Nat.mul_le_mul hcard hm).trans_eq (by dsimp [C]; ring))
         have sub : left t ⊆ left t' := fun j hj => mem_filter.mpr
@@ -88,6 +90,20 @@ theorem product_bound_above_prefix {ι : Type*} [DecidableEq ι]
         have nz : n=0 := by simpa only [rempty,card_empty] using hn.symm
         simp [all,nz]
   exact fun t => main _ t rfl
+
+/-- The perfect-number specialization of the scaled prefix bound. -/
+theorem product_bound_above_prefix {ι : Type*} [DecidableEq ι]
+    (s : Finset ι) (label a b : ι → ℕ) {k : ℕ} (hk : s.card≤k) (hkpos : 0<k)
+    (hfull : s.prod a=2*s.prod b)
+    (hp : ∀ i ∈ s, 1<label i ∧
+      (a i=label i ∧ b i=label i-1 ∨ a i=label i-1 ∧ b i=label i))
+    (gap : ∀ t : ℕ, (∃ i ∈ s, t<label i) →
+      (s.filter (fun i => label i≤t)).prod a ≠ 2*(s.filter (fun i => label i≤t)).prod b) :
+    ∀ t : ℕ, (2*k)*s.prod label ≤
+      ((2*k)*(s.filter (fun i => label i≤t)).prod label)^(2^(s.filter (fun i => t<label i)).card) := by
+  simpa only [one_mul] using product_bound_above_prefix_ratio s label a b
+    (u := 1) (v := 2) (M := 2) hk hkpos (by decide) (by decide) (by decide)
+    (by simpa only [one_mul] using hfull) hp (by simpa only [one_mul] using gap)
 
 /-- Starting with the empty numerical prefix gives a bound in the
 cardinality alone. -/

@@ -97,14 +97,14 @@ private theorem exceptional_floor {v p : ℕ} (hv : 0 < v) (h : 61 * sigma 1 v =
         (actual_output hv h hp he (q := 29) (by decide) (by decide) (by decide))
 
 set_option maxHeartbeats 800000 in
-private theorem interval_input {v : ℕ} (hv : 0 < v) (h : 61 * sigma 1 v = 65*v)
+private theorem interval_input {v C : ℕ} (cutoff : 1 < C) (hv : 0 < v) (h : 61 * sigma 1 v = 65*v)
     (S G : Finset ℕ) (e : ℕ → ℕ) (fixed : S ⊆ v.primeFactors)
     (lower : ∀ p ∈ S, e p ≤ v.factorization p) (gs : G ⊆ v.primeFactors \ S)
-    (large : ∀ p ∈ G, K < p) (three : G.card = 3) (small : v.primeFactors.card ≤ 8) :
+    (large : ∀ p ∈ G, C < p) (three : G.card = 3) (small : v.primeFactors.card ≤ 8) :
     ∃ xs : List ℕ, xs.Pairwise (· < ·) ∧ xs.length + S.card ≤ 5 ∧
       (∀ p ∈ xs, p ∈ v.primeFactors \ S) ∧
       (∏ p ∈ S, I p (e p)) * (xs.map (fun p => I p (v.factorization p))).prod ≤ (65/61 : ℚ) ∧
-      (65/61 : ℚ) ≤ S.prod H * H K ^ 3 * (xs.map (fun p => I p (v.factorization p))).prod := by
+      (65/61 : ℚ) ≤ S.prod H * H C ^ 3 * (xs.map (fun p => I p (v.factorization p))).prod := by
   let R := (v.primeFactors \ S) \ G
   let f := fun p => I p (v.factorization p)
   have subset := sdiff_subset (s := v.primeFactors) (t := S)
@@ -116,9 +116,9 @@ private theorem interval_input {v : ℕ} (hv : 0 < v) (h : 61 * sigma 1 v = 65*v
     have gt := (Nat.prime_of_mem_primeFactors hp).one_lt
     simpa [f, I, H, primeAbundancyLimit, Nat.cast_sub gt.le] using (componentAbundancy_lt_limit gt _).le
   have fixedUpper : S.prod f ≤ S.prod H := prod_le_prod₀ (fun p _ => fn p) (fun p hp => ceil (fixed hp))
-  have largeUpper : G.prod f ≤ H K ^ 3 := calc
-    _ ≤ ∏ _p ∈ G, H K := prod_le_prod₀ (fun p _ => fn p) (fun p hp =>
-      (ceil (gsub hp)).trans (primeAbundancyLimit_antitone (by decide) (large p hp).le))
+  have largeUpper : G.prod f ≤ H C ^ 3 := calc
+    _ ≤ ∏ _p ∈ G, H C := prod_le_prod₀ (fun p _ => fn p) (fun p hp =>
+      (ceil (gsub hp)).trans (primeAbundancyLimit_antitone cutoff (large p hp).le))
     _ = _ := by simp [three]
   have full : (65/61 : ℚ) = v.primeFactors.prod f := exact_product hv h
   have outer : (v.primeFactors \ S).prod f * S.prod f = v.primeFactors.prod f := prod_sdiff fixed
@@ -145,7 +145,7 @@ private theorem interval_input {v : ℕ} (hv : 0 < v) (h : 61 * sigma 1 v = 65*v
     have b := mul_le_mul_of_nonneg_right a (nonneg R)
     have swap (r g s : ℚ) : r*g*s = s*g*r := by ring
     exact eqn.le.trans ((swap _ _ _).le.trans
-      (b.trans (congrArg (S.prod H * H K ^ 3 * ·) perm).ge))
+      (b.trans (congrArg (S.prod H * H C ^ 3 * ·) perm).ge))
 
 private theorem basic_residues {v p : ℕ} (hv : 0 < v) (h : 61 * sigma 1 v = 65*v)
     (hs : ∀ q ∈ v.primeFactors, q%3=1 → q=61) (hp : p ∈ v.primeFactors) (ne : p ≠ 61) :
@@ -197,7 +197,7 @@ theorem forty_one_at_most_two_large_primes {v : ℕ} (hv : 0 < v)
       intro p hp
       simp only [S,mem_insert,mem_singleton] at hp
       rcases hp with rfl | rfl | rfl <;> decide
-    obtain ⟨xs,sort,len,free,lo,hi⟩ := interval_input hv h S G (fun _ => 4) fixed
+    obtain ⟨xs,sort,len,free,lo,hi⟩ := interval_input (C := K) (by decide) hv h S G (fun _ => 4) fixed
       (fun p hp => four_le hv h hs (fixed hp)) (gs S tiny) (fun _ hp => large hp) three small
     rw [show S.card = 3 by decide] at len
     rw [show S = {61,41,579281} by rfl, triple_product] at lo hi
@@ -225,7 +225,7 @@ theorem forty_one_at_most_two_large_primes {v : ℕ} (hv : 0 < v)
       rcases hp with rfl | rfl
       · exact h106
       · exact six
-    obtain ⟨xs,sort,len,free,lo,hi⟩ := interval_input hv h S G e fixed low
+    obtain ⟨xs,sort,len,free,lo,hi⟩ := interval_input (C := K) (by decide) hv h S G e fixed low
       (gs S tiny) (fun _ hp => large hp) three small
     rw [show S.card = 2 by decide] at len
     rw [show S = {61,41} by rfl, pair_product] at lo hi
