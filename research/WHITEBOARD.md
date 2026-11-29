@@ -60,3 +60,7 @@ On the Euler-component 5 branch, the next kernel target is the remaining ordered
 Shift from testing residues modulo 61 alone to testing all prime factors of each proposed supplier's divisor sum. For the next eligible prime, check whether the forbidden factor persists or another one is forced. A component whose outputs all satisfy the residue restriction would direct the next round toward interactions among suppliers. The 36 finite certificates in the exact-four case provide an alternative with a known completion criterion. [Remaining checks](../OddPerfect/FiveThirdsRemainingChecks.lean) · [Autonomous research prompt](../RESEARCH_GOAL.md)
 
 For the ordered five-thirds prefix, the rational-gap and first quartic exclusions leave 180 of the original 394 fourth primes. The next test is to certify the remaining quartic rows. The [research report](FIVE_THIRDS_MORDELL_RESEARCH.md#the-largest-exponent-in-the-recurring-prefix) records the exact branch conditions and the status of each step.
+
+### Constructive five-thirds search
+
+The denominator of the remaining index forces the next prime of any genuine witness. Retain all possible positive even exponents within an explicit size budget. The out-of-order prime control and direct-divisor-sum comparisons pass. The next proof target is that the executable search returns every witness under its stated bound. The next branch to test has exact components $3^4$ and $11^4$. [Constructive research record](FIVE_THIRDS_MORDELL_RESEARCH.md#constructing-a-witness-one-prime-power-at-a-time)

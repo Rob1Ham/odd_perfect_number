@@ -22,6 +22,12 @@ I(m^2)=\frac{2q^\alpha}{\sigma(q^\alpha)}.
 $$
 At $\alpha=1$ the target is $2q/(q+1)$. Taking $q=5$ gives $10/6=5/3$. A proof excluding *every* target, with these hypotheses, would settle global nonexistence. [Holdener, 2006](https://doi.org/10.2307/27642978) · [Stanton–Holdener, Theorem 1.1](https://cs.uwaterloo.ca/journals/JIS/VOL10/Holdener/holdener7.pdf)
 
+## Constructing a witness one prime power at a time
+
+Suppose a positive five-thirds witness is $d=st$, where $s$ contains the full prime powers selected so far and $\gcd(s,t)=1$. Reduce $5s/(3\sigma(s))$ to $a/b$. Multiplicativity gives $a/b=\sigma(t)/t$. When $t>1$ this ratio is strictly between one and two. Thus $b>1$, and $b\mid t$ because $a$ and $b$ are coprime. The least prime dividing $b$ is a forced next choice. Moving its actual prime power from $t$ to $s$ decreases $t$ and preserves the balance. The process reaches ratio one exactly when it exhausts a genuine witness. Chen and Luo use the same prime selection by comparing valuations. [Formal step and terminal criterion](../OddPerfect/FiveThirdsWitnessStep.lean) · [Chen and Luo, proof of Lemma 3](https://doi.org/10.1017/S0004972711002462) · [Stanton and Holdener, Property 2.2](https://cs.uwaterloo.ca/journals/JIS/VOL10/Holdener/holdener7.pdf#page=3)
+
+The search branches over the possible even exponents. For a positive control, the square $2379^2=5{,}659{,}641$ has divisor sum $8{,}999{,}757$ and index $97/61$. The search selects $61^2$, then $3^2$, then $13^2$. Requiring the bases to increase would miss it. The command `python3 research/tools/five_thirds_witness_search.py --index 97/61 --root-limit 9999 --compare` also sums divisors independently for every odd square root up to 9,999. The two methods agreed on all 4,916 attained indices strictly between one and two in that domain. This checks the implementation on known outcomes. Deciding the unrestricted five-thirds question still requires an actual witness or a proof covering all sizes. [Reproducible test](tools/five_thirds_witness_search.py)
+
 ## Characteristics every candidate must satisfy
 
 Here $N$ is the hypothetical perfect number, $\omega(N)$ counts its **distinct** prime factors, and $\Omega(N)$ counts prime factors **with multiplicity**.

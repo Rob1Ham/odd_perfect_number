@@ -533,3 +533,11 @@ The full build passed on 9,062 targets. The audit checked 10,369 named theorems 
 **Classification.** REDUCTION. Mathematical priority remains undetermined.
 
 **Audit.** The full build and axiom audit passed for 10,309 named theorems and 63,407 project declarations. The headline result uses only `propext`, `Classical.choice`, and `Quot.sound`.
+
+## A constructive five-thirds step and a tighter quartic interval, 28 November 2026
+
+**Branch impact.** Every genuine five-thirds witness with a nontrivial coprime complement has a forced next prime. Selecting its true exponent gives a strictly smaller complement, and residual index one yields an odd perfect number. The sharper quartic interval also has a direct soundness proof. A row still needs verified coefficients, a verified threshold, and a complete certificate before exclusion. [Constructive step](../OddPerfect/FiveThirdsWitnessStep.lean) · [Quartic soundness](../OddPerfect/FiveThirdsQuarticTightRow.lean)
+
+**Review and decision.** The least denominator prime can decrease between steps. Searching in increasing prime order loses the known test square $2379^2$. The integer search reproduced every one of the 4,916 attained target indices between one and two among odd squares with roots up to 9,999. The next constructive test is formal completeness at any finite bound. On the exclusion side, finish the certificate checks for the outstanding fourth primes. [Search and control](FIVE_THIRDS_MORDELL_RESEARCH.md#constructing-a-witness-one-prime-power-at-a-time)
+
+**Classification and audit.** The prime selection specializes Chen and Luo’s published method. The full project build passed, and the audit checked 10,323 named theorems and 63,466 project declarations with the three permitted axioms. [Chen and Luo, proof of Lemma 3](https://doi.org/10.1017/S0004972711002462)
