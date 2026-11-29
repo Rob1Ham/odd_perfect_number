@@ -1,14 +1,14 @@
 {
-  "timestamp": "2026-11-29T09:22:09Z",
+  "timestamp": "2026-11-29T09:42:39Z",
   "counts": {
-    "total_lean_modules": 1794,
-    "audited_reached_modules": 1254,
-    "unintegrated_modules": 540,
+    "total_lean_modules": 1806,
+    "audited_reached_modules": 1271,
+    "unintegrated_modules": 535,
     "root_direct_imports": 389,
-    "structural_modules": 828,
+    "structural_modules": 840,
     "certificate_chunk_modules": 966,
-    "structural_share_pct": 46.2,
-    "distinct_mathlib_imports_in_structural": 156,
+    "structural_share_pct": 46.5,
+    "distinct_mathlib_imports_in_structural": 159,
     "hygiene_violations": 0,
     "mathlib_declarations": 230753,
     "project_structural_declarations": 4991,
@@ -180,6 +180,8 @@
         "missing": "r\u2080 \u2223 m_L eliminated unconditionally (IDEAS #9), and Branch R1 (r\u2080 \u2223 g_R) restricted to r\u2080 \u2261 1 mod 4, non-Fermat 4\u2113 \u2223 q \u2212 1, A < r\u2080^(v_{r\u2080}(I)), k_R \u2264 2b, and b = 1 \u21d2 k_R = 1 (IDEAS #11). All 7 remaining local (R1/R2)\u00d7(g_L, g_R) regimes retain abundancy < 2 witnesses (Round 2 pivot budget exhausted for local/valuation attacks).",
         "owner": "Carbon Strategist",
         "lean": [
+          "OddPerfect.FiveThirds.TwelveCapped.five_thirds_thirteen_of_four_fixed_primes",
+          "OddPerfect.FiveThirds.CharacterRank.exists_nonempty_square_subproduct",
           "OddPerfect.FiveThirds.TwelveDisjoint.five_thirds_one_of_three_least_prime_indices_gt_101",
           "linear_euler_unique_q_source_and_bound",
           "universal_half_succ_index_gcd_square_parametrization",
@@ -236,7 +238,7 @@
           "five_thirds_fourth_251_exponent_ge_thirty_of_card_le_thirteen",
           "five_thirds_fourth_card_ge_thirteen_of_remaining_checks"
         ],
-        "restriction_5": "With Euler component 5 and exactly two primes one modulo three in N/5, the exponent at 61 is four, 52, or at least 106. At most eleven distinct prime divisors of the original number force the exponent plus one at 61 to be a prime in an explicit Lean list of 347 from 233 to 10733 after the supplier-height, residual interval and forbidden-factor checks. The full arithmetic replay excludes every length in this eleven-prime two-residue slice. Its terminal checks still await Lean integration. At twelve primes an exact arithmetic replay excludes joint divisibility by 41, 47 and 2063. With 41 and 47 present, the cofactor also contains 61, two further primes in one of 544 pairs, and four primes above 100000000 in the external arithmetic replay. The exponent is four modulo six. Length multiples of 107 are excluded. At most three cofactor primes exceed 600000000 and at most two exceed 10^17, including an order-five supplier p above 10^32 with 61^18 dividing p^5\u22121. All cofactor exponents are zero or four modulo six. At any exponent of 61, fourteen specific base and length-divisor combinations are excluded by tabulated prime factors. At exact 61^4, a cofactor with at most nine distinct primes must supply at least 51 copies of 21491 and contains a prime above 10^31. The exact-four branch requires at least twelve distinct primes in the original number, and at least fifteen if either 257 or 65537 occurs. At 29 the exponent is 18 or at least 96, and every prime dividing its divisor sum is at least 227, for any exponent of 61. At exact fourth power, a length multiple of 19 at 29 requires thirteen distinct primes, a length multiple of 29 at 251 requires fourteen, and 29 at twelve distinct primes requires 207 total factors with multiplicity. Four of the forty pair checks have kernel certificates, leaving 36 explicit checks for thirteen distinct primes. Larger prime supports and the higher-exponent branch remain open."
+        "restriction_5": "With Euler component 5 and exactly two primes one modulo three in N/5, the exponent at 61 is four, 52, or at least 106. At most eleven distinct prime divisors of the original number force the exponent plus one at 61 to be a prime in an explicit Lean list of 347 from 233 to 10733 after the supplier-height, residual interval and forbidden-factor checks. The full arithmetic replay excludes every length in this eleven-prime two-residue slice. Its terminal checks still await Lean integration. At twelve primes an exact external arithmetic replay excludes joint divisibility by 41 and 47. Every one of the 544 pairs fails the five-source character test. With 41 alone prescribed, the least cofactor prime outside 41 and 61 is one of 53, 59, 71, 83 or 89 in the arithmetic replay. The exponent is four modulo six. Length multiples of 107 are excluded. At most three cofactor primes exceed 600000000 and at most two exceed 10^17, including an order-five supplier p above 10^32 with 61^18 dividing p^5\u22121. All cofactor exponents are zero or four modulo six. At any exponent of 61, fourteen specific base and length-divisor combinations are excluded by tabulated prime factors. At exact 61^4, a cofactor with at most nine distinct primes must supply at least 51 copies of 21491 and contains a prime above 10^31. The exact-four branch requires at least twelve distinct primes in the original number, and at least fifteen if either 257 or 65537 occurs. At 29 the exponent is 18 or at least 96, and every prime dividing its divisor sum is at least 227, for any exponent of 61. At exact fourth power, a length multiple of 19 at 29 requires thirteen distinct primes, a length multiple of 29 at 251 requires fourteen, and 29 at twelve distinct primes requires 207 total factors with multiplicity. Four of the forty pair checks have kernel certificates, leaving 36 explicit checks for thirteen distinct primes. Larger prime supports and the higher-exponent branch remain open."
       },
       {
         "id": "A_GT1",
@@ -265,10 +267,10 @@
       "PAUSED": 2
     },
     "claims": {
-      "REDUCTION": 131,
+      "REDUCTION": 132,
+      "LIBRARY": 11,
       "REPLAY": 23,
-      "CANDIDATE-NEW": 10,
-      "LIBRARY": 10
+      "CANDIDATE-NEW": 10
     },
     "claims_problems": [],
     "count_lp": {
@@ -320,7 +322,7 @@
   "unintegrated_tracks": [
     {
       "track": "Other Unintegrated Modules",
-      "total_modules": 29,
+      "total_modules": 24,
       "top_level_modules": [
         "OddPerfect.ExceptionalBlockCoprimeFactorizationAndTargetRouting",
         "OddPerfect.ExceptionalEuler42And486FactorDrop",
@@ -331,12 +333,7 @@
         "OddPerfect.FiveThirdsFortySevenEightyThree",
         "OddPerfect.FiveThirdsFortySevenFiftyNine",
         "OddPerfect.FiveThirdsFortySevenWindowData",
-        "OddPerfect.FiveThirdsTwelveCappedArithmetic",
-        "OddPerfect.FiveThirdsTwelveCappedChecks",
-        "OddPerfect.FiveThirdsTwelveCappedCoprime",
-        "OddPerfect.FiveThirdsTwelveCappedProducts",
-        "OddPerfect.FiveThirdsTwelveCappedRows",
-        "OddPerfect.FiveThirdsTwelveFixedExclusion",
+        "OddPerfect.FiveThirdsQuadraticCharacters",
         "OddPerfect.GlobalTier2WaveRObstruction",
         "OddPerfect.GlobalTier2WaveSObstruction",
         "OddPerfect.KummerBinomialAndCentralChooseObstruction",
@@ -349,10 +346,10 @@
         "OddPerfect.SixthPowerFreeSharpenedPureCollisionCaps",
         "OddPerfect.SixthPowerFreeTargetReuseObstruction"
       ],
-      "fresh_olean": 15,
+      "fresh_olean": 12,
       "stale_olean": 0,
-      "unbuilt": 14,
-      "ready_pct": 51.7
+      "unbuilt": 12,
+      "ready_pct": 50.0
     },
     {
       "track": "HarmonicRange (background \u2014 Cohen\u2013Sorli odd harmonic exclusion)",
@@ -482,7 +479,7 @@
   "recommendations": [
     "[ACTIVE A1] Missing ingredient: r\u2080 \u2223 m_L eliminated unconditionally (IDEAS #9), and Branch R1 (r\u2080 \u2223 g_R) restricted to r\u2080 \u2261 1 mod 4, non-Fermat 4\u2113 \u2223 q \u2212 1, A < r\u2080^(v_{r\u2080}(I)), k_R \u2264 2b, and b = 1 \u21d2 k_R = 1 (IDEAS #11). All 7 remaining local (R1/R2)\u00d7(g_L, g_R) regimes retain abundancy < 2 witnesses (Round 2 pivot budget exhausted for local/valuation attacks).",
     "[ACTIVE A_GT1] Missing ingredient: Subcase A ((q^d+1)/2 = \u25a1, prime and composite d) isolated to the explicit external modular-forms prerequisite PrimePowerFermatObstruction (Ivorra 2003, Acta Arith. 108(4); Bennett\u2013Skinner 2004, Canad. J. Math. 56(1), Prop. 8.1 \u2014 absent from pinned Mathlib). Subcase B ((q^d+1)/2 \u2260 \u25a1) forces d.Prime unconditionally at |oddVal(I)| = 2, but prime-d Subcase B retains local witnesses (17, 13, 7) and (293, 5, 3) (NO_GO \u00a710).",
-    "[LIABILITY] 540 unintegrated modules. Harvest only those on an active branch's critical path; archive the rest.",
+    "[LIABILITY] 535 unintegrated modules. Harvest only those on an active branch's critical path; archive the rest.",
     "Policy: harvesting, floor-raising and count tightening are not progress unless they change BRANCH_MAP, FLOOR_CEILING or the count-LP status (see NO_GO.md)."
   ]
 }
