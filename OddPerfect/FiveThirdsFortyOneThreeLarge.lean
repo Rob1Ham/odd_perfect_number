@@ -2,6 +2,8 @@ module
 
 public import OddPerfect.FiveThirdsMordell
 public import OddPerfect.FiveThirdsFortyOneThreeLargeIntervals
+public import OddPerfect.FiveThirdsLength107
+public import OddPerfect.FiveThirdsEighteenCopyControl
 import all OddPerfect.FiveThirdsFiftyTwo
 import OddPerfect.TothAbundancy
 import Mathlib.Data.Finset.Sort
@@ -232,5 +234,39 @@ theorem forty_one_at_most_two_large_primes {v : ℕ} (hv : 0 < v)
     obtain ⟨mem,away⟩ := mem_sdiff.mp (free p hp)
     obtain ⟨h6,h5,h4⟩ := basic_residues hv h hs mem (fun eq => away (by simp [S,eq]))
     exact ⟨h6,h5,h4,exceptional_floor hv h hs h61 h41 mem⟩
+
+/-- At a multiple of 107 in the length at 61, the named eighteen-copy
+supplier cannot have length divisible by five. Its required outputs would
+put 41 alongside three distinct primes larger than 10^18. -/
+theorem eighteen_copy_supplier_excluded_at_length_107 {v : ℕ} (hv : 0 < v)
+    (h : 61 * sigma 1 v = 65*v) (hs : ∀ q ∈ v.primeFactors, q%3=1 → q=61)
+    (small : v.primeFactors.card ≤ 8) (len : 107 ∣ v.factorization 61+1)
+    (hp : eighteenCopySupplier ∈ v.primeFactors) : ¬5 ∣ v.factorization eighteenCopySupplier+1 := by
+  intro five
+  obtain ⟨prime,targetPrime,_,_,_,_,_,_,value⟩ := checked_eighteen_copy_component
+  have block := (IndexComponent.sigma_dvd_of_length_dvd (e := 4) prime five).trans
+    (component_divides hv hp)
+  rw [value, mul_assoc] at block
+  have both := (dvd_mul_left (41*eighteenCopyTarget) (61^18)).trans block
+  have div := (show Nat.Coprime (41*eighteenCopyTarget) 65 by decide).dvd_of_dvd_mul_left
+    (h ▸ dvd_mul_of_dvd_right both 61)
+  have h41 := Nat.mem_primeFactors.mpr
+    ⟨(by decide : Nat.Prime 41), (dvd_mul_right 41 eighteenCopyTarget).trans div, hv.ne'⟩
+  have target := Nat.mem_primeFactors.mpr
+    ⟨targetPrime, (dvd_mul_left eighteenCopyTarget 41).trans div, hv.ne'⟩
+  have output := length_one_hundred_seven_forces_prime hv h len
+  have sub : ({eighteenCopySupplier,eighteenCopyTarget,length107Output} : Finset ℕ) ⊆
+      v.primeFactors.filter (fun q => 10^18 < q) := by
+    intro q member
+    simp only [mem_insert,mem_singleton] at member
+    rcases member with rfl | rfl | rfl
+    · exact mem_filter.mpr ⟨hp,by decide⟩
+    · exact mem_filter.mpr ⟨target,by decide⟩
+    · exact mem_filter.mpr ⟨output,by decide⟩
+  have lower := card_le_card sub
+  have three : ({eighteenCopySupplier,eighteenCopyTarget,length107Output} : Finset ℕ).card = 3 := by decide
+  have exp := Nat.le_of_dvd (Nat.succ_pos _) len
+  have upper := forty_one_at_most_two_large_primes hv h hs (by omega) small h41
+  omega
 
 end OddPerfect.FiveThirds

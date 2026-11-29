@@ -1,14 +1,14 @@
 {
-  "timestamp": "2026-11-29T04:50:06Z",
+  "timestamp": "2026-11-29T04:56:19Z",
   "counts": {
-    "total_lean_modules": 1655,
-    "audited_reached_modules": 1121,
+    "total_lean_modules": 1660,
+    "audited_reached_modules": 1126,
     "unintegrated_modules": 534,
-    "root_direct_imports": 365,
-    "structural_modules": 689,
+    "root_direct_imports": 367,
+    "structural_modules": 694,
     "certificate_chunk_modules": 966,
-    "structural_share_pct": 41.6,
-    "distinct_mathlib_imports_in_structural": 145,
+    "structural_share_pct": 41.8,
+    "distinct_mathlib_imports_in_structural": 147,
     "hygiene_violations": 0,
     "mathlib_declarations": 230753,
     "project_structural_declarations": 4991,
@@ -45,7 +45,7 @@
         "kind": "slice",
         "status": "OPEN",
         "active": false,
-        "missing": "Determine whether any positive t has 3221\u03c3(t)=3267t. A prime one modulo three must have exponent at least four. If 3 divides the length at 3221, two distinct primes outside 3221 must have exponents at least four. If 11 divides that length, two named primes have exponents at least six and ten. The 13-divisible class also requires two large exponents. With a single large exponent outside 3221, the exponent at 3221 is at least 16 and each prime two modulo three other than 3221 has even total valuation in the two selected divisor sums. Existence remains open.",
+        "missing": "Determine whether any positive t has 3221\u03c3(t)=3267t. A prime one modulo three must have exponent at least four. If 3 divides the length at 3221, two distinct primes outside 3221 must have exponents at least four. If 11 divides that length, two named primes have exponents at least six and ten. The 13-divisible class also requires two large exponents. With a single large exponent outside 3221, the exponent at 3221 is at least 16 and each prime two modulo three other than 3221 has even total valuation in the two selected divisor sums. The 17-divisible class requires four primes outside 3221 with exponents at least four, including one to exponent at least ten. A single such prime outside 3221 requires the exponent on 3221 to be at least 18. Existence remains open.",
         "hypothesis": null
       },
       {
@@ -193,6 +193,7 @@
           "length_one_hundred_seven_two_targets",
           "checked_eighteen_copy_component",
           "forty_one_at_most_two_large_primes",
+          "eighteen_copy_supplier_excluded_at_length_107",
           "twenty_three_four_o_one_third_prime_gt",
           "joint_supplier_forces_two_targets",
           "cofactor_exponents_mod_six",
@@ -249,7 +250,7 @@
       "PAUSED": 2
     },
     "claims": {
-      "REDUCTION": 75,
+      "REDUCTION": 80,
       "REPLAY": 21,
       "CANDIDATE-NEW": 10,
       "LIBRARY": 7

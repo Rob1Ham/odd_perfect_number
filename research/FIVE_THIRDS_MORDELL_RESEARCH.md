@@ -54,6 +54,10 @@ The two required valuations alone are locally compatible. For the prime $h=34898
 
 If $13∣E+1$, the prime $Q=σ(3221^{12})$ divides $t$. At exponent two its divisor sum forces 538357, whose square sum contains the forbidden prime 19. The even-exponent component at 538357 supplies no 11. At larger exponents $Q$ cannot supply both copies of 11, since doing so would force the forbidden prime 23. Either way there are at least two large exponents outside 3221. Combined with the earlier length exclusions this gives $E≥16$ whenever at most one prime outside 3221 has exponent at least four. [Length-thirteen theorem and exponent floor](../OddPerfect/FiveThirdsElevenLengthThirteen.lean) · [Published factor tree, rows 7314–7316](https://maths-people.anu.edu.au/brent/pd/rpb116p.pdf#page=112)
 
+If $17∣E+1$, **at least four distinct primes outside 3221 have exponent at least four**. The sixteen-power sum at 3221 forces 12547, 22951667 and $B=326287239190608569903995432621749250292597$. The square sums at the three bases contain the forbidden primes 19, 7 and 7. Exponents four, six and eight at $B$ would also force a forbidden prime, so $v_B(t)≥10$. The first two bases have order ten modulo 11, and the third cannot supply 11 without forcing 31. A different prime must supply 11. In particular one large exponent outside 3221 now requires $E≥18$. [Proof and cardinality exclusion](../OddPerfect/FiveThirdsElevenLengthSeventeen.lean) · [Prior factorization, row 7320](https://maths-people.anu.edu.au/brent/pd/rpb116p.pdf#page=112)
+
+Once $E$, $h$ and $v_h(t)$ are fixed in the single-large family, the specified part of the candidate perfect number is $S=5·3^4·11^4·3221^E·h^{v_h(t)}$. A decision for that $S$ checks all coprime products of distinct prime squares that could remain. It applies for any $S>1$ and requires no bound on the size of the perfect number. [Fixed-part construction and known finiteness results](SQUARE_COMPLETIONS.md)
+
 ## Characteristics every candidate must satisfy
 
 Here $N$ is the hypothetical perfect number, $\omega(N)$ counts its **distinct** prime factors, and $\Omega(N)$ counts prime factors **with multiplicity**.
