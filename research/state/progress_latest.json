@@ -1,20 +1,20 @@
 {
-  "timestamp": "2026-11-29T03:36:18Z",
+  "timestamp": "2026-11-29T03:53:31Z",
   "counts": {
-    "total_lean_modules": 1525,
-    "audited_reached_modules": 995,
+    "total_lean_modules": 1528,
+    "audited_reached_modules": 998,
     "unintegrated_modules": 530,
-    "root_direct_imports": 330,
-    "structural_modules": 559,
+    "root_direct_imports": 332,
+    "structural_modules": 562,
     "certificate_chunk_modules": 966,
-    "structural_share_pct": 36.7,
+    "structural_share_pct": 36.8,
     "distinct_mathlib_imports_in_structural": 143,
     "hygiene_violations": 0
   },
   "hygiene_violations": [],
   "research_frontier": {
     "branch_status": {
-      "OPEN": 9,
+      "OPEN": 10,
       "CLOSED": 4,
       "CONDITIONAL": 2
     },
@@ -24,7 +24,7 @@
       "CONDITIONAL": 1
     },
     "slice_status": {
-      "OPEN": 3,
+      "OPEN": 4,
       "CLOSED": 3,
       "CONDITIONAL": 1
     },
@@ -35,6 +35,14 @@
         "status": "OPEN",
         "active": false,
         "missing": "FROZEN at Round 2 pivot checkpoint: IDEAS #7 and multi-degree cyclotomic count-LPs killed (NO_GO \u00a78); S = 0 powerful-m non-cardinality mechanisms killed (NO_GO \u00a712).",
+        "hypothesis": null
+      },
+      {
+        "id": "FIVE_THIRDS_ELEVEN_FOURTHS",
+        "kind": "slice",
+        "status": "OPEN",
+        "active": false,
+        "missing": "Determine whether any positive t has 3221\u03c3(t)=3267t. The residual requires a prime distinct from 3221 supplying 11 with exponent at least four.",
         "hypothesis": null
       },
       {
@@ -195,10 +203,10 @@
       "PAUSED": 2
     },
     "claims": {
-      "REPLAY": 16,
+      "REPLAY": 17,
       "CANDIDATE-NEW": 10,
       "LIBRARY": 6,
-      "REDUCTION": 7
+      "REDUCTION": 9
     },
     "claims_problems": [],
     "count_lp": {

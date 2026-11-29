@@ -465,3 +465,11 @@ Each round appends:
 **Review and decision.** The least denominator prime can decrease between steps. Searching in increasing prime order loses the known test square $2379^2$. The integer search reproduced every one of the 4,916 attained target indices between one and two among odd squares with roots up to 9,999. The next constructive test is formal completeness at any finite bound. On the exclusion side, finish the certificate checks for the outstanding fourth primes. [Search and control](FIVE_THIRDS_MORDELL_RESEARCH.md#constructing-a-witness-one-prime-power-at-a-time)
 
 **Classification and audit.** The prime selection specializes Chen and Luo’s published method. The full project build passed, and the audit checked 10,323 named theorems and 63,466 project declarations with the three permitted axioms. [Chen and Luo, proof of Lemma 3](https://doi.org/10.1017/S0004972711002462)
+
+## Bounded construction and the exact fourth powers at 3 and 11, 28 November 2026
+
+**Branch impact.** The executable finite search returns each individual five-thirds witness within its supplied bound. For the exact $3^4,11^4$ components, a positive residual witness of index $3267/3221$ is sufficient for construction. The supplier theorem rules out every residual factorization with all exponents outside 3221 equal to two. The other exponent patterns remain open. [Bounded implementation](../OddPerfect/FiveThirdsBoundedWitness.lean) · [Exact fourth powers](FIVE_THIRDS_MORDELL_RESEARCH.md#a-second-constructive-target-with-exact-components)
+
+**Review and decision.** Testing the prime-square sum modulo 11 gives no roots. The 3221 component also cannot supply 11 at any permitted length. A separate kernel calculation confirms that 269 to the fourth power can supply both factors of 11 without any other small prime in its divisor sum. Pursue the simultaneous demands for 3 and 11 before narrowing this family further. The general count model was not used.
+
+**Classification and audit.** REPLAY for the finite search method and REDUCTION for the residual branch. The full build passed and the audit checked 10,335 named theorems and 63,528 project declarations using the three permitted axioms.
