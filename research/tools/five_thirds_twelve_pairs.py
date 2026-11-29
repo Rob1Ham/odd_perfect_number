@@ -9,7 +9,7 @@ from argparse import ArgumentParser
 from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
 from fractions import Fraction
-from math import prod
+from math import log2, prod
 from pathlib import Path
 from subprocess import run
 from tempfile import TemporaryDirectory
@@ -35,15 +35,21 @@ def index(p, exponent=4):
 
 
 def component_cap(height, p):
-    """First L with 18*p^(2L) > height; every true length is at most L."""
-    left, right = 0, height.bit_length()
-    while right - left > 1:
-        middle = (left + right) // 2
-        if 18 * fmpz(p)**(2 * middle) > height:
-            right = middle
-        else:
-            left = middle
-    return right
+    """First positive L with 18*p^(2L) > height, with cap zero at height zero."""
+    if not height:
+        return 0
+    # This estimate saves raising p to unnecessarily large powers. The
+    # adjacent integer comparisons below establish the returned cap exactly.
+    cap = max(1, int((height.bit_length() - 1 - log2(18)) / (2 * log2(int(p)))) + 1)
+    square = fmpz(p)**2
+    power = 18 * square**cap
+    while power <= height:
+        power *= square
+        cap += 1
+    while cap > 1 and power > height * square:
+        power //= square
+        cap -= 1
+    return cap
 
 
 def write_group(path, rows):
