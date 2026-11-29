@@ -437,3 +437,23 @@ Each round appends:
 - `linear_euler_right_branch_structure` (`A1`): `CANDIDATE-NEW` (Claim 1 `r₀ ≡ 1 mod 4` is `REPLAY` of classical QR / `OddPerfect/Reciprocity.lean::not_dvd_sigma_even_of_dvd_succ`; Claims 2–5 `NO-PRIOR-FOUND`).
 - `high_euler_half_sum_not_square_of_prime_power_fermat` (`A_GT1`): `REDUCTION` (conditional replay of Hirakawa *Indag. Math.* (N.S.) 35(2) 2024 pp. 282–287, Bennett–Skinner *Canad. J. Math.* 56(1) 2004 Prop. 8.1, Ivorra *Acta Arith.* 108(4) 2003 pp. 327–338 Thm. 2(b); elementary composite-`d` witness strengthens Gallardo *Integers* 22 2022 Prop. 4).
 - `two_odd_valuations_nonsquare_half_sum_forces_prime_half_length` (`IQ_MULTI`): `REDUCTION` (unconditional `d.Prime` on Subcase B; Gallardo *Integers* 22 2022 Prop. 5 flagged for direct PDF verification before any novelty claim).
+
+## Five-thirds recurring prime support, 28 November 2026
+
+**Branch impact.** The ordered nine-prime family with the free prefix $29,251,5231$ and $5\cdot10^9\le x<25\cdot10^9$ now has a single possible exponent at its largest prime. The theorem starts with perfectness and the stated prime support, residues and ordering. It derives the range for $u$, a strict bound on $y$, the exponent 34 and the exclusion of the largest component as a supplier of 13. All 394 fourth-prime choices remain open as complete branches in Lean. [Headline theorem](CLAIMS.md) · [Proof and remaining target](FIVE_THIRDS_MORDELL_RESEARCH.md#the-largest-exponent-in-the-recurring-prefix)
+
+**Gate record.** The argument uses primality, the residual divisor-sum identity and actual multiplicative orders at distinct primes. The local tests include a composite counterexample to the unrestricted 251-adic bound. The proof compares the required multiplicities against a finite number of eligible targets. An independent exact-arithmetic replay agreed on the 2,019 integer comparisons and on the proposed 394 exclusions under the replay’s listed inputs. The full interval exclusion still needs a Lean proof.
+
+**Classification.** REDUCTION. Cohen gives the earlier cofactor ratio. Priority of the stated exponent and interval consequences is undetermined. [Prior-art review](FIVE_THIRDS_PRIOR_ART.md#the-recurring-nine-prime-support)
+
+**Audit.** `lake build` and `lake lean research/Audit.lean` completed successfully. The audit checked 10,265 named theorems and the axiom dependencies of all 62,293 project declarations. The headline theorem uses only `propext`, `Classical.choice` and `Quot.sound`.
+
+## Five-thirds fourth-prime exclusions, 28 November 2026
+
+**Branch impact.** Under the recurring nine-prime support and interval hypotheses, 213 fourth-prime choices give an index-gap contradiction and one more gives a quartic contradiction. Every surviving choice has exponent four at the third-largest prime. The ROOT partition remains open. [Headline result](CLAIMS.md) · [Derivation and the remaining quartic target](FIVE_THIRDS_MORDELL_RESEARCH.md#the-remaining-fourth-primes)
+
+**Gate record.** The proof uses primality and actual factorization of the residual integer, which exclude composite spoof factors. The ROOT count model supplies no certificate for these rows. The ordered-index bounds, certified prime divisors, and the parity and modulo-three restrictions give the strict contradiction. The independent exact replay checked both short exponents for all 394 primes. The first complete quartic witness excludes 5,794,133. A further whole-row exclusion requires a passing exhaustive certificate.
+
+**Classification.** REDUCTION. Mathematical priority remains undetermined.
+
+**Audit.** The full build and axiom audit passed for 10,309 named theorems and 63,407 project declarations. The headline result uses only `propext`, `Classical.choice`, and `Quot.sound`.
