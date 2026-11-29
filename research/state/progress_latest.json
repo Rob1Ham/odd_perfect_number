@@ -1,17 +1,17 @@
 {
-  "timestamp": "2026-11-29T07:37:19Z",
+  "timestamp": "2026-11-29T07:55:59Z",
   "counts": {
-    "total_lean_modules": 1733,
-    "audited_reached_modules": 1208,
-    "unintegrated_modules": 525,
-    "root_direct_imports": 380,
-    "structural_modules": 767,
+    "total_lean_modules": 1756,
+    "audited_reached_modules": 1222,
+    "unintegrated_modules": 534,
+    "root_direct_imports": 381,
+    "structural_modules": 790,
     "certificate_chunk_modules": 966,
-    "structural_share_pct": 44.3,
+    "structural_share_pct": 45.0,
     "distinct_mathlib_imports_in_structural": 150,
     "hygiene_violations": 0,
     "mathlib_declarations": 230753,
-    "project_structural_declarations": 5229,
+    "project_structural_declarations": 4991,
     "project_certificate_declarations": 41648
   },
   "hygiene_violations": [],
@@ -233,7 +233,7 @@
           "five_thirds_fourth_251_exponent_ge_thirty_of_card_le_thirteen",
           "five_thirds_fourth_card_ge_thirteen_of_remaining_checks"
         ],
-        "restriction_5": "With Euler component 5 and exactly two primes one modulo three in N/5, the exponent at 61 is four, 52, or at least 106. At most eleven distinct prime divisors of the original number force the exponent plus one at 61 to be a prime in an explicit list of 401 from 233 to 11003 after the height, interval and published-factor checks. The exponent is four modulo six. Length multiples of 107 are excluded. At most two cofactor primes exceed 10^17, including an order-five supplier p above 10^32 with 61^18 dividing p^5\u22121. All cofactor exponents are zero or four modulo six. At any exponent of 61, fourteen specific base and length-divisor combinations are excluded by tabulated prime factors. At exact 61^4, a cofactor with at most nine distinct primes must supply at least 51 copies of 21491 and contains a prime above 10^31. The exact-four branch requires at least twelve distinct primes in the original number, and at least fifteen if either 257 or 65537 occurs. At 29 the exponent is 18 or at least 96, and every prime dividing its divisor sum is at least 227, for any exponent of 61. At exact fourth power, a length multiple of 19 at 29 requires thirteen distinct primes, a length multiple of 29 at 251 requires fourteen, and 29 at twelve distinct primes requires 207 total factors with multiplicity. Four of the forty pair checks have kernel certificates, leaving 36 explicit checks for thirteen distinct primes. Larger prime supports and the higher-exponent branch remain open."
+        "restriction_5": "With Euler component 5 and exactly two primes one modulo three in N/5, the exponent at 61 is four, 52, or at least 106. At most eleven distinct prime divisors of the original number force the exponent plus one at 61 to be a prime in an explicit list of 357 from 233 to 11003 after the height, residual interval and forbidden-factor checks. The exponent is four modulo six. Length multiples of 107 are excluded. At most three cofactor primes exceed 600000000 and at most two exceed 10^17, including an order-five supplier p above 10^32 with 61^18 dividing p^5\u22121. All cofactor exponents are zero or four modulo six. At any exponent of 61, fourteen specific base and length-divisor combinations are excluded by tabulated prime factors. At exact 61^4, a cofactor with at most nine distinct primes must supply at least 51 copies of 21491 and contains a prime above 10^31. The exact-four branch requires at least twelve distinct primes in the original number, and at least fifteen if either 257 or 65537 occurs. At 29 the exponent is 18 or at least 96, and every prime dividing its divisor sum is at least 227, for any exponent of 61. At exact fourth power, a length multiple of 19 at 29 requires thirteen distinct primes, a length multiple of 29 at 251 requires fourteen, and 29 at twelve distinct primes requires 207 total factors with multiplicity. Four of the forty pair checks have kernel certificates, leaving 36 explicit checks for thirteen distinct primes. Larger prime supports and the higher-exponent branch remain open."
       },
       {
         "id": "A_GT1",
@@ -262,7 +262,7 @@
       "PAUSED": 2
     },
     "claims": {
-      "REDUCTION": 110,
+      "REDUCTION": 113,
       "REPLAY": 22,
       "CANDIDATE-NEW": 10,
       "LIBRARY": 8
@@ -309,11 +309,17 @@
   "unintegrated_tracks": [
     {
       "track": "Other Unintegrated Modules",
-      "total_modules": 14,
+      "total_modules": 23,
       "top_level_modules": [
         "OddPerfect.ExceptionalBlockCoprimeFactorizationAndTargetRouting",
         "OddPerfect.ExceptionalEuler42And486FactorDrop",
         "OddPerfect.ExceptionalThreeFree24dAndFourthPowerForcing",
+        "OddPerfect.FiveThirdsEightFortyOneThirdRange",
+        "OddPerfect.FiveThirdsEightFortyOneWindowData",
+        "OddPerfect.FiveThirdsEightFortySeven",
+        "OddPerfect.FiveThirdsFortySevenEightyThree",
+        "OddPerfect.FiveThirdsFortySevenFiftyNine",
+        "OddPerfect.FiveThirdsFortySevenWindowData",
         "OddPerfect.GlobalTier2WaveRObstruction",
         "OddPerfect.GlobalTier2WaveSObstruction",
         "OddPerfect.KummerBinomialAndCentralChooseObstruction",
@@ -326,19 +332,21 @@
         "OddPerfect.SixthPowerFreeSharpenedPureCollisionCaps",
         "OddPerfect.SixthPowerFreeTargetReuseObstruction"
       ],
-      "fresh_olean": 0,
-      "stale_olean": 11,
-      "unbuilt": 3,
-      "ready_pct": 0.0
+      "fresh_olean": 11,
+      "stale_olean": 0,
+      "unbuilt": 12,
+      "ready_pct": 47.8
     },
     {
-      "track": "DeficientFour & \u03c9(N) \u2265 6 (background \u2014 Yang\u2013Togb\u00e9 / Gradshtein)",
-      "total_modules": 27,
-      "top_level_modules": [],
-      "fresh_olean": 0,
-      "stale_olean": 0,
-      "unbuilt": 27,
-      "ready_pct": 0.0
+      "track": "HarmonicRange (background \u2014 Cohen\u2013Sorli odd harmonic exclusion)",
+      "total_modules": 317,
+      "top_level_modules": [
+        "OddPerfect.HarmonicTauSmooth"
+      ],
+      "fresh_olean": 66,
+      "stale_olean": 12,
+      "unbuilt": 239,
+      "ready_pct": 20.8
     },
     {
       "track": "CountBound47 (background \u2014 \u03a9(N) \u2265 47)",
@@ -349,20 +357,18 @@
         "OddPerfect.CountBound47",
         "OddPerfect.CountChain45"
       ],
-      "fresh_olean": 0,
-      "stale_olean": 9,
+      "fresh_olean": 7,
+      "stale_olean": 2,
       "unbuilt": 158,
-      "ready_pct": 0.0
+      "ready_pct": 4.2
     },
     {
-      "track": "HarmonicRange (background \u2014 Cohen\u2013Sorli odd harmonic exclusion)",
-      "total_modules": 317,
-      "top_level_modules": [
-        "OddPerfect.HarmonicTauSmooth"
-      ],
+      "track": "DeficientFour & \u03c9(N) \u2265 6 (background \u2014 Yang\u2013Togb\u00e9 / Gradshtein)",
+      "total_modules": 27,
+      "top_level_modules": [],
       "fresh_olean": 0,
-      "stale_olean": 78,
-      "unbuilt": 239,
+      "stale_olean": 0,
+      "unbuilt": 27,
       "ready_pct": 0.0
     }
   ],
@@ -459,7 +465,7 @@
   "recommendations": [
     "[ACTIVE A1] Missing ingredient: r\u2080 \u2223 m_L eliminated unconditionally (IDEAS #9), and Branch R1 (r\u2080 \u2223 g_R) restricted to r\u2080 \u2261 1 mod 4, non-Fermat 4\u2113 \u2223 q \u2212 1, A < r\u2080^(v_{r\u2080}(I)), k_R \u2264 2b, and b = 1 \u21d2 k_R = 1 (IDEAS #11). All 7 remaining local (R1/R2)\u00d7(g_L, g_R) regimes retain abundancy < 2 witnesses (Round 2 pivot budget exhausted for local/valuation attacks).",
     "[ACTIVE A_GT1] Missing ingredient: Subcase A ((q^d+1)/2 = \u25a1, prime and composite d) isolated to the explicit external modular-forms prerequisite PrimePowerFermatObstruction (Ivorra 2003, Acta Arith. 108(4); Bennett\u2013Skinner 2004, Canad. J. Math. 56(1), Prop. 8.1 \u2014 absent from pinned Mathlib). Subcase B ((q^d+1)/2 \u2260 \u25a1) forces d.Prime unconditionally at |oddVal(I)| = 2, but prime-d Subcase B retains local witnesses (17, 13, 7) and (293, 5, 3) (NO_GO \u00a710).",
-    "[LIABILITY] 525 unintegrated modules. Harvest only those on an active branch's critical path; archive the rest.",
+    "[LIABILITY] 534 unintegrated modules. Harvest only those on an active branch's critical path; archive the rest.",
     "Policy: harvesting, floor-raising and count tightening are not progress unless they change BRANCH_MAP, FLOOR_CEILING or the count-LP status (see NO_GO.md)."
   ]
 }

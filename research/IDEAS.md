@@ -1,5 +1,13 @@
 # Current proof ideas
 
+### Can the remaining factors of the geometric sum exclude a length?
+
+In the eleven-prime, two-residue case let the prime length at 61 be $n$ and put $G=(61^n-1)/60$. If $G=abR$ and $R^5$ differs from one modulo $61^3$, some actual prime divisor of $R$ fails the same congruence. It belongs to the cofactor and differs from its mandatory eighteenth-lift supplier. A finite product over the progression one modulo $2n$ can certify that this divisor exceeds a cutoff greater than both named primes. Five distinct cofactor primes are then compulsory, including 61. Check the product intervals for the zero through three remaining prime positions. With only one named factor, test at 443 whether two further outputs must differ from the supplier and whether the divisor sum at 23 can fit any surviving support. Apply this to other one-factor rows only when their hypotheses pass independently.
+
+The spoof test retains the actual multiplicities of every residual prime. Both unrestricted count programs have rays. The local test admits every fifth-root supplier, including one dividing the geometric sum. The size test uses the certified cofactor support cap and integer bounds for each free exponent. A residual prime coinciding with a named prime, an untested lift, or a surviving exact factorization invalidates the corresponding exclusion. [Published factor data](https://www.lirmm.fr/~ochem/opn/)
+
+Four arbitrary cofactor primes above one billion each have index below $10^9/(10^9-1)$. Reserve those four primes and 61, leaving at most three other bases. Splitting the exponent at 61 into its exact small cases and one unbounded tail excludes all three-slot intervals in the rational replay. A support at the lower trial cutoff of 500 million survives the interval relaxation. If an input length already requires two large outputs different from the supplier, this bound would restrict every other prime divisor of its geometric sum to those three large primes or to the small bases covered by a complete prime scan. [Interval checker](tools/five_thirds_length191.py)
+
 ### How much room remains for the prime outputs at 61?
 
 In the eleven-prime branch with at most two primes one modulo three, reserve 61 and its large fifth-root supplier. In the case of eight cofactor primes, the product of the first four of the six other primes can be bounded by enclosing their abundancy contributions. Feed these four primes into the ordered height argument. Independently, a length forcing three named primes below the supplier leaves at most three unrestricted positions. Test both arguments against the 819 certified prime lengths.
