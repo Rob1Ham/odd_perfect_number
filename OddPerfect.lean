@@ -326,7 +326,7 @@ public import OddPerfect.FiveThirdsLength53Count
 public import OddPerfect.FiveThirdsSmallNonsupplier
 public import OddPerfect.FiveThirdsFortyOneThreeLarge
 public import OddPerfect.FiveThirdsLength107
-public import OddPerfect.FiveThirdsLengthsThrough185
+public import OddPerfect.FiveThirdsBoundedExponent
 public import OddPerfect.FiveThirdsEighteenCopyControl
 public import OddPerfect.FiveThirdsTwentyThreePair
 public import OddPerfect.FiveThirdsThreeAdicSupport
@@ -367,4 +367,10 @@ public import OddPerfect.FiveThirdsElevenJointSupply
 public import OddPerfect.FiveThirdsElevenLengthThirteen
 public import OddPerfect.FiveThirdsElevenLengthSeventeen
 public import OddPerfect.PerfectSquareCanonical
+public import OddPerfect.PerfectSquareInert
+public import OddPerfect.FiveThirdsDirectSquareCompletion
+public import OddPerfect.FiveThirdsSixtyOneFourLarge
+public import OddPerfect.FiveThirdsSixtyOneFourthLengthThree
+public import OddPerfect.PerfectSquareMissingInert
+public import OddPerfect.FiveThirdsQuarticNonsquare
 public import OddPerfect.FiveThirdsQuarticClosure

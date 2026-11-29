@@ -629,3 +629,23 @@ For a positive $5/3$ witness with at most two primes one modulo three and at mos
 An independent replay reconstructed the modular subgroups and checked all three cubic-root minima. A search for completions at the next length, 191, checked 230,834 exact interval states and found none. This second calculation is available as Python. The general existence question, larger supports and the other Euler components remain open. [Root replay](tools/five_thirds_length107_orders.py) · [Length-191 candidates](tools/five_thirds_length191.py)
 
 The default Lean build passed. The full audit checked 10,962 named theorems and the axioms of 66,407 project declarations. The claim registry passed all 122 entries.
+
+## Direct square-tail reconstruction and four forced prime fourth powers
+
+**Branch impact.** For any three-free odd perfect candidate, its canonical part determines its square cofactor and that cofactor's divisor sum immediately. All canonical inputs through $10^{150}$ are excluded simultaneously in this branch. At the separate $3^4,11^4$ node, the uniform nonsquare obstruction yields a complete list of surviving lifts at 101 under the single-quartic hypothesis. In the exact $5,3^2,13^2$ branch, the direct reconstruction after moving $13^2$ eliminates all canonical inputs through $10^{149}$, and allows arbitrarily many further higher exponents. When $61^4$ is exact, at least three further primes outside the prefix must occur to exponent four or above, so the families with zero, one or two such primes are excluded without a support or residue-count hypothesis. In the general search, one unknown odd prime power of base two modulo three can be recovered from a finite list even when all square components are unknown. The existence question remains open.
+
+**Gate record and classification.** The proofs use prime-power divisor sums, exact valuations, gcd reduction and the existing numerical bound. The spoof with $S=241$ satisfies the square denominator condition and fails the reverse equation. The empty tail and the even control 28 prevent two unjustified restrictions. The finite quartic catalog was independently replayed at both moduli. The full audit passed for 10,969 named theorems and 66,191 project declarations. The registered statements are REDUCTIONS. [Numerical controls and prior literature](SQUARE_COMPLETIONS.md#when-the-completed-number-is-coprime-to-three) · [Branch proof](../OddPerfect/FiveThirdsQuarticNonsquare.lean)
+
+## Five prime fourth powers when three divides the length at 21491
+
+**Branch impact.** The exact $5,3^2,13^2,61^4$ branch with exactly three additional high exponents must have $3∤v_{21491}(N)+1$. The proof handles both $v_{21491}(N)=2$ and arbitrarily large exponents in the excluded class. The source of the extra 21491 must either be new or send one of the primes 7 and 43 into another higher component.
+
+**Verification.** Classification is REDUCTION. The full audit covered 10,971 named theorems and 66,219 declarations. All headline dependencies are among the three permitted axioms. [Lean proof](../OddPerfect/FiveThirdsSixtyOneFourthLengthThree.lean)
+
+## Tightening the exponent ceiling and integrating the constructive branch
+
+With at most two prime divisors of $d$ one modulo three and at most eleven primes dividing $5d$, the exponent at 61 in a positive $5/3$ witness lies between 190 and 21532 inclusive, and is four modulo six. Keeping the two bounded bases in the height calculation and counting the bases above $10^{17}$ remove every exponent above 21532. The merged constructive work also recovers the square tail from its specified part and strengthens the separate exact-fourth-power branch at 61. [Exponent theorem](../OddPerfect/FiveThirdsBoundedExponent.lean) · [Fixed-part proofs](SQUARE_COMPLETIONS.md)
+
+At the sharper endpoint the modular sieve leaves 1,416 lengths. Checking every base-61 archive row, the separate length-191 exclusion, and the published factors at lengths 7 and 43 leaves 1,192. The smallest surviving length in this numerical calculation is 233. The general five-thirds and odd perfect questions remain open. [Counts and factor hypotheses](FIVE_THIRDS_ABUNDANCY.md#the-number-of-distinct-primes) · [Archive replay](tools/five_thirds_bounded_lengths.py)
+
+The combined default build passed all 9,284 jobs. The audit covered 11,007 named theorems and checked the axioms of 66,591 project declarations. All 132 registered claims passed. The strict check found zero hygiene violations and zero untracked imports. The constructive replay checked both five-thirds decisions on 942 eligible canonical parts through 20,001.
