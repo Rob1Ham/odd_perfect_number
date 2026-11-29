@@ -352,3 +352,5 @@ public import OddPerfect.FiveThirdsGapReduction
 public import OddPerfect.FiveThirdsQuarticReduction
 public import OddPerfect.FiveThirdsQuarticTightRow
 public import OddPerfect.FiveThirdsWitnessStep
+public import OddPerfect.FiveThirdsBoundedWitness
+public import OddPerfect.FiveThirdsElevenSupplier

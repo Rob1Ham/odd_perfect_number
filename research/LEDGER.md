@@ -552,3 +552,11 @@ The full build passed on 9,062 targets. The audit checked 10,369 named theorems 
 **Literature and classification.** REDUCTION. The exact cofactor index is rooted in Cohen. The excluded factors at lengths 13, 59 and 71 are published. Cohen–Williams already applied the length-13 factor to an odd-perfect case. The length-59 proof reuses a prime certificate from the earlier size-bounded factor tree. Priority for the conditional combination remains undetermined. [Prior-art comparison](FIVE_THIRDS_PRIOR_ART.md#exponent-lengths-divisible-by-53-at-61)
 
 **Audit.** After integrating the committed Mordell work through `8aafb6b`, the public build passed 9,148 Lake jobs. The audit checked 10,481 named theorems and the axiom dependencies of all 64,790 imported project declarations. Only `propext`, `Classical.choice` and `Quot.sound` were permitted. All 97 registered claims passed validation, and the strict check recorded zero proof-hygiene violations and zero untracked imports.
+
+## Bounded construction and the exact fourth powers at 3 and 11, 28 November 2026
+
+**Branch impact.** The executable finite search returns each individual five-thirds witness within its supplied bound. For the exact $3^4,11^4$ components, a positive residual witness of index $3267/3221$ is sufficient for construction. The supplier theorem rules out every residual factorization with all exponents outside 3221 equal to two. The other exponent patterns remain open. [Bounded implementation](../OddPerfect/FiveThirdsBoundedWitness.lean) · [Exact fourth powers](FIVE_THIRDS_MORDELL_RESEARCH.md#a-second-constructive-target-with-exact-components)
+
+**Review and decision.** Testing the prime-square sum modulo 11 gives no roots. The 3221 component also cannot supply 11 at any permitted length. A separate kernel calculation confirms that 269 to the fourth power can supply both factors of 11 without any other small prime in its divisor sum. Pursue the simultaneous demands for 3 and 11 before narrowing this family further. The general count model was not used.
+
+**Classification and audit.** REPLAY for the finite search method and REDUCTION for the residual branch. The full build passed and the audit checked 10,335 named theorems and 63,528 project declarations using the three permitted axioms.

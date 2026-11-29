@@ -28,6 +28,16 @@ Suppose a positive five-thirds witness is $d=st$, where $s$ contains the full pr
 
 The search branches over the possible even exponents. For a positive control, the square $2379^2=5{,}659{,}641$ has divisor sum $8{,}999{,}757$ and index $97/61$. The search selects $61^2$, then $3^2$, then $13^2$. Requiring the bases to increase would miss it. The command `python3 research/tools/five_thirds_witness_search.py --index 97/61 --root-limit 9999 --compare` also sums divisors independently for every odd square root up to 9,999. The two methods agreed on all 4,916 attained indices strictly between one and two in that domain. This checks the implementation on known outcomes. Deciding the unrestricted five-thirds question still requires an actual witness or a proof covering all sizes. [Reproducible test](tools/five_thirds_witness_search.py)
 
+The [bounded Lean search](../OddPerfect/FiveThirdsBoundedWitness.lean) returns precisely the positive integers $d≤D$ for which $3σ(d)=5d$, for any supplied natural bound $D$. It carries the divisor sum of the selected prefix and updates it by multiplicativity. Every true step consumes a prime power, so logarithmic recursion depth suffices. A positive answer is equivalent to a genuine odd perfect $5d$ with $d≤D$ and $5∤d$.
+
+## A second constructive target with exact components
+
+The $3^4,11^4$ branch leads to a different target from Cohen’s $3^2,13^2$ branch. **Every positive integer $t$ of abundancy $3267/3221$ would give an odd perfect number $5·3^4·11^4t$.** Conversely every five-thirds witness with these two exact exponents gives such a $t$. The identities $σ(3^4)=121$ and $σ(11^4)=5·3221$ give the fraction. The proof derives the coprimality needed to put the components back. The factor 3221 already occurs in published factor-chain work. [Equivalence and cofactor proof](../OddPerfect/FiveThirdsElevenPrefix.lean) · [Repository factor chain](../OddPerfect/CountChain19.lean) · [Kishore, p. 277](https://doi.org/10.2307/2005799)
+
+The cofactor $t$ is an odd square divisible by 3221. All its prime factors are at least 73. A prime less than 71 already has index too large, and $I(71^2)-3267/3221=26/16237061>0$. The 3221 component supplies neither 3 nor 11. The other components must supply all three copies of 3 and both copies of 11 required in $σ(t)$.
+
+**At least one prime other than 3221 occurs in $t$ to exponent four or higher.** Some component outside 3221 must supply 11, and $p^2+p+1$ has no root modulo 11. This excludes the family where all residual exponents outside 3221 equal two, whatever the size of $t$ or its number of prime factors. A single prime can supply both copies of 11 in a local test. In particular, $σ(269^4)=11^2·43435141$, with 43435141 prime. To exclude the next exponent pattern one must also use the demands on the other components. [Supplier and direct nonperfectness proof](../OddPerfect/FiveThirdsElevenSupplier.lean)
+
 ## Characteristics every candidate must satisfy
 
 Here $N$ is the hypothetical perfect number, $\omega(N)$ counts its **distinct** prime factors, and $\Omega(N)$ counts prime factors **with multiplicity**.
